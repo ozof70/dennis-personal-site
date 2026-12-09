@@ -137,7 +137,6 @@
   const WALLS = [[0,0,1.6,0],[1.6,0,1.6,1],[1.6,1,0,1],[0,1,0,0],
     [.9,0,.9,.32],[.9,.44,.9,.62],[0,.62,.2,.62],[.34,.62,1.02,.62],[1.16,.62,1.6,.62],[.48,.62,.48,1],[1.24,.62,1.24,1]];
   const FURN = [[.08,.06,.42,.14],[.5,.24,.22,.12],[1.14,.1,.34,.26],[.06,.8,.34,.12],[1.34,.74,.18,.14]];
-  const LABELS = [['LIVING',.06,.56],['BEDROOM · RADAR',.98,.56],['KITCHEN',.06,.95],['HALL',.62,.95],['BATH · RADAR',1.3,.95]];
   const RADARS = [[1.56,.04,0],[1.56,.66,1.2]];
   const PATH = [[.3,.34],[.62,.46],[.8,.38],[.72,.2],[.3,.22],[.18,.44],[.27,.7],[.38,.86],[.27,.72],[.3,.34]];
   let W, H, DPR, S, ox, oy, raf, t0 = performance.now(), trail = [];
@@ -159,8 +158,6 @@
     ctx.beginPath(); for (const [a, b, c, d] of WALLS) { const p = P(a, b, dy), q = P(c, d, dy); ctx.moveTo(...p); ctx.lineTo(...q); } ctx.stroke();
     ctx.strokeStyle = 'rgba(239,230,216,.04)'; ctx.lineWidth = 1;
     for (const [a, b, w, h] of FURN) { const p = P(a, b, dy); ctx.strokeRect(p[0], p[1], w * S, h * S); }
-    ctx.fillStyle = 'rgba(239,230,216,.09)'; ctx.font = '500 10px "IBM Plex Mono", monospace';
-    for (const [l, a, b] of LABELS) ctx.fillText(l, ...P(a, b, dy));
     // radar pings in private rooms
     for (const [a, b, off] of RADARS) {
       const c = P(a, b, dy), ph = ((time + off) % 3) / 3;
