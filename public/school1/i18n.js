@@ -164,3 +164,37 @@ ja: {
   'foot.course':'国立政治大学 イノベーション・起業チーム · 第4チーム · 2026','team.lead':'台北・国立政治大学（NCCU）のイノベーション・起業チームです。','foot.disc':'価格・コスト・財務予測は提案時の推計であり、実績ではありません。製品画像はコンセプトイメージです。','foot.src':'出典'
 }
 };
+
+// Hero, 3D model and pilot sign-up form
+Object.assign(window.NEARA_I18N.zh, {
+  'hero.tagline':'會主動發現跌倒、開口關心，長輩沒回應就立刻通知你的居家機器人。',
+  'hero.sub':'臥室和浴室交給非影像雷達安靜守著，其他空間由 Neara 巡視、語音確認，並把事件經過整理給家人。',
+  'hero.f1':'語音確認後才通報','hero.f2':'臥室與浴室裡的鏡頭','hero.f3':'高，客廳任何角落都放得下',
+  'hero.model':'Neara 機器人的互動 3D 模型，拖曳即可旋轉。','hero.drag':'拖曳旋轉',
+  'hero.modelNote':'依設計尺寸（寬 20 × 長 23 × 高 20 cm）建立的互動概念模型。',
+  'why.photo':'概念情境：Neara 在客廳陪伴長輩；私密空間不放鏡頭。',
+  'cta.kicker':'試用','cta.t1':'一週內以 email 回覆你','cta.t2':'只在公共空間試用，團隊成員全程陪同','cta.t3':'不需要任何人演出跌倒','cta.t4':'你的資料只用於聯絡試用事宜',
+  'f.name':'中文姓名','f.email':'Gmail','f.phone':'手機號碼','f.reason':'為什麼對 Neara 有興趣？',
+  'f.reasonPh':'例如：媽媽一個人住在台中，我很擔心她晚上跌倒。',
+  'f.consent':'我同意政大 Neara 團隊保存以上資料，並就試用事宜與我聯絡。','f.submit':'送出申請'
+});
+Object.assign(window.NEARA_I18N.ja, {
+  'hero.tagline':'転倒に気づき、声をかけ、返事がなければすぐに家族へ知らせる家庭用ロボット。',
+  'hero.sub':'寝室と浴室は非カメラ型レーダーが静かに見守り、それ以外の場所は Neara が巡回。声で確認し、何が起きたかを家族にまとめて伝えます。',
+  'hero.f1':'声で確認してから通知','hero.f2':'寝室・浴室のカメラ','hero.f3':'の高さ。どのリビングにも収まります',
+  'hero.model':'Neara ロボットのインタラクティブ 3D モデル。ドラッグで回転できます。','hero.drag':'ドラッグで回転',
+  'hero.modelNote':'設計寸法（幅 20 × 奥行 23 × 高さ 20 cm）から作成したインタラクティブなコンセプトモデルです。',
+  'why.photo':'コンセプトシーン：リビングで寄り添う Neara。プライベートな部屋にはカメラを置きません。',
+  'cta.kicker':'試用','cta.t1':'1週間以内にメールでご連絡します','cta.t2':'試用は共有スペースのみ、チームメンバーが付き添います','cta.t3':'転倒を演じていただく必要はありません','cta.t4':'ご提供いただいた情報は試用のご連絡にのみ使用します',
+  'f.name':'お名前（中国語表記）','f.email':'Gmail アドレス','f.phone':'電話番号','f.reason':'Neara に興味を持った理由',
+  'f.reasonPh':'例：母が台中で一人暮らしをしていて、夜間の転倒が心配です。',
+  'f.consent':'政治大学の Neara チームがこの情報を保存し、試用について連絡することに同意します。','f.submit':'申し込む'
+});
+window.NEARA_FORM = {
+  en:{sending:'Sending…',ok:'Thank you! We received your application and will email you within a week.',err:'Something went wrong. Please try again in a moment.',
+      name:'Please enter your full name in Chinese characters.',email:'Please enter a Gmail address (name@gmail.com).',phone:'Please enter a valid phone number, e.g. 0912 345 678.',reason:'Please tell us briefly why you are interested (at least 5 characters).',consent:'Please tick the consent box.'},
+  zh:{sending:'送出中…',ok:'謝謝你！我們已收到申請，會在一週內以 email 與你聯絡。',err:'送出失敗，請稍後再試一次。',
+      name:'請填寫中文姓名。',email:'請填寫 Gmail（name@gmail.com）。',phone:'請填寫正確的電話號碼，例如 0912 345 678。',reason:'請簡單寫下你有興趣的原因（至少 5 個字）。',consent:'請勾選同意事項。'},
+  ja:{sending:'送信中…',ok:'ありがとうございます。お申し込みを受け付けました。1週間以内にメールでご連絡します。',err:'送信できませんでした。少し時間をおいて再度お試しください。',
+      name:'お名前を中国語表記（漢字）で入力してください。',email:'Gmail アドレス（name@gmail.com）を入力してください。',phone:'正しい電話番号を入力してください（例：0912 345 678）。',reason:'興味を持った理由を簡単にご記入ください（5文字以上）。',consent:'同意欄にチェックを入れてください。'}
+};

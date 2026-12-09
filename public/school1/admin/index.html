@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Neara 試用報名後台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/school1/style.css">
+<style>
+  body{font-family:"Noto Sans TC",system-ui,sans-serif}
+  .admin{max-width:1240px;margin:0 auto;padding:40px 24px 80px}
+  .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+  .top h1{font:800 1.5rem Archivo,sans-serif;font-stretch:125%}
+  .top .sub{color:var(--muted);font-size:.9rem}
+  .top .spacer{flex:1}
+  .login{max-width:380px;margin:12vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;display:grid;gap:14px}
+  .login h1{font:800 1.4rem Archivo,sans-serif;font-stretch:125%}
+  .login p{color:var(--muted);font-size:.9rem}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .bar input{flex:1;min-width:200px}
+  .count{font:500 .85rem "IBM Plex Mono",monospace;color:var(--muted)}
+  .count b{color:var(--amber);font-size:1.2rem}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;min-width:900px;background:var(--panel)}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top;font-size:.92rem}
+  th{font-weight:500;color:var(--muted);font-size:.8rem;background:var(--bg2);position:sticky;top:0}
+  td.reason{max-width:420px;white-space:pre-wrap;line-height:1.6}
+  td.when{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);white-space:nowrap}
+  td a{color:var(--text);text-decoration-color:var(--line)}
+  tr:last-child td{border-bottom:0}
+  .del{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.8rem}
+  .del:hover{border-color:var(--red);color:var(--red)}
+  .empty{padding:60px 20px;text-align:center;color:var(--muted)}
+  .err{color:var(--red);font-size:.9rem;min-height:1.2em}
+  .lang-tag{font:500 .7rem "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="admin">
+  <form class="login field" id="login" hidden>
+    <h1>Neara 後台</h1>
+    <p>請輸入管理密碼（與 dennis-tw.com 作品集後台相同）。</p>
+    <input type="password" id="pw" autocomplete="current-password" required aria-label="管理密碼">
+    <button class="btn" type="submit">登入</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="top">
+      <div><h1>Neara 試用報名</h1><p class="sub">來自 dennis-tw.com/school1 的報名資料，依時間由新到舊排列。</p></div>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost btn-sm" href="/school1/" target="_blank" rel="noopener">查看官網</a>
+      <button class="btn btn-ghost btn-sm" id="logout" type="button">登出</button>
+    </div>
+    <div class="bar field">
+      <input id="q" type="search" placeholder="搜尋姓名、Gmail、電話或原因…" aria-label="搜尋">
+      <span class="count"><b id="n">0</b> 筆</span>
+      <button class="btn btn-ghost btn-sm" id="refresh" type="button">重新整理</button>
+      <button class="btn btn-sm" id="csv" type="button">匯出 CSV</button>
+    </div>
+    <p class="err" id="panelErr" role="alert"></p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>報名時間（台灣）</th><th>中文姓名</th><th>Gmail</th><th>電話</th><th>為什麼有興趣</th><th>語言</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>目前還沒有報名資料。</div>
+    </div>
+  </section>
+</main>
+<script src="/school1/admin/admin.js"></script>
+</body>
+</html>
