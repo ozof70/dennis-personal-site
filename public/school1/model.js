@@ -27,7 +27,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.55;
 
 const camera = new THREE.PerspectiveCamera(30, 1, 1, 400);
-camera.position.set(52, 30, 64);
+camera.position.set(64, 29, 80);
 
 scene.add(new THREE.HemisphereLight(0xfff3e0, 0x2a2420, 0.7));
 const key = new THREE.DirectionalLight(0xffefd9, 2.2); key.position.set(22, 34, 28); scene.add(key);
@@ -118,32 +118,58 @@ function buildRobot() {
 }
 
 const robot = buildRobot();
+robot.traverse(o => { if (o.isMesh) o.castShadow = true; });
 scene.add(robot);
 
-// soft contact shadow
-const sh = document.createElement('canvas'); sh.width = sh.height = 128;
-const sctx = sh.getContext('2d'), grd = sctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-grd.addColorStop(0, 'rgba(0,0,0,.6)'); grd.addColorStop(1, 'rgba(0,0,0,0)'); sctx.fillStyle = grd; sctx.fillRect(0, 0, 128, 128);
-const shadow = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
-shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; scene.add(shadow);
+/* ---------- stage: floor with a fading grid, warm spotlight, radar waves ---------- */
+const fc = document.createElement('canvas'); fc.width = fc.height = 1024;
+const fx = fc.getContext('2d');
+fx.fillStyle = '#1b1814'; fx.fillRect(0, 0, 1024, 1024);
+fx.strokeStyle = 'rgba(239,230,216,.10)'; fx.lineWidth = 1.5;
+for (let i = 0; i <= 1024; i += 32) { fx.beginPath(); fx.moveTo(i, 0); fx.lineTo(i, 1024); fx.moveTo(0, i); fx.lineTo(1024, i); fx.stroke(); }
+const ac = document.createElement('canvas'); ac.width = ac.height = 256;
+const ax = ac.getContext('2d'), ag = ax.createRadialGradient(128, 128, 0, 128, 128, 128);
+ag.addColorStop(0, '#fff'); ag.addColorStop(.45, '#bbb'); ag.addColorStop(1, '#000'); ax.fillStyle = ag; ax.fillRect(0, 0, 256, 256);
+const floorTex = new THREE.CanvasTexture(fc); floorTex.colorSpace = THREE.SRGBColorSpace; floorTex.anisotropy = 4;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(320, 320),
+  new THREE.MeshStandardMaterial({ map: floorTex, alphaMap: new THREE.CanvasTexture(ac), transparent: true, roughness: .92, depthWrite: false }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+key.intensity = 1.1;
+const spot = new THREE.SpotLight(0xffe0b0, 3200, 0, 0.42, 0.85, 2);
+spot.position.set(14, 62, 22); spot.target.position.set(0, 4, 0);
+spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 6; spot.shadow.bias = -0.0005;
+scene.add(spot, spot.target);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const ringGeo = new THREE.RingGeometry(0.97, 1, 128);
+const rings = [0, 1, 2].map(i => {
+  const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.05; m.userData.phase = i / 3; scene.add(m); return m;
+});
 
 /* ---------- controls ---------- */
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 9.5, 0);
+controls.target.set(0, 9, 0);
 controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
-controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.58;
-controls.autoRotate = !reduce; controls.autoRotateSpeed = 1.4;
+controls.minPolarAngle = 0.7; controls.maxPolarAngle = 1.45;
+controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.7;
 let resumeTimer;
-controls.addEventListener('start', () => { stage.classList.add('touched'); controls.autoRotate = false; clearTimeout(resumeTimer); });
+controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeTimer); });
 controls.addEventListener('end', () => { if (!reduce) resumeTimer = setTimeout(() => { controls.autoRotate = true; }, 5000); });
 
 addEventListener('neara:face', e => drawFace(e.detail));
 drawFace(window.NEARA_FACE ?? 1);
 
-/* ---------- sizing + loop (only while visible) ---------- */
+/* ---------- framing: robot sits right of the copy on desktop, below it on phones ---------- */
 const resize = () => {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const wide = w > 960;
+  camera.fov = wide ? 30 : 34;
+  if (wide) camera.setViewOffset(w, h, -w * 0.2, h * 0.02, w, h);
+  else camera.setViewOffset(w, h, 0, -h * 0.2, w, h);
+  camera.updateProjectionMatrix();
 };
 new ResizeObserver(resize).observe(stage); resize();
 
@@ -153,8 +179,15 @@ const loop = () => {
   const t = clock.getElapsedTime();
   if (!reduce) {
     robot.position.y = Math.sin(t * 1.6) * 0.12;
-    if (face === 1) robot.userData.wheels.forEach(w => { w.rotation.x += 0.03; });
+    robot.rotation.y = face === 1 ? Math.sin(t * 0.5) * 0.45 : robot.rotation.y * 0.95;
+    if (face === 1) robot.userData.wheels.forEach(w => { w.rotation.x += 0.02 * Math.cos(t * 0.5); });
     band.color.set(alertMode ? (Math.sin(t * 10) > 0 ? 0xff5a4f : 0x5a1410) : 0xffb347);
+    for (const r of rings) {
+      const p = (t / 4.5 + r.userData.phase) % 1, s = 12 + p * 110;
+      r.scale.set(s, s, 1);
+      r.material.color.set(alertMode ? 0xff5a4f : 0xffb347);
+      r.material.opacity = (1 - p) * (alertMode ? 0.55 : 0.32);
+    }
   }
   controls.update();
   renderer.render(scene, camera);

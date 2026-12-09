@@ -151,7 +151,7 @@
     return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])];
   };
   const draw = (now) => {
-    const time = ((now || performance.now()) - t0) / 1000, dy = -Math.min(scrollY * .06, S * .25);
+    const time = Math.max(0, ((now || performance.now()) - t0) / 1000), dy = -Math.min(scrollY * .06, S * .25);
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round';
     ctx.strokeStyle = 'rgba(239,230,216,.075)'; ctx.lineWidth = 2;

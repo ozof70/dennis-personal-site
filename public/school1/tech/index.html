@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology · Neara</title>
+<meta name="description" content="How Neara is built: on-device fall detection, a deterministic event engine, family escalation and privacy by default.">
+<meta property="og:title" content="How Neara is built">
+<meta property="og:description" content="On-device detection, a deterministic event engine, family escalation and privacy by default.">
+<meta property="og:image" content="https://dennis-tw.com/school1/assets/og.jpg">
+<meta property="og:url" content="https://dennis-tw.com/school1/tech/">
+<meta name="theme-color" content="#11100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/school1/style.css">
+</head>
+<body class="tech">
+<header class="nav scrolled">
+  <a class="brand" href="/school1/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="/school1/#why" data-i18n="nav.why">Why Neara</a>
+    <a href="/school1/#how" data-i18n="nav.how">How it works</a>
+    <a href="/school1/#product" data-i18n="nav.product">Product</a>
+    <a href="/school1/tech/" class="active" aria-current="page" data-i18n="nav.tech">Technology</a>
+    <a href="/school1/#team" data-i18n="nav.team">Team</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button><button type="button" data-lang="ja">日</button>
+    </div>
+    <a class="btn btn-sm" href="/school1/#pilot" data-i18n="nav.cta">Join the pilot</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="tech-hero">
+  <div class="wrap">
+    <h1 data-i18n="t.title">How Neara is built</h1>
+    <p class="lead narrow" data-i18n="t.lead">A home robot that has to be right at 2 a.m. That shapes every decision below: what runs on the device, what goes to the cloud, and what never leaves the home.</p>
+    <p class="note" data-i18n="t.status">Design proposal for the pilot unit. Named components are candidates we are validating, not final choices.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <h2 data-i18n="p.title">Four engineering principles</h2>
+    <div class="principles">
+      <article><b>1</b><h3 data-i18n="p1t">The safety path runs on the robot</h3><p data-i18n="p1">Detection, the voice check and the local alarm never wait for the internet. The cloud adds reach, not judgment.</p></article>
+      <article><b>2</b><h3 data-i18n="p2t">When unsure, escalate</h3><p data-i18n="p2">Silence, unclear speech or a sensor fault all count as “no answer”. A false alarm costs a phone call; a missed fall can cost much more.</p></article>
+      <article><b>3</b><h3 data-i18n="p3t">Video stays in the home</h3><p data-i18n="p3">Frames are processed in memory and discarded. Only events leave the house: what happened, when, and who was told.</p></article>
+      <article><b>4</b><h3 data-i18n="p4t">Every alert is accountable</h3><p data-i18n="p4">Each event has one ID, a full timeline and a delivery receipt for every notification, so nothing is silently dropped.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <h2 data-i18n="a.title">System architecture</h2>
+    <p class="lead narrow" data-i18n="a.lead">Three layers. The robot decides, the cloud delivers, people act.</p>
+    <div class="diagram">
+      <svg viewBox="0 -44 1100 604" role="img" aria-labelledby="archTitle">
+        <title id="archTitle">Neara system architecture</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs>
+        <!-- columns -->
+        <rect x="10" y="10" width="360" height="540" rx="18" class="d-zone"/>
+        <rect x="410" y="10" width="300" height="540" rx="18" class="d-zone"/>
+        <rect x="750" y="10" width="340" height="540" rx="18" class="d-zone"/>
+        <text x="30" y="46" class="d-zt" data-i18n="a.z1">In the home</text>
+        <text x="430" y="46" class="d-zt" data-i18n="a.z2">Neara Cloud</text>
+        <text x="770" y="46" class="d-zt" data-i18n="a.z3">People</text>
+        <!-- home -->
+        <rect x="30" y="70" width="320" height="300" rx="12" class="d-box d-key"/>
+        <text x="50" y="102" class="d-bt" data-i18n="a.robot">Neara robot</text>
+        <text x="50" y="126" class="d-st" data-i18n="a.robotSub">Linux · ROS 2 · NPU</text>
+        <g class="d-chip"><rect x="50" y="146" width="135" height="40" rx="8"/><text x="117" y="171" text-anchor="middle" data-i18n="a.m1">Perception</text></g>
+        <g class="d-chip"><rect x="195" y="146" width="135" height="40" rx="8"/><text x="262" y="171" text-anchor="middle" data-i18n="a.m2">Voice</text></g>
+        <g class="d-chip"><rect x="50" y="196" width="135" height="40" rx="8"/><text x="117" y="221" text-anchor="middle" data-i18n="a.m3">Navigation</text></g>
+        <g class="d-chip"><rect x="195" y="196" width="135" height="40" rx="8"/><text x="262" y="221" text-anchor="middle" data-i18n="a.m4">Local alarm</text></g>
+        <g class="d-chip d-hot"><rect x="50" y="246" width="280" height="46" rx="8"/><text x="190" y="274" text-anchor="middle" data-i18n="a.m5">Event engine (state machine)</text></g>
+        <g class="d-chip"><rect x="50" y="302" width="280" height="46" rx="8"/><text x="190" y="330" text-anchor="middle" data-i18n="a.m6">Offline queue · heartbeat</text></g>
+        <rect x="30" y="410" width="150" height="70" rx="12" class="d-box"/>
+        <text x="105" y="440" text-anchor="middle" class="d-bt2" data-i18n="a.r1">Radar</text><text x="105" y="462" text-anchor="middle" class="d-st" data-i18n="a.r1s">bedroom</text>
+        <rect x="200" y="410" width="150" height="70" rx="12" class="d-box"/>
+        <text x="275" y="440" text-anchor="middle" class="d-bt2" data-i18n="a.r2">Radar</text><text x="275" y="462" text-anchor="middle" class="d-st" data-i18n="a.r2s">bathroom</text>
+        <path d="M105 410 V384" class="d-line" marker-end="url(#ar)"/><path d="M275 410 V384" class="d-line" marker-end="url(#ar)"/>
+        <text x="190" y="512" text-anchor="middle" class="d-st" data-i18n="a.local">local network · no images formed</text>
+        <!-- cloud -->
+        <g class="d-svc"><rect x="430" y="80" width="260" height="56" rx="10"/><text x="450" y="104" class="d-bt2" data-i18n="a.c1">Device gateway</text><text x="450" y="124" class="d-st">MQTT 5 · mTLS</text></g>
+        <g class="d-svc"><rect x="430" y="166" width="260" height="56" rx="10"/><text x="450" y="190" class="d-bt2" data-i18n="a.c2">Event service</text><text x="450" y="210" class="d-st" data-i18n="a.c2s">timeline · dedupe</text></g>
+        <g class="d-svc d-hot"><rect x="430" y="252" width="260" height="56" rx="10"/><text x="450" y="276" class="d-bt2" data-i18n="a.c3">Escalation engine</text><text x="450" y="296" class="d-st" data-i18n="a.c3s">family relay timers</text></g>
+        <g class="d-svc"><rect x="430" y="338" width="260" height="56" rx="10"/><text x="450" y="362" class="d-bt2" data-i18n="a.c4">Notification service</text><text x="450" y="382" class="d-st" data-i18n="a.c4s">retries · receipts</text></g>
+        <g class="d-svc"><rect x="430" y="424" width="260" height="56" rx="10"/><text x="450" y="448" class="d-bt2" data-i18n="a.c5">Database</text><text x="450" y="468" class="d-st" data-i18n="a.c5s">PostgreSQL · encrypted</text></g>
+        <path d="M560 136 V162" class="d-line" marker-end="url(#ar)"/><path d="M560 222 V248" class="d-line" marker-end="url(#ar)"/><path d="M560 308 V334" class="d-line" marker-end="url(#ar)"/>
+        <path d="M690 194 H710 V452 H694" class="d-line d-dash" marker-end="url(#ar)"/>
+        <!-- robot to gateway -->
+        <path d="M350 270 H392 V108 H426" class="d-line d-strong" marker-end="url(#ar)"/>
+        <g class="d-tag"><rect x="356" y="168" width="56" height="44" rx="6"/><text x="384" y="186" text-anchor="middle" data-i18n="a.ev1">events</text><text x="384" y="202" text-anchor="middle" data-i18n="a.ev2">no video</text></g>
+        <!-- people -->
+        <g class="d-svc"><rect x="770" y="80" width="300" height="56" rx="10"/><text x="790" y="104" class="d-bt2" data-i18n="a.p1">Family app</text><text x="790" y="124" class="d-st">iOS · Android · push</text></g>
+        <g class="d-svc"><rect x="770" y="166" width="300" height="56" rx="10"/><text x="790" y="190" class="d-bt2">LINE</text><text x="790" y="210" class="d-st" data-i18n="a.p2s">official account message</text></g>
+        <g class="d-svc"><rect x="770" y="252" width="300" height="56" rx="10"/><text x="790" y="276" class="d-bt2" data-i18n="a.p3">Phone call · SMS</text><text x="790" y="296" class="d-st" data-i18n="a.p3s">fallback when unanswered</text></g>
+        <g class="d-svc d-hot"><rect x="770" y="338" width="300" height="56" rx="10"/><text x="790" y="362" class="d-bt2" data-i18n="a.p4">Guardian center console</text><text x="790" y="382" class="d-st" data-i18n="a.p4s">24/7 staff · call scripts</text></g>
+        <path d="M690 366 H730 V108 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 194 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 280 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 366 H766" class="d-line" marker-end="url(#ar)"/>
+        <!-- call path -->
+        <path d="M920 80 V-12 H190 V66" class="d-line d-dash" marker-end="url(#ar)"/>
+        <text x="560" y="-22" text-anchor="middle" class="d-st" data-i18n="a.call">two-way call through Neara · WebRTC · family-initiated</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <h2 data-i18n="s.title">The event engine</h2>
+    <p class="lead narrow" data-i18n="s.lead">The decision logic is a small deterministic state machine, kept separate from the machine-learning code and covered by a test for every transition. Models can be swapped; the rules stay readable.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1100 330" role="img" aria-labelledby="smTitle">
+        <title id="smTitle">Event state machine</title>
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs>
+        <g class="d-state"><rect x="10" y="40" width="150" height="56" rx="28"/><text x="85" y="74" text-anchor="middle" data-i18n="sm.idle">Idle</text></g>
+        <g class="d-state"><rect x="230" y="40" width="160" height="56" rx="28"/><text x="310" y="74" text-anchor="middle" data-i18n="sm.sus">Suspected</text></g>
+        <g class="d-state"><rect x="460" y="40" width="170" height="56" rx="28"/><text x="545" y="74" text-anchor="middle" data-i18n="sm.app">Approaching</text></g>
+        <g class="d-state d-hot"><rect x="700" y="40" width="150" height="56" rx="28"/><text x="775" y="74" text-anchor="middle" data-i18n="sm.ask">Asking</text></g>
+        <g class="d-state d-ok"><rect x="930" y="40" width="160" height="56" rx="28"/><text x="1010" y="74" text-anchor="middle" data-i18n="sm.can">Cancelled</text></g>
+        <g class="d-state d-alert"><rect x="700" y="220" width="150" height="56" rx="28"/><text x="775" y="254" text-anchor="middle" data-i18n="sm.alert">Alerting</text></g>
+        <g class="d-state d-alert"><rect x="460" y="220" width="170" height="56" rx="28"/><text x="545" y="254" text-anchor="middle" data-i18n="sm.esc">Escalating</text></g>
+        <g class="d-state d-ok"><rect x="230" y="220" width="160" height="56" rx="28"/><text x="310" y="254" text-anchor="middle" data-i18n="sm.hand">Handed off</text></g>
+        <g class="d-state"><rect x="10" y="220" width="150" height="56" rx="28"/><text x="85" y="254" text-anchor="middle" data-i18n="sm.close">Closed</text></g>
+        <path d="M160 68 H226" class="d-line" marker-end="url(#ar2)"/><text x="193" y="28" text-anchor="middle" class="d-st" data-i18n="sm.e1">trigger</text>
+        <path d="M390 68 H456" class="d-line" marker-end="url(#ar2)"/><text x="423" y="28" text-anchor="middle" class="d-st">≤ 20 s</text>
+        <path d="M630 68 H696" class="d-line" marker-end="url(#ar2)"/><text x="663" y="28" text-anchor="middle" class="d-st" data-i18n="sm.e3">at a safe spot</text>
+        <path d="M850 68 H926" class="d-line" marker-end="url(#ar2)"/><text x="888" y="28" text-anchor="middle" class="d-st" data-i18n="sm.e4">“I'm fine”</text>
+        <path d="M775 96 V216" class="d-line d-strong" marker-end="url(#ar2)"/><text x="790" y="150" class="d-st" data-i18n="sm.e5a">help word · silence</text><text x="790" y="170" class="d-st" data-i18n="sm.e5b">unclear · after 30 s</text>
+        <path d="M700 248 H634" class="d-line" marker-end="url(#ar2)"/><text x="667" y="300" text-anchor="middle" class="d-st" data-i18n="sm.e6">90 s / contact</text>
+        <path d="M460 248 H394" class="d-line" marker-end="url(#ar2)"/><text x="427" y="300" text-anchor="middle" class="d-st" data-i18n="sm.e7">acknowledged</text>
+        <path d="M230 248 H164" class="d-line" marker-end="url(#ar2)"/><text x="197" y="300" text-anchor="middle" class="d-st" data-i18n="sm.e8">summary sent</text>
+        <path d="M1010 96 V140 H85 V100" class="d-line d-dash" marker-end="url(#ar2)"/><text x="560" y="132" text-anchor="middle" class="d-st" data-i18n="sm.e9">logged, back to idle</text>
+      </svg>
+    </div>
+    <p class="note" data-i18n="s.note">A help word (“救命”, “help”, “好痛”) at any moment jumps straight to Alerting. Losing power or network mid-event also escalates, from the device or the cloud, whichever notices first.</p>
+
+    <h3 class="sub-h" data-i18n="l.title">Latency budget: fall to first family alert</h3>
+    <div class="budget" role="img" aria-label="Detect up to 2 seconds, approach up to 20 seconds, ask 30 seconds, notify up to 5 seconds. Under 60 seconds in total.">
+      <span style="flex:2" class="b1"><b>≤2 s</b><i data-i18n="l1">detect</i></span>
+      <span style="flex:20" class="b2"><b>≤20 s</b><i data-i18n="l2">approach</i></span>
+      <span style="flex:30" class="b3"><b>30 s</b><i data-i18n="l3">ask</i></span>
+      <span style="flex:5" class="b4"><b>≤5 s</b><i data-i18n="l4">notify</i></span>
+    </div>
+    <p class="budget-total"><b data-i18n="l.total">Under 60 seconds</b> <span data-i18n="l.totalSub">design target, measured on every test run</span></p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <h2 data-i18n="d.title">On the robot</h2>
+    <dl class="stack">
+      <div><dt data-i18n="d1t">Compute</dt><dd data-i18n="d1">Raspberry Pi 5–class board with an NPU accelerator (e.g. Hailo-8L), Linux and ROS 2. Fits the NT$7,300 unit cost target.</dd></div>
+      <div><dt data-i18n="d2t">Vision</dt><dd data-i18n="d2">On-device pose estimation at 10–15 fps; a fall classifier on keypoint sequences rather than raw pixels, so frames can be dropped immediately.</dd></div>
+      <div><dt data-i18n="d3t">Radar</dt><dd data-i18n="d3">60 GHz mmWave modules (e.g. TI IWR6843) report presence, posture and fall events over the local network. No image is ever formed.</dd></div>
+      <div><dt data-i18n="d4t">Voice</dt><dd data-i18n="d4">Keyword-first speech recognition tuned for Taiwanese Mandarin, running offline. A short fixed phrase set keeps the check fast and predictable.</dd></div>
+      <div><dt data-i18n="d5t">Navigation</dt><dd data-i18n="d5">ROS 2 Nav2 with ToF and infrared obstacle sensing. Bedrooms and bathrooms are hard no-go zones on the map.</dd></div>
+      <div><dt data-i18n="d6t">Connectivity</dt><dd data-i18n="d6">Wi-Fi with LTE fallback. MQTT 5 over TLS with a certificate per device, plus a store-and-forward queue for outages.</dd></div>
+      <div><dt data-i18n="d7t">Updates</dt><dd data-i18n="d7">Signed A/B over-the-air updates with automatic rollback if the new version fails its self-test.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap two-col">
+    <div>
+      <h2 data-i18n="c.title">Cloud and apps</h2>
+      <dl class="stack single">
+        <div><dt data-i18n="c1t">Backend</dt><dd data-i18n="c1">TypeScript services on a managed MQTT broker and PostgreSQL. Event IDs are idempotent, so retries never create duplicate alerts.</dd></div>
+        <div><dt data-i18n="c2t">Notifications</dt><dd data-i18n="c2">App push, the LINE Messaging API, and automated calls and SMS, each with retries and delivery receipts.</dd></div>
+        <div><dt data-i18n="c3t">Family app</dt><dd data-i18n="c3">React Native for iOS and Android from one codebase. Two-way calls through Neara use WebRTC.</dd></div>
+        <div><dt data-i18n="c4t">Health checks</dt><dd data-i18n="c4">A heartbeat every 60 seconds. Three missed beats and the family is told Neara is offline, so silence never looks like safety.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2 data-i18n="v.title">Privacy and security</h2>
+      <table class="data-table">
+        <thead><tr><th data-i18n="v.h1">Data</th><th data-i18n="v.h2">Where it goes</th><th data-i18n="v.h3">Kept for</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="v.r1">Camera frames</td><td data-i18n="v.r1b">Never leave the robot</td><td data-i18n="v.r1c">Memory only</td></tr>
+          <tr><td data-i18n="v.r2">Radar readings</td><td data-i18n="v.r2b">Processed on the device</td><td data-i18n="v.r2c">Not stored</td></tr>
+          <tr><td data-i18n="v.r3">Event timeline</td><td data-i18n="v.r3b">Encrypted, Neara Cloud</td><td data-i18n="v.r3c">12 months (proposed)</td></tr>
+          <tr><td data-i18n="v.r4">Event clip</td><td data-i18n="v.r4b">Only if the family opts in</td><td data-i18n="v.r4c">30 days</td></tr>
+        </tbody>
+      </table>
+      <p class="note" data-i18n="v.note">Device certificates, signed firmware, role-based access and an audit log of every data access. Consent and deletion follow Taiwan's Personal Data Protection Act.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap two-col">
+    <div>
+      <h2 data-i18n="q.title">How we measure it</h2>
+      <ul class="ticks">
+        <li data-i18n="q1">Sensitivity: detected falls ÷ actual falls, per scenario</li>
+        <li data-i18n="q2">False alarms per home per month</li>
+        <li data-i18n="q3">Time to first alert and time to acknowledgement</li>
+        <li data-i18n="q4">Scenario library: bending, sitting on the floor, pets, occlusion, night, TV noise, Taiwanese, quiet voices</li>
+        <li data-i18n="q5">Recorded sensor logs replayed in simulation before every release</li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="r.title">Build stages</h2>
+      <ol class="stages">
+        <li class="now"><b data-i18n="r1t">Classroom MVP</b><span data-i18n="r1">Phone camera and laptop, mock notifications. One flow, end to end.</span></li>
+        <li><b data-i18n="r2t">Pilot unit</b><span data-i18n="r2">Pi 5 + NPU, one radar, LINE and push alerts. 3 to 5 homes.</span></li>
+        <li><b data-i18n="r3t">Product</b><span data-i18n="r3">Custom board, LTE, guardian center integration, OTA and NCC certification.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <h2 data-i18n="g.title">Code layout</h2>
+    <p class="lead narrow" data-i18n="g.lead">One repository, so a change to the event format is reviewed on the robot and in the cloud at the same time.</p>
+<pre class="tree"><code>neara/
+├── robot/                 ROS 2 workspace
+│   ├── perception/        pose estimation + fall classifier
+│   ├── radar_bridge/      mmWave events → ROS topics
+│   ├── voice/             keyword ASR, TTS phrases
+│   ├── navigation/        Nav2 config, no-go zones
+│   └── event_engine/      state machine + tests
+├── cloud/
+│   ├── gateway/           MQTT auth, device registry
+│   ├── events/            timeline API, dedupe
+│   ├── escalation/        family relay timers
+│   └── notify/            push · LINE · call · SMS
+├── apps/
+│   ├── family/            React Native
+│   └── console/           guardian center (web)
+├── schema/                event format, shared by all
+├── sim/                   scenario replays
+└── infra/                 deployment, OTA signing</code></pre>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap cta-row">
+    <h2 data-i18n="t.cta">Want to help build it?</h2>
+    <a class="btn" href="/school1/#pilot" data-i18n="nav.cta">Join the pilot</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p></div>
+</footer>
+<script src="/school1/i18n.js"></script>
+<script src="/school1/tech/tech-i18n.js"></script>
+<script src="/school1/tech/tech.js"></script>
+</body>
+</html>

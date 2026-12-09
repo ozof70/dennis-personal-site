@@ -30,11 +30,8 @@
     <a href="#why" data-i18n="nav.why">Why Neara</a>
     <a href="#how" data-i18n="nav.how">How it works</a>
     <a href="#product" data-i18n="nav.product">Product</a>
-    <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-    <a href="#plans" data-i18n="nav.plans">Plans</a>
-    <a href="#roadmap" data-i18n="nav.roadmap">Progress</a>
+    <a href="/school1/tech/" data-i18n="nav.tech">Technology</a>
     <a href="#team" data-i18n="nav.team">Team</a>
-    <a href="#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -48,40 +45,45 @@
 </header>
 
 <main>
-<!-- HERO -->
+<!-- HERO: full-bleed live 3D scene -->
 <section class="hero" id="hero">
-  <div class="wrap hero-grid">
+  <div class="hero-bg" id="stage3d">
+    <canvas id="robot3d" role="img" aria-label="Live 3D model of the Neara robot. Drag to rotate." data-i18n-aria="hero.model"></canvas>
+    <img class="stage-fallback" src="/school1/assets/hero-living.webp" alt="" width="1600" height="900">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 class="product-name">Neara</h1>
-      <p class="tagline" data-i18n="hero.tagline">The home robot that notices a fall, asks if your parent is okay, and alerts you when they can't answer.</p>
-      <p class="lead" data-i18n="hero.sub">Radar quietly covers the bedroom and bathroom. Neara covers the rest of the home, checks in by voice and hands family a clear summary of what happened.</p>
+      <p class="tagline" data-i18n="hero.tagline2">Notices a fall. Checks in. Calls you.</p>
       <div class="hero-ctas">
         <a class="btn" href="#pilot" data-i18n="hero.cta2">Join the pilot</a>
         <a class="btn btn-ghost" href="#how" data-i18n="hero.cta1">See how it works</a>
       </div>
-      <dl class="hero-facts">
-        <div><dt>30<small>s</small></dt><dd data-i18n="hero.f1">voice check before anyone is alerted</dd></div>
-        <div><dt>0</dt><dd data-i18n="hero.f2">cameras in bedrooms or bathrooms</dd></div>
-        <div><dt>20<small>cm</small></dt><dd data-i18n="hero.f3">tall, small enough for any living room</dd></div>
-      </dl>
-    </div>
-    <div class="hero-visual">
-      <div class="stage3d" id="stage3d">
-        <canvas id="robot3d" role="img" aria-label="Interactive 3D model of the Neara robot. Drag to rotate." data-i18n-aria="hero.model"></canvas>
-        <img class="stage-fallback" src="/school1/assets/robot-front.webp" alt="Neara robot, front view" width="294" height="346">
-        <div class="hud-status" aria-live="polite"><span id="hudText" class="mono">Scanning living room</span></div>
-        <p class="drag-hint mono" aria-hidden="true"><span data-i18n="hero.drag">Drag to rotate</span></p>
-        <div class="faces" role="group" aria-label="LED expressions">
-          <button type="button" data-face="0" data-i18n="led0">Idle · companion</button>
-          <button type="button" data-face="1" data-i18n="led1">Patrolling</button>
-          <button type="button" data-face="2" data-i18n="led2">Chatting</button>
-          <button type="button" data-face="3" data-i18n="led3">Checking</button>
-          <button type="button" data-face="4" data-i18n="led4">Emergency</button>
-        </div>
-      </div>
-      <p class="stage-note" data-i18n="hero.modelNote">Interactive concept model, built from the design dimensions (W 20 × L 23 × H 20 cm).</p>
     </div>
   </div>
+  <div class="hero-ui">
+    <div class="hud-status" aria-live="polite"><span id="hudText">Scanning living room</span></div>
+    <div class="faces" role="group" aria-label="LED expressions">
+      <button type="button" data-face="0" data-i18n="led0">Idle · companion</button>
+      <button type="button" data-face="1" data-i18n="led1">Patrolling</button>
+      <button type="button" data-face="2" data-i18n="led2">Chatting</button>
+      <button type="button" data-face="3" data-i18n="led3">Checking</button>
+      <button type="button" data-face="4" data-i18n="led4">Emergency</button>
+    </div>
+    <p class="render-note"><span data-i18n="hero.drag">Drag to rotate</span> · <span data-i18n="hero.render">Real-time 3D concept model, not the prototype.</span></p>
+  </div>
+</section>
+
+<!-- SPEC BAND -->
+<section class="spec-band" aria-label="Key numbers">
+  <div class="wrap spec-grid">
+    <div><b>30<small>s</small></b><span data-i18n="hero.f1">voice check before anyone is alerted</span></div>
+    <div><b>0</b><span data-i18n="hero.f2">cameras in bedrooms or bathrooms</span></div>
+    <div><b>20<small>cm</small></b><span data-i18n="hero.f3">tall, small enough for any living room</span></div>
+    <div><b>≥18<small>/20</small></b><span data-i18n="hero.f4">end-to-end test target before home trials*</span></div>
+  </div>
+  <p class="wrap spec-foot" data-i18n="hero.foot">* Target for our prototype test plan, not a result yet.</p>
 </section>
 
 <!-- WHY -->
@@ -136,6 +138,37 @@
       <div class="bound reveal"><h4 data-i18n="how.b1t">Family relay</h4><p data-i18n="how.b1">If the primary contact doesn't confirm, a backup contact is reminded automatically.</p></div>
       <div class="bound reveal"><h4 data-i18n="how.b2t">Privacy boundary</h4><p data-i18n="how.b2">Bathrooms and bedrooms use non-camera radar only. The robot never goes in to film.</p></div>
       <div class="bound reveal"><h4 data-i18n="how.b3t">Capability boundary</h4><p data-i18n="how.b3">Neara detects and notifies. It doesn't lift people or diagnose illness.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT FAMILY RECEIVES -->
+<section class="section" id="alert">
+  <div class="wrap alert-grid">
+    <div>
+      <h2 data-i18n="alert.title">What your family actually receives</h2>
+      <p class="lead" data-i18n="alert.lead">Not a raw camera feed. A short, time-stamped account of what Neara noticed, what it asked, and who has already been told.</p>
+      <ul class="ticks">
+        <li data-i18n="alert.t1">Sent by app push, LINE message and an automatic phone call</li>
+        <li data-i18n="alert.t2">If nobody acknowledges in 90 seconds, the next family member is called</li>
+        <li data-i18n="alert.t3">One tap to call your parent through Neara's speaker</li>
+      </ul>
+      <p class="note" data-i18n="alert.note">Illustrative scenario based on our designed flow.</p>
+    </div>
+    <div class="phone" aria-label="Example alert shown in the family app">
+      <div class="phone-top"><span>02:16</span><span>Neara</span></div>
+      <div class="alert-card">
+        <p class="alert-head" data-i18n="alert.head">Possible fall · Mom's home</p>
+        <p class="alert-sub" data-i18n="alert.sub">Bathroom · no response after 30 s</p>
+        <ol class="alert-log">
+          <li><time>02:14:03</time><span data-i18n="alert.l1">Bathroom radar detected a fall</span></li>
+          <li><time>02:14:21</time><span data-i18n="alert.l2">Neara reached the bathroom door (it does not go in)</span></li>
+          <li><time>02:14:22</time><span data-i18n="alert.l3">Asked: “Are you okay? Say ‘I'm fine’ if you are.”</span></li>
+          <li class="warn"><time>02:14:52</time><span data-i18n="alert.l4">No answer. Alerting you and the guardian center</span></li>
+          <li><time>02:16:24</time><span data-i18n="alert.l5">No one acknowledged yet. Calling your brother</span></li>
+        </ol>
+        <div class="alert-actions"><span class="a1" data-i18n="alert.b1">I'm on my way</span><span class="a2" data-i18n="alert.b2">Talk through Neara</span></div>
+      </div>
     </div>
   </div>
 </section>
