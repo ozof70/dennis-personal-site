@@ -121,7 +121,7 @@
     $$('.view-tabs button').forEach(x => x.classList.toggle('on', x === b));
     viewImg.style.opacity = 0;
     setTimeout(() => {
-      const v = b.dataset.view; viewImg.src = `/school1/assets/robot-${v}.webp`;
+      const v = b.dataset.view; viewImg.src = `/neara/assets/robot-${v}.webp`;
       [viewImg.width, viewImg.height] = VIEWS[v]; viewImg.alt = `Neara robot, ${v} view`; viewImg.style.opacity = 1;
     }, reduce ? 0 : 200);
   }));

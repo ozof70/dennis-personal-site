@@ -1,4 +1,4 @@
-// Neara pilot sign-ups (/school1). Public POST to apply; reading and deleting need the admin session.
+// Neara pilot sign-ups (/neara). Public POST to apply; reading and deleting need the admin session.
 import {getStore} from '@netlify/blobs';
 import {randomUUID} from 'node:crypto';
 import {json,sameOrigin,validSession} from '../../server/auth.mjs';

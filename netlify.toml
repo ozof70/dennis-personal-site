@@ -89,3 +89,16 @@
   to = "/"
   status = 301
   force = true
+
+# Neara product site moved from /school1 to /neara
+[[redirects]]
+  from = "/school1/*"
+  to = "/neara/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/school1"
+  to = "/neara/"
+  status = 301
+  force = true

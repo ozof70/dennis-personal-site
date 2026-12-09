@@ -444,3 +444,10 @@ html[lang="zh-Hant"] .tech-hero h1,html[lang="ja"] .tech-hero h1{letter-spacing:
   .how-scroll.static .step{position:static;opacity:1;transform:none}
   .how-scroll .how-sticky h2{font-size:1.7rem}
 }
+
+/* footer sources: collapsed by default */
+.footer details.sources{border:0;padding:0;margin:0}
+.footer details.sources summary{padding:4px 24px 4px 0;display:inline-block;font:600 .9rem var(--font);color:var(--muted)}
+.footer details.sources summary::after{content:"+";right:0;font-size:1.1rem}
+.footer details.sources[open] summary{color:var(--text)}
+.footer details.sources ul{margin-top:12px}

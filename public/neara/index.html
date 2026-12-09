@@ -8,15 +8,15 @@
 <meta property="og:title" content="Neara · The home robot that notices a fall">
 <meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://dennis-tw.com/school1/">
-<meta property="og:image" content="https://dennis-tw.com/school1/assets/og.jpg">
+<meta property="og:url" content="https://dennis-tw.com/neara/">
+<meta property="og:image" content="https://dennis-tw.com/neara/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#11100e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/school1/style.css">
+<link rel="stylesheet" href="/neara/style.css">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -30,7 +30,7 @@
     <a href="#why" data-i18n="nav.why">Why Neara</a>
     <a href="#how" data-i18n="nav.how">How it works</a>
     <a href="#product" data-i18n="nav.product">Product</a>
-    <a href="/school1/tech/" data-i18n="nav.tech">Technology</a>
+    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
     <a href="#team" data-i18n="nav.team">Team</a>
   </nav>
   <div class="nav-right">
@@ -49,7 +49,7 @@
 <section class="hero" id="hero">
   <div class="hero-bg" id="stage3d">
     <canvas id="robot3d" role="img" aria-label="Live 3D model of the Neara robot. Drag to rotate." data-i18n-aria="hero.model"></canvas>
-    <img class="stage-fallback" src="/school1/assets/hero-living.webp" alt="" width="1600" height="900">
+    <img class="stage-fallback" src="/neara/assets/hero-living.webp" alt="" width="1600" height="900">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
@@ -93,7 +93,7 @@
     <p class="lead narrow" data-i18n="why.lead">Taiwan became a super-aged society at the end of 2025. More older adults live alone or care for each other while their children work in other cities. When something goes wrong at home, the hardest part often isn't the fall itself. It's how long it takes before anyone knows.</p>
 
     <figure class="why-photo reveal">
-      <img src="/school1/assets/hero-living.webp" width="1600" height="900" loading="lazy" alt="An older woman relaxing on her sofa while the Neara robot waits nearby" data-i18n-alt="hero.alt">
+      <img src="/neara/assets/hero-living.webp" width="1600" height="900" loading="lazy" alt="An older woman relaxing on her sofa while the Neara robot waits nearby" data-i18n-alt="hero.alt">
       <figcaption data-i18n="why.photo">Concept scene: Neara keeps company in the living room. Private rooms stay camera-free.</figcaption>
     </figure>
     <div class="stats reveal">
@@ -113,9 +113,9 @@
     <div class="gaps reveal">
       <h3 class="gaps-title" data-i18n="gaps.title">Three gaps after an accident</h3>
       <div class="gaps-row">
-        <div class="gap"><img src="/school1/assets/gap-0.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap1t">Can't reach the button</h4><p data-i18n="gap1">Unable to operate an emergency device in time</p></div></div>
-        <div class="gap"><img src="/school1/assets/gap-1.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap2t">No one notices</h4><p data-i18n="gap2">No real-time attention while home alone</p></div></div>
-        <div class="gap"><img src="/school1/assets/gap-2.webp" alt="" width="218" height="220"><div><h4 data-i18n="gap3t">Family can't check</h4><p data-i18n="gap3">No continuous view of what's happening at home</p></div></div>
+        <div class="gap"><img src="/neara/assets/gap-0.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap1t">Can't reach the button</h4><p data-i18n="gap1">Unable to operate an emergency device in time</p></div></div>
+        <div class="gap"><img src="/neara/assets/gap-1.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap2t">No one notices</h4><p data-i18n="gap2">No real-time attention while home alone</p></div></div>
+        <div class="gap"><img src="/neara/assets/gap-2.webp" alt="" width="218" height="220"><div><h4 data-i18n="gap3t">Family can't check</h4><p data-i18n="gap3">No continuous view of what's happening at home</p></div></div>
       </div>
       <blockquote class="mission" data-i18n="why.mission">Our mission: shrink the gap between “something happened” and “someone knows.”</blockquote>
     </div>
@@ -130,10 +130,10 @@
     <p class="lead narrow" data-i18n="how.lead">Neara doesn't replace family or professionals. It makes sure help gets connected, fast.</p>
     <div class="flow" id="flow">
       <div class="flow-bar"><span id="flowProgress"></span></div>
-      <article class="step"><img src="/school1/assets/flow-0.webp" alt="" width="294" height="360"><span class="mono">01</span><h3 data-i18n="how.s1t">Detect</h3><p data-i18n="how.s1">Multiple sensors watch: radar in private rooms, robot vision in shared spaces.</p></article>
-      <article class="step"><img src="/school1/assets/flow-1.webp" alt="" width="347" height="360"><span class="mono">02</span><h3 data-i18n="how.s2t">Confirm</h3><p data-i18n="how.s2">Neara moves in to look and asks by voice in everyday Taiwanese Mandarin, with a 30-second window to reply.</p></article>
-      <article class="step"><img src="/school1/assets/flow-2.webp" alt="" width="164" height="360"><span class="mono">03</span><h3 data-i18n="how.s3t">Alert</h3><p data-i18n="how.s3">“I'm fine” cancels. A call for help, or silence, notifies family and the guardian center.</p></article>
-      <article class="step"><img src="/school1/assets/flow-3.webp" alt="" width="207" height="360"><span class="mono">04</span><h3 data-i18n="how.s4t">Hand off</h3><p data-i18n="how.s4">An event summary logs the time, responses and notification status, so family knows exactly what happened.</p></article>
+      <article class="step"><img src="/neara/assets/flow-0.webp" alt="" width="294" height="360"><span class="mono">01</span><h3 data-i18n="how.s1t">Detect</h3><p data-i18n="how.s1">Multiple sensors watch: radar in private rooms, robot vision in shared spaces.</p></article>
+      <article class="step"><img src="/neara/assets/flow-1.webp" alt="" width="347" height="360"><span class="mono">02</span><h3 data-i18n="how.s2t">Confirm</h3><p data-i18n="how.s2">Neara moves in to look and asks by voice in everyday Taiwanese Mandarin, with a 30-second window to reply.</p></article>
+      <article class="step"><img src="/neara/assets/flow-2.webp" alt="" width="164" height="360"><span class="mono">03</span><h3 data-i18n="how.s3t">Alert</h3><p data-i18n="how.s3">“I'm fine” cancels. A call for help, or silence, notifies family and the guardian center.</p></article>
+      <article class="step"><img src="/neara/assets/flow-3.webp" alt="" width="207" height="360"><span class="mono">04</span><h3 data-i18n="how.s4t">Hand off</h3><p data-i18n="how.s4">An event summary logs the time, responses and notification status, so family knows exactly what happened.</p></article>
     </div>
     <p class="scroll-hint" aria-hidden="true" data-i18n="how.hint">Keep scrolling</p>
   </div>
@@ -194,7 +194,7 @@
           <button type="button" data-view="back" data-i18n="product.back">Back</button>
         </div>
         <div class="view-stage">
-          <img id="viewImg" src="/school1/assets/robot-front.webp" alt="Neara robot, front view" width="294" height="346">
+          <img id="viewImg" src="/neara/assets/robot-front.webp" alt="Neara robot, front view" width="294" height="346">
           <div class="dims mono"><span>W 20 cm</span><span>L 23 cm</span><span>H 20 cm</span></div>
         </div>
       </div>
@@ -213,22 +213,22 @@
     <div class="leds reveal">
       <h3 data-i18n="product.ledTitle">It tells you how it's doing</h3>
       <div class="led-row">
-        <figure><img src="/school1/assets/led-0.webp" alt="" width="114" height="100"><figcaption data-i18n="led0">Idle · companion</figcaption></figure>
-        <figure><img src="/school1/assets/led-1.webp" alt="" width="114" height="100"><figcaption data-i18n="led1">Patrolling</figcaption></figure>
-        <figure><img src="/school1/assets/led-2.webp" alt="" width="114" height="100"><figcaption data-i18n="led2">Chatting</figcaption></figure>
-        <figure><img src="/school1/assets/led-3.webp" alt="" width="114" height="100"><figcaption data-i18n="led3">Checking</figcaption></figure>
-        <figure class="alert"><img src="/school1/assets/led-4.webp" alt="" width="114" height="100"><figcaption data-i18n="led4">Emergency</figcaption></figure>
+        <figure><img src="/neara/assets/led-0.webp" alt="" width="114" height="100"><figcaption data-i18n="led0">Idle · companion</figcaption></figure>
+        <figure><img src="/neara/assets/led-1.webp" alt="" width="114" height="100"><figcaption data-i18n="led1">Patrolling</figcaption></figure>
+        <figure><img src="/neara/assets/led-2.webp" alt="" width="114" height="100"><figcaption data-i18n="led2">Chatting</figcaption></figure>
+        <figure><img src="/neara/assets/led-3.webp" alt="" width="114" height="100"><figcaption data-i18n="led3">Checking</figcaption></figure>
+        <figure class="alert"><img src="/neara/assets/led-4.webp" alt="" width="114" height="100"><figcaption data-i18n="led4">Emergency</figcaption></figure>
       </div>
     </div>
 
     <div class="life reveal">
-      <figure><img src="/school1/assets/life-1.webp" alt="" width="390" height="191" loading="lazy"><figcaption data-i18n="life1">Companion · patrol · guard</figcaption></figure>
-      <figure><img src="/school1/assets/life-2.webp" alt="" width="327" height="191" loading="lazy"><figcaption data-i18n="life2">Rugs, mats and thresholds</figcaption></figure>
-      <figure><img src="/school1/assets/life-3.webp" alt="" width="306" height="191" loading="lazy"><figcaption data-i18n="life3">Docks itself when low</figcaption></figure>
+      <figure><img src="/neara/assets/life-1.webp" alt="" width="390" height="191" loading="lazy"><figcaption data-i18n="life1">Companion · patrol · guard</figcaption></figure>
+      <figure><img src="/neara/assets/life-2.webp" alt="" width="327" height="191" loading="lazy"><figcaption data-i18n="life2">Rugs, mats and thresholds</figcaption></figure>
+      <figure><img src="/neara/assets/life-3.webp" alt="" width="306" height="191" loading="lazy"><figcaption data-i18n="life3">Docks itself when low</figcaption></figure>
     </div>
 
     <div class="family reveal">
-      <img src="/school1/assets/family-call.webp" alt="A grandmother waves at her daughter and granddaughter on a TV video call, with Neara on the rug" width="923" height="971" loading="lazy" data-i18n-alt="family.alt">
+      <img src="/neara/assets/family-call.webp" alt="A grandmother waves at her daughter and granddaughter on a TV video call, with Neara on the rug" width="923" height="971" loading="lazy" data-i18n-alt="family.alt">
       <div>
         <h3 data-i18n="family.title">Family, one tap away</h3>
         <ul class="ticks">
@@ -377,8 +377,8 @@
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
-    <div class="sources">
-      <p class="mono" data-i18n="foot.src">Sources</p>
+    <details class="sources">
+      <summary data-i18n="foot.src">Sources</summary>
       <ul>
         <li><a href="https://www.mohw.gov.tw/fp-4635-51615-1.html" target="_blank" rel="noopener">MOHW: Fall prevention for older adults (2017 survey)</a></li>
         <li><a href="https://udn.com/news/story/7266/9254576" target="_blank" rel="noopener">Ministry of the Interior via UDN: Taiwan 65+ reaches 20.06% (Dec 2025)</a></li>
@@ -387,13 +387,13 @@
         <li><a href="https://www.who.int/news-room/fact-sheets/detail/falls" target="_blank" rel="noopener">WHO: Falls fact sheet</a></li>
         <li><a href="https://www.mohw.gov.tw/cp-16-76421-1.html" target="_blank" rel="noopener">NHIA: The golden window for saving lives (2023)</a></li>
       </ul>
-    </div>
+    </details>
   </div>
 </footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script src="/school1/i18n.js"></script>
-<script src="/school1/app.js"></script>
-<script type="module" src="/school1/model.js"></script>
+<script src="/neara/i18n.js"></script>
+<script src="/neara/app.js"></script>
+<script type="module" src="/neara/model.js"></script>
 </body>
 </html>
