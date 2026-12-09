@@ -37,10 +37,16 @@
 
 <main>
 <section class="tech-hero">
-  <div class="wrap">
+  <div class="wrap tech-hero-grid">
+    <div>
     <h1 data-i18n="t.title">How Neara is built</h1>
     <p class="lead narrow" data-i18n="t.lead">A home robot that has to be right at 2 a.m. That shapes every decision below: what runs on the device, what goes to the cloud, and what never leaves the home.</p>
     <p class="note" data-i18n="t.status">Design proposal for the pilot unit. Named components are candidates we are validating, not final choices.</p>
+    </div>
+    <div class="term" id="term" aria-label="Simulated event log from the robot's event engine">
+      <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
+      <pre class="term-body" id="termBody" aria-live="off"></pre>
+    </div>
   </div>
 </section>
 
@@ -140,9 +146,9 @@
         <path d="M1010 96 V140 H85 V100" class="d-line d-dash" marker-end="url(#ar2)"/><text x="560" y="132" text-anchor="middle" class="d-st" data-i18n="sm.e9">logged, back to idle</text>
       </svg>
     </div>
-    <div class="term" id="term" aria-label="Simulated event log from the robot's event engine">
-      <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
-      <pre class="term-body" id="termBody" aria-live="off"></pre>
+        <div class="term code-card" id="codeCard">
+      <div class="term-bar"><i></i><i></i><i></i><span>robot/event_engine/engine.py</span><em data-i18n="code.tag">excerpt</em></div>
+      <pre class="term-body code-body" id="codeBody"></pre>
     </div>
     <p class="note" data-i18n="s.note">A help word (“救命”, “help”, “好痛”) at any moment jumps straight to Alerting. Losing power or network mid-event also escalates, from the device or the cloud, whichever notices first.</p>
 

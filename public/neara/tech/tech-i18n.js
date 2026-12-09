@@ -95,3 +95,5 @@ Object.assign(window.NEARA_I18N.ja, {
 });
 Object.assign(window.NEARA_I18N.zh, { 'term.sim': '模擬資料' });
 Object.assign(window.NEARA_I18N.ja, { 'term.sim': 'シミュレーション' });
+Object.assign(window.NEARA_I18N.zh, { 'code.tag': '程式摘錄' });
+Object.assign(window.NEARA_I18N.ja, { 'code.tag': 'コード抜粋' });

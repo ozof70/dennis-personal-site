@@ -37,6 +37,18 @@
     new IntersectionObserver(([e]) => (e.isIntersecting ? onIn : onOut || (() => {}))(), { threshold }).observe(el);
   };
 
+  /* type text into an element at msPerChar, driven by elapsed time so throttled timers can't slow it down */
+  const typeInto = (el, text, msPerChar, isLive = () => true) => new Promise(resolve => {
+    const t0 = performance.now();
+    const step = () => {
+      if (!isLive()) return resolve();
+      const n = Math.min(text.length, Math.floor((performance.now() - t0) / msPerChar) + 1);
+      el.textContent = text.slice(0, n);
+      if (n >= text.length) resolve(); else setTimeout(step, 16);
+    };
+    step();
+  });
+
   /* ---------- reveal ---------- */
   const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { threshold: .15 });
   $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; rev.observe(el); });
@@ -101,7 +113,7 @@
         if (!running) return;
         highlight(state);
         const row = document.createElement('span'); row.className = 'row'; body.append(row);
-        for (let i = 1; i <= line.length && running; i += 3) { row.textContent = line.slice(0, i); await sleep(8); }
+        await typeInto(row, line, 3, () => running);
         row.innerHTML = colour(line) + '\n';
         body.scrollTop = body.scrollHeight;
         await sleep(state === 'ask' ? 1600 : 900);
@@ -113,6 +125,63 @@
   if (reduce && body) {
     body.innerHTML = '<span class="p">$</span> neara logs --follow event_engine\n' + SCRIPTS[0]('evt_7f3a').map(([, l]) => colour(l)).join('\n');
   } else watch($('#term'), play, stop, 0.2);
+
+  /* ---------- event engine source types itself out, with syntax colours ---------- */
+  const codeBody = $('#codeBody');
+  const CODE = `class EventEngine:
+    ASK_WINDOW_S = 30        # seconds to answer the voice check
+    RELAY_TIMEOUT_S = 90     # seconds before the next family member
+
+    def on_trigger(self, source, confidence):
+        self.event = Event.new(source=source, confidence=confidence)
+        self.go(State.APPROACHING, goal=safe_viewpoint(source.room))
+
+    def on_arrived(self):
+        self.go(State.ASKING)
+        self.voice.say("您還好嗎？沒事請說『我沒事』")
+        self.timer.start(self.ASK_WINDOW_S, self.on_no_answer)
+
+    def on_speech(self, text, confidence):
+        if is_help_word(text):
+            return self.alert(reason="help_word")
+        if intent(text) == "ok" and confidence >= 0.85:
+            return self.go(State.CANCELLED)
+        # an unclear answer never cancels: when unsure, escalate
+        self.alert(reason="unclear")
+
+    def on_no_answer(self):
+        self.alert(reason="no_response")
+
+    def alert(self, reason):
+        self.go(State.ALERTING, reason=reason)
+        self.relay.start(self.event, timeout_s=self.RELAY_TIMEOUT_S)`;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const hl = line => {
+    const ci = line.indexOf('#'); let code = ci >= 0 ? line.slice(0, ci) : line, cm = ci >= 0 ? line.slice(ci) : '';
+    code = esc(code)
+      .replace(/("[^"]*")/g, '<span class="st">$1</span>')
+      .replace(/\b(class|def|return|if|and|self)\b/g, '<span class="kw">$1</span>')
+      .replace(/\b([a-z_]+)(?=\()/g, '<span class="fn">$1</span>')
+      .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="nu">$1</span>');
+    return code + (cm ? `<span class="cm">${esc(cm)}</span>` : '');
+  };
+  if (codeBody) {
+    const lines = CODE.split('\n');
+    if (reduce) codeBody.innerHTML = lines.map(l => `<span class="ln">${hl(l) || ' '}</span>`).join('');
+    else {
+      let typed = false;
+      watch(codeBody, async () => {
+        if (typed) return; typed = true;
+        for (const l of lines) {
+          const row = document.createElement('span'); row.className = 'ln cur'; codeBody.append(row);
+          await typeInto(row, l, 5);
+          row.innerHTML = hl(l) || ' '; row.classList.remove('cur');
+          await new Promise(r => setTimeout(r, l.trim() ? 60 : 140));
+        }
+        codeBody.lastElementChild?.classList.add('cur');
+      }, null, 0.15);
+    }
+  }
 
   /* ---------- latency budget fills in order while a clock runs ---------- */
   const budget = $('.budget'), ticker = $('#ticker');
@@ -142,7 +211,7 @@
     tree.classList.add('typing');
     watch(tree, async () => {
       if (done) return; done = true;
-      for (let i = 0; i <= full.length; i += 4) { tree.textContent = full.slice(0, i); await new Promise(r => setTimeout(r, 6)); }
+      await typeInto(tree, full, 2);
       tree.textContent = full; tree.classList.remove('typing');
     }, null, 0.2);
   }

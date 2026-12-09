@@ -451,3 +451,15 @@ html[lang="zh-Hant"] .tech-hero h1,html[lang="ja"] .tech-hero h1{letter-spacing:
 .footer details.sources summary::after{content:"+";right:0;font-size:1.1rem}
 .footer details.sources[open] summary{color:var(--text)}
 .footer details.sources ul{margin-top:12px}
+
+/* tech hero: title left, live event log right */
+.tech-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.tech-hero .term{margin-top:0;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,179,71,.12)}
+.tech-hero .term-body{height:300px}
+@media (max-width:960px){.tech-hero-grid{grid-template-columns:1fr;gap:28px}.tech-hero .term-body{height:260px;font-size:11.5px}}
+.code-card{margin-top:20px}
+.code-body{height:auto;max-height:none;min-height:200px;white-space:pre;overflow-x:auto;word-break:normal;counter-reset:ln}
+.code-body .ln{display:block;padding-left:3.2em;position:relative}
+.code-body .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:2.2em;text-align:right;color:#5d564d}
+.code-body .kw{color:#f0a36b}.code-body .fn{color:#8fb9d6}.code-body .st{color:#c9d79a}.code-body .cm{color:#7d756a;font-style:italic}.code-body .nu{color:#e6c27a}
+.code-body .ln.cur::after{content:"▋";color:var(--amber);animation:blink 1s steps(1) infinite}
