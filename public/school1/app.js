@@ -120,29 +120,15 @@
     }, reduce ? 0 : 200);
   }));
 
-  /* ---------- custom cursor: crosshair ring + radar ping on click ---------- */
-  if (matchMedia('(pointer: fine)').matches && !reduce) {
-    const root = document.documentElement, dot = $('.cursor-dot'), ring = $('.cursor-ring');
-    let x = -100, y = -100, rx = -100, ry = -100;
-    root.classList.add('has-cursor');
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`;
-      const t = e.target;
-      root.classList.toggle('cursor-drag', !!t.closest?.('#robot3d'));
-      root.classList.toggle('cursor-hover', !!t.closest?.('a,button,summary,label,.step,.life figure'));
-    }, { passive: true });
+  /* ---------- click effect: a radar ping where you click (normal cursor otherwise) ---------- */
+  if (!reduce) {
     addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse') return;
-      root.classList.add('cursor-down');
-      const p = document.createElement('span'); p.className = 'ping'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
-      document.body.append(p); setTimeout(() => p.remove(), 750);
+      for (const delay of [0, 120]) {
+        const p = document.createElement('span'); p.className = 'ping'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+        p.style.animationDelay = delay + 'ms'; document.body.append(p); setTimeout(() => p.remove(), 800 + delay);
+      }
     });
-    addEventListener('pointerup', () => root.classList.remove('cursor-down'));
-    document.addEventListener('mouseleave', () => { dot.style.opacity = ring.style.opacity = 0; });
-    document.addEventListener('mouseenter', () => { dot.style.opacity = ring.style.opacity = ''; });
-    const follow = () => { rx += (x - rx) * .2; ry += (y - ry) * .2; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(follow); };
-    follow();
   }
 
   /* ---------- background: a home floor plan with Neara on patrol ---------- */

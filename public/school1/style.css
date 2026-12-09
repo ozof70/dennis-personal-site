@@ -32,21 +32,9 @@ h1,h2{text-wrap:balance}
 /* background: animated floor plan (drawn in app.js) */
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
-/* custom cursor (fine pointers only, enabled by app.js) */
-.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:200;opacity:0;transition:opacity .2s}
-.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
-.cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,179,71,.6);transition:opacity .2s,width .25s,height .25s,margin .25s,border-color .25s,background .25s}
-.cursor-ring::before,.cursor-ring::after{content:"";position:absolute;background:rgba(255,179,71,.7)}
-.cursor-ring::before{left:50%;top:-5px;width:1px;height:5px}
-.cursor-ring::after{top:50%;left:-5px;height:1px;width:5px}
-html.has-cursor .cursor-dot,html.has-cursor .cursor-ring{opacity:1}
-html.has-cursor,html.has-cursor a,html.has-cursor button,html.has-cursor summary,html.has-cursor label{cursor:none}
-html.has-cursor input,html.has-cursor textarea{cursor:text}
-html.cursor-hover .cursor-ring{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,179,71,.08);border-color:var(--amber)}
-html.cursor-drag .cursor-ring{width:70px;height:70px;margin:-35px 0 0 -35px;border-style:dashed}
-html.cursor-down .cursor-ring{width:24px;height:24px;margin:-12px 0 0 -12px}
-.ping{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--amber);pointer-events:none;z-index:199;animation:ping-out .7s ease-out forwards}
-@keyframes ping-out{to{transform:scale(7);opacity:0}}
+/* click effect */
+.ping{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--amber);pointer-events:none;z-index:199;opacity:0;animation:ping-out .7s ease-out both}
+@keyframes ping-out{from{opacity:.9}to{transform:scale(7);opacity:0}}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:14px 28px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -102,7 +90,8 @@ html[lang="zh-Hant"] .tagline,html[lang="ja"] .tagline{font-family:var(--font);f
 .stage3d::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(239,230,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(239,230,216,.045) 1px,transparent 1px);background-size:40px 40px;
   mask-image:radial-gradient(ellipse at 50% 70%,#000 20%,transparent 70%)}
-#robot3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none}
+#robot3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none;cursor:grab}
+#robot3d:active{cursor:grabbing}
 .stage-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);width:52%;border-radius:12px;display:none}
 .stage3d.no-webgl .stage-fallback{display:block}
 .stage3d.no-webgl #robot3d,.stage3d.no-webgl .drag-hint,.stage3d.no-webgl .faces{display:none}
