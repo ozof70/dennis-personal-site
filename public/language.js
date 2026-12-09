@@ -627,13 +627,13 @@ function applyLanguage(language){
  document.querySelectorAll('[data-copy]').forEach(node=>{const pair=resumeCopy[node.dataset.copy];if(pair)node.textContent=pair[en?1:0];});
  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===language)));
  document.querySelector('.header .brand').setAttribute('aria-label',en?'Dennis home':'Dennis 首頁');
- document.querySelector('.header nav').setAttribute('aria-label',en?'Main navigation':'主選單');
+ document.querySelector('.header nav')?.setAttribute('aria-label',en?'Main navigation':'主選單');
  document.querySelector('.social-links').setAttribute('aria-label',en?'Social links':'社群連結');
- for(const [key,name] of Object.entries({instagram:'Instagram',linkedin:'LinkedIn',github:'GitHub'}))document.querySelector(`[data-social=${key}]`).setAttribute('aria-label',en?`Dennis on ${name} (opens in a new tab)`:`Dennis 的 ${name}（另開分頁）`);
+ for(const [key,name] of Object.entries({instagram:'Instagram',linkedin:'LinkedIn',github:'GitHub'}))document.querySelector(`[data-social=${key}]`)?.setAttribute('aria-label',en?`Dennis on ${name} (opens in a new tab)`:`Dennis 的 ${name}（另開分頁）`);
  document.querySelector('footer a[href="#home"]').setAttribute('aria-label',en?'Back to top':'回到頂部');
  document.querySelector('.footer-admin')?.setAttribute('aria-label',en?'Manage portfolio':'作品管理');
  const page=document.documentElement.dataset.page;document.title=page==='home'?'Dennis Hsiao':resumeCopy['page-'+page][en?1:0]+' — Dennis Hsiao';
- const description=en?'Dennis Hsiao: Co-Founder at IceFeather Tech and Business Development Lead at EUVORA AI and Land Economics student at NCCU. A timeline of work, entrepreneurship, and learning.':'Dennis Hsiao 的個人履歷：冰羽科技共同創辦人、EUVORA AI 商務發展負責人、政大地政學系，與我的工作、學習歷程。';
+ const description='Dennis Hsiao — Instagram & LinkedIn.';
  document.querySelector('meta[name=description]').content=description;document.querySelector('meta[property="og:title"]').content=document.title;document.querySelector('meta[property="og:description"]').content=description;
  try{localStorage.setItem('dennis-language',language);}catch{}
  document.dispatchEvent(new Event('languagechange'));

@@ -70,3 +70,22 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Resume pages removed — send old links to the homepage
+[[redirects]]
+  from = "/experience/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/education/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/certifications/*"
+  to = "/"
+  status = 301
+  force = true
