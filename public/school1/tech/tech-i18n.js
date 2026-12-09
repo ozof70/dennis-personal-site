@@ -93,3 +93,5 @@ Object.assign(window.NEARA_I18N.ja, {
   'g.title':'コード構成','g.lead':'リポジトリは 1 つ。イベント形式を変えるときは、ロボット側とクラウド側を同じレビューで確認します。',
   't.cta':'一緒に作りませんか？'
 });
+Object.assign(window.NEARA_I18N.zh, { 'term.sim': '模擬資料' });
+Object.assign(window.NEARA_I18N.ja, { 'term.sim': 'シミュレーション' });

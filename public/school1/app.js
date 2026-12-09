@@ -97,16 +97,22 @@
     clearInterval(hudTimer); manualFace = +b.dataset.face; setFace(manualFace); hudRender();
   }));
 
-  /* ---------- how-it-works stepper ---------- */
-  const steps = $$('#flow .step'), bar = $('#flowProgress');
-  let si = 0, flowTimer;
-  const showStep = i => { si = i; steps.forEach((s, k) => s.classList.toggle('on', k <= i)); bar.style.width = ((i + 1) / steps.length * 100) + '%'; };
-  steps.forEach((s, i) => s.addEventListener('mouseenter', () => { showStep(i); clearInterval(flowTimer); }));
-  new IntersectionObserver(es => es.forEach(e => {
-    clearInterval(flowTimer);
-    if (e.isIntersecting && !reduce) { showStep(0); flowTimer = setInterval(() => showStep((si + 1) % steps.length), 1800); }
-  }), { threshold: .3 }).observe($('#flow'));
-  if (reduce) showStep(steps.length - 1);
+  /* ---------- how-it-works: the section pins and scrolling walks through the four steps ---------- */
+  const howSec = $('#how'), steps = $$('#flow .step'), bar = $('#flowProgress');
+  const showStep = (i, p) => {
+    steps.forEach((s, k) => { s.classList.toggle('on', k <= i); s.classList.toggle('current', k === i); });
+    bar.style.width = (p ?? (i + 1) / steps.length) * 100 + '%';
+  };
+  if (reduce) { howSec.classList.add('static'); showStep(steps.length - 1, 1); }
+  else {
+    const onHow = () => {
+      const r = howSec.getBoundingClientRect(), span = howSec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / span));
+      showStep(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999 + 0.0001)), Math.max(p, 1 / steps.length * 0.25));
+      howSec.classList.toggle('done', p > 0.97);
+    };
+    addEventListener('scroll', onHow, { passive: true }); addEventListener('resize', onHow); onHow();
+  }
 
   /* ---------- product views ---------- */
   const viewImg = $('#viewImg');

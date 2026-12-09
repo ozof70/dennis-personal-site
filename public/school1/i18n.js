@@ -225,3 +225,5 @@ Object.assign(window.NEARA_I18N.ja, {
 
 Object.assign(window.NEARA_I18N.zh,{'hero.tagline2':'發現跌倒，開口關心，立刻通知你。'});
 Object.assign(window.NEARA_I18N.ja,{'hero.tagline2':'転倒に気づき、声をかけ、すぐ知らせる。'});
+Object.assign(window.NEARA_I18N.zh,{'how.hint':'繼續往下滑'});
+Object.assign(window.NEARA_I18N.ja,{'how.hint':'スクロールして進む'});

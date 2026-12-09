@@ -12,7 +12,7 @@ html[lang="zh-Hant"]{--font:"Noto Sans TC","IBM Plex Sans",system-ui,sans-serif}
 html[lang="ja"]{--font:"IBM Plex Sans JP","IBM Plex Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 ::selection{background:var(--amber);color:#1a1208}
@@ -400,3 +400,47 @@ html[lang="zh-Hant"] .tech-hero h1,html[lang="ja"] .tech-hero h1{letter-spacing:
 .cta-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:40px}
 @media (max-width:960px){.principles{grid-template-columns:1fr 1fr;gap:24px 28px}.stack,.two-col{grid-template-columns:1fr}}
 @media (max-width:600px){.principles{grid-template-columns:1fr}.stack div{grid-template-columns:1fr;gap:4px}.budget{height:auto;flex-wrap:wrap}.budget span{flex:1 1 40%!important;padding:10px 12px}}
+
+/* tech page motion */
+.d-packet{fill:var(--amber);filter:drop-shadow(0 0 4px rgba(255,179,71,.9))}
+.d-packet.slow{fill:var(--cream);opacity:.7}
+.d-state rect{transition:stroke .3s,fill .3s,filter .3s}
+.d-state.on rect{stroke:var(--amber);stroke-width:2.5;fill:rgba(255,179,71,.16);filter:drop-shadow(0 0 10px rgba(255,179,71,.55))}
+.d-state.d-alert.on rect{stroke:var(--red);fill:rgba(255,90,79,.2);filter:drop-shadow(0 0 10px rgba(255,90,79,.6))}
+.d-state.d-ok.on rect{stroke:#9fd8a8;fill:rgba(159,216,168,.14);filter:drop-shadow(0 0 10px rgba(159,216,168,.5))}
+.term{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0a09}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line2);font-size:.8rem;color:var(--muted)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#3a352f}
+.term-bar span{margin-left:8px;font-family:var(--mono)}
+.term-bar em{margin-left:auto;font-style:normal;font-size:.74rem;border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+.term-body{margin:0;height:236px;overflow:auto;padding:14px 16px;font:12.5px/1.75 var(--mono);color:#cfc6b8;white-space:pre-wrap;word-break:break-all}
+.term-body .p{color:var(--amber)}
+.term-body .k{color:#8fb9d6}.term-body .s{color:#c9d79a}.term-body .n{color:#f0a36b}
+.term-body .row:last-child::after{content:"▋";color:var(--amber);animation:blink 1s steps(1) infinite;margin-left:2px}
+.budget span{transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.budget span.fill{transform:none}
+.ticker{display:inline-block;min-width:5.2em;font:600 1rem var(--mono);color:var(--amber);font-variant-numeric:tabular-nums}
+.tree code.typing::after{content:"▋";color:var(--amber);animation:blink 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.budget span{transform:none}}
+@keyframes blink{50%{opacity:0}}
+
+/* how it works: pinned while the four steps play */
+.how-scroll{position:relative;height:340vh}
+.how-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:60px;overflow:hidden}
+.how-scroll .step{opacity:.38;transform:none}
+.how-scroll .step.on{opacity:.75}
+.how-scroll .step.current{opacity:1;border-color:var(--amber);transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(255,179,71,.55)}
+.how-scroll .flow-bar span{transition:width .15s linear}
+.scroll-hint{margin-top:26px;color:var(--muted);font-size:.86rem;display:flex;align-items:center;gap:8px;transition:opacity .3s}
+.scroll-hint::after{content:"↓";color:var(--amber);animation:hint 1.4s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(4px)}}
+.how-scroll.done .scroll-hint{opacity:0}
+.how-scroll.static{height:auto}.how-scroll.static .how-sticky{position:static;height:auto;padding:100px 0}
+.bounds-sec{padding-top:0}
+@media (max-width:960px){
+  .how-scroll .flow{grid-template-columns:1fr;position:relative;min-height:330px;margin-top:28px}
+  .how-scroll .step{position:absolute;left:0;right:0;top:22px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none}
+  .how-scroll .step.current{opacity:1;transform:none;pointer-events:auto}
+  .how-scroll.static .step{position:static;opacity:1;transform:none}
+  .how-scroll .how-sticky h2{font-size:1.7rem}
+}

@@ -48,10 +48,10 @@
   <div class="wrap">
     <h2 data-i18n="p.title">Four engineering principles</h2>
     <div class="principles">
-      <article><b>1</b><h3 data-i18n="p1t">The safety path runs on the robot</h3><p data-i18n="p1">Detection, the voice check and the local alarm never wait for the internet. The cloud adds reach, not judgment.</p></article>
-      <article><b>2</b><h3 data-i18n="p2t">When unsure, escalate</h3><p data-i18n="p2">Silence, unclear speech or a sensor fault all count as “no answer”. A false alarm costs a phone call; a missed fall can cost much more.</p></article>
-      <article><b>3</b><h3 data-i18n="p3t">Video stays in the home</h3><p data-i18n="p3">Frames are processed in memory and discarded. Only events leave the house: what happened, when, and who was told.</p></article>
-      <article><b>4</b><h3 data-i18n="p4t">Every alert is accountable</h3><p data-i18n="p4">Each event has one ID, a full timeline and a delivery receipt for every notification, so nothing is silently dropped.</p></article>
+      <article class="reveal"><b>1</b><h3 data-i18n="p1t">The safety path runs on the robot</h3><p data-i18n="p1">Detection, the voice check and the local alarm never wait for the internet. The cloud adds reach, not judgment.</p></article>
+      <article class="reveal"><b>2</b><h3 data-i18n="p2t">When unsure, escalate</h3><p data-i18n="p2">Silence, unclear speech or a sensor fault all count as “no answer”. A false alarm costs a phone call; a missed fall can cost much more.</p></article>
+      <article class="reveal"><b>3</b><h3 data-i18n="p3t">Video stays in the home</h3><p data-i18n="p3">Frames are processed in memory and discarded. Only events leave the house: what happened, when, and who was told.</p></article>
+      <article class="reveal"><b>4</b><h3 data-i18n="p4t">Every alert is accountable</h3><p data-i18n="p4">Each event has one ID, a full timeline and a delivery receipt for every notification, so nothing is silently dropped.</p></article>
     </div>
   </div>
 </section>
@@ -140,6 +140,10 @@
         <path d="M1010 96 V140 H85 V100" class="d-line d-dash" marker-end="url(#ar2)"/><text x="560" y="132" text-anchor="middle" class="d-st" data-i18n="sm.e9">logged, back to idle</text>
       </svg>
     </div>
+    <div class="term" id="term" aria-label="Simulated event log from the robot's event engine">
+      <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
+      <pre class="term-body" id="termBody" aria-live="off"></pre>
+    </div>
     <p class="note" data-i18n="s.note">A help word (“救命”, “help”, “好痛”) at any moment jumps straight to Alerting. Losing power or network mid-event also escalates, from the device or the cloud, whichever notices first.</p>
 
     <h3 class="sub-h" data-i18n="l.title">Latency budget: fall to first family alert</h3>
@@ -149,7 +153,7 @@
       <span style="flex:30" class="b3"><b>30 s</b><i data-i18n="l3">ask</i></span>
       <span style="flex:5" class="b4"><b>≤5 s</b><i data-i18n="l4">notify</i></span>
     </div>
-    <p class="budget-total"><b data-i18n="l.total">Under 60 seconds</b> <span data-i18n="l.totalSub">design target, measured on every test run</span></p>
+    <p class="budget-total"><span class="ticker" id="ticker">00.0 s</span><b data-i18n="l.total">Under 60 seconds</b> <span data-i18n="l.totalSub">design target, measured on every test run</span></p>
   </div>
 </section>
 
@@ -222,7 +226,7 @@
   <div class="wrap">
     <h2 data-i18n="g.title">Code layout</h2>
     <p class="lead narrow" data-i18n="g.lead">One repository, so a change to the event format is reviewed on the robot and in the cloud at the same time.</p>
-<pre class="tree"><code>neara/
+<pre class="tree" id="tree"><code>neara/
 ├── robot/                 ROS 2 workspace
 │   ├── perception/        pose estimation + fall classifier
 │   ├── radar_bridge/      mmWave events → ROS topics
