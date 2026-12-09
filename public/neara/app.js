@@ -214,6 +214,7 @@
     finally { btn.disabled = false; }
   });
 
+  window.startNearaTerm?.($('#homeTerm'), $('#homeTermBody'));
   setLang(initialLang());
   // If the 3D module cannot load (offline CDN, old browser), show the still image instead.
   setTimeout(() => { if (!window.NEARA_3D_READY) $('#stage3d')?.classList.add('no-webgl'); }, 8000);

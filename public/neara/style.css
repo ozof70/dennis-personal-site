@@ -463,3 +463,40 @@ html[lang="zh-Hant"] .tech-hero h1,html[lang="ja"] .tech-hero h1{letter-spacing:
 .code-body .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:2.2em;text-align:right;color:#5d564d}
 .code-body .kw{color:#f0a36b}.code-body .fn{color:#8fb9d6}.code-body .st{color:#c9d79a}.code-body .cm{color:#7d756a;font-style:italic}.code-body .nu{color:#e6c27a}
 .code-body .ln.cur::after{content:"▋";color:var(--amber);animation:blink 1s steps(1) infinite}
+
+/* homepage technology section */
+.tech-home{border-top:1px solid var(--line2);background:linear-gradient(180deg,var(--bg2),var(--bg) 70%)}
+.tech-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pipe{display:flex;align-items:stretch;margin-top:40px}
+.pipe-node{flex:1 1 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:grid;gap:6px;align-content:start}
+.pipe-node.key{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,179,71,.12),var(--panel))}
+.pipe-node b{font:700 1.08rem var(--display);font-stretch:100%}
+html[lang="zh-Hant"] .pipe-node b,html[lang="ja"] .pipe-node b{font-family:var(--font)}
+.pipe-node span{color:var(--muted);font-size:.86rem;line-height:1.5}
+.pipe-link{flex:0 0 92px;position:relative;display:flex;align-items:center;justify-content:center}
+.pipe-link i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;
+  background:repeating-linear-gradient(90deg,rgba(239,230,216,.35) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flow 0.9s linear infinite}
+.pipe-link.hot i{background:repeating-linear-gradient(90deg,var(--amber) 0 8px,transparent 8px 14px);background-size:28px 2px;height:3px;animation-duration:.6s}
+.pipe-link i::after{content:"";position:absolute;right:-1px;top:50%;width:0;height:0;border-left:7px solid rgba(239,230,216,.6);border-top:5px solid transparent;border-bottom:5px solid transparent;transform:translateY(-50%)}
+.pipe-link em{position:relative;top:-18px;font-style:normal;font-size:.72rem;color:var(--muted);background:var(--bg2);padding:0 4px;text-align:center;line-height:1.3}
+.pipe-link.hot em{color:var(--amber)}
+@keyframes flow{to{background-position:24px 0}}
+.tech-home-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.tech-home .term{margin-top:0}
+.tech-home .term-body{height:270px}
+.tech-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tech-facts div{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:18px}
+.tech-facts dt{font:700 1.6rem var(--display);font-stretch:112%;color:var(--amber)}
+html[lang="zh-Hant"] .tech-facts dt,html[lang="ja"] .tech-facts dt{font-family:var(--font);font-size:1.3rem}
+.tech-facts dd{margin:6px 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}
+@media (max-width:960px){
+  .pipe{flex-direction:column}
+  .pipe-link{flex-basis:54px}
+  .pipe-link i{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0;background:repeating-linear-gradient(180deg,rgba(239,230,216,.35) 0 6px,transparent 6px 12px);background-size:2px 24px;animation-name:flowv}
+  .pipe-link.hot i{width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--amber) 0 8px,transparent 8px 14px);background-size:3px 28px}
+  .pipe-link i::after{right:auto;top:auto;bottom:-2px;left:50%;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid rgba(239,230,216,.6);border-bottom:0;transform:translateX(-50%)}
+  .pipe-link em{top:0;left:22px;position:absolute;left:calc(50% + 14px);text-align:left}
+  .tech-home-grid{grid-template-columns:1fr}
+}
+@keyframes flowv{to{background-position:0 24px}}
+@media (prefers-reduced-motion:reduce){.pipe-link i{animation:none}}

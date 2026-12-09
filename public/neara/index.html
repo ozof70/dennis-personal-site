@@ -30,7 +30,7 @@
     <a href="#why" data-i18n="nav.why">Why Neara</a>
     <a href="#how" data-i18n="nav.how">How it works</a>
     <a href="#product" data-i18n="nav.product">Product</a>
-    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
+    <a href="#tech" data-i18n="nav.tech">Technology</a>
     <a href="#team" data-i18n="nav.team">Team</a>
   </nav>
   <div class="nav-right">
@@ -84,6 +84,38 @@
     <div><b>≥18<small>/20</small></b><span data-i18n="hero.f4">end-to-end test target before home trials*</span></div>
   </div>
   <p class="wrap spec-foot" data-i18n="hero.foot">* Target for our prototype test plan, not a result yet.</p>
+</section>
+
+<!-- TECHNOLOGY (summary; full page at /neara/tech/) -->
+<section class="section tech-home" id="tech">
+  <div class="wrap">
+    <div class="tech-home-head">
+      <h2 data-i18n="th.title">How it works under the hood</h2>
+      <a class="btn btn-ghost" href="/neara/tech/" data-i18n="th.more">Full technical architecture →</a>
+    </div>
+    <p class="lead narrow" data-i18n="th.lead">The robot makes the safety decision on its own. The cloud only delivers the alert. Video never leaves the home.</p>
+    <div class="pipe" aria-label="Data flow from sensors to family">
+      <div class="pipe-node"><b data-i18n="th.n1">Sensors</b><span data-i18n="th.n1s">Radar in private rooms · camera in shared spaces</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l1">local network</em></div>
+      <div class="pipe-node key"><b data-i18n="th.n2">Neara robot</b><span data-i18n="th.n2s">Fall detection · voice check · event engine</span></div>
+      <div class="pipe-link hot"><i></i><em data-i18n="th.l2">events only, no video</em></div>
+      <div class="pipe-node"><b data-i18n="th.n3">Neara Cloud</b><span data-i18n="th.n3s">Escalation · notifications · records</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l3">push · LINE · call</em></div>
+      <div class="pipe-node"><b data-i18n="th.n4">Family</b><span data-i18n="th.n4s">App · LINE · phone · guardian center</span></div>
+    </div>
+    <div class="tech-home-grid">
+      <div class="term" id="homeTerm" aria-label="Simulated event log from the robot">
+        <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
+        <pre class="term-body" id="homeTermBody" aria-live="off"></pre>
+      </div>
+      <dl class="tech-facts">
+        <div><dt data-i18n="th.f1t">On-device</dt><dd data-i18n="th.f1">Detection and the voice check work even without internet</dd></div>
+        <div><dt>&lt; 60 s</dt><dd data-i18n="th.f2">design target from a fall to the first family alert</dd></div>
+        <div><dt>0</dt><dd data-i18n="th.f3">video frames uploaded. Only event records leave the home</dd></div>
+        <div><dt>30 s</dt><dd data-i18n="th.f4b">voice check before anyone is alerted. Unclear answers escalate</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
 <!-- WHY -->
@@ -393,6 +425,7 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script src="/neara/i18n.js"></script>
+<script src="/neara/term.js"></script>
 <script src="/neara/app.js"></script>
 <script type="module" src="/neara/model.js"></script>
 </body>

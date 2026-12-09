@@ -227,3 +227,23 @@ Object.assign(window.NEARA_I18N.zh,{'hero.tagline2':'發現跌倒，開口關心
 Object.assign(window.NEARA_I18N.ja,{'hero.tagline2':'転倒に気づき、声をかけ、すぐ知らせる。'});
 Object.assign(window.NEARA_I18N.zh,{'how.hint':'繼續往下滑'});
 Object.assign(window.NEARA_I18N.ja,{'how.hint':'スクロールして進む'});
+
+// Homepage technology section
+Object.assign(window.NEARA_I18N.zh, {
+  'th.title':'技術架構','th.more':'看完整技術架構 →','th.lead':'安全判斷在機器人上獨立完成，雲端只負責把通知送出去，影像永遠不離開家。',
+  'th.n1':'感測器','th.n1s':'私密空間用雷達 · 公共空間用鏡頭','th.l1':'區域網路',
+  'th.n2':'Neara 機器人','th.n2s':'跌倒偵測 · 語音確認 · 事件引擎','th.l2':'只傳事件，不傳影像',
+  'th.n3':'Neara 雲端','th.n3s':'升級通報 · 通知 · 紀錄','th.l3':'推播 · LINE · 電話',
+  'th.n4':'家人','th.n4s':'App · LINE · 電話 · 守護中心',
+  'th.f1t':'本機判斷','th.f1':'沒有網路也能偵測與語音確認','th.f2':'從跌倒到第一則家屬通知的設計目標','th.f3':'上傳的影像畫面。離開家的只有事件紀錄','th.f4':'的通知都有送達回條可追蹤','term.sim':'模擬資料'
+});
+Object.assign(window.NEARA_I18N.ja, {
+  'th.title':'技術のしくみ','th.more':'技術構成をすべて見る →','th.lead':'安全に関わる判断はロボットが単独で行い、クラウドは通知を届けるだけ。映像は家の外に出ません。',
+  'th.n1':'センサー','th.n1s':'個室はレーダー · 共有スペースはカメラ','th.l1':'ローカルネットワーク',
+  'th.n2':'Neara ロボット','th.n2s':'転倒検知 · 声の確認 · イベントエンジン','th.l2':'イベントのみ、映像なし',
+  'th.n3':'Neara クラウド','th.n3s':'エスカレーション · 通知 · 記録','th.l3':'通知 · LINE · 電話',
+  'th.n4':'家族','th.n4s':'アプリ · LINE · 電話 · 見守りセンター',
+  'th.f1t':'端末で判断','th.f1':'インターネットがなくても検知と声の確認が動きます','th.f2':'転倒から最初の家族への通知までの設計目標','th.f3':'アップロードする映像。家の外に出るのはイベント記録だけ','th.f4':'の通知に配信確認があります','term.sim':'シミュレーション'
+});
+Object.assign(window.NEARA_I18N.zh,{'th.f4b':'語音確認後才通報；聽不清楚一律升級通報'});
+Object.assign(window.NEARA_I18N.ja,{'th.f4b':'声で確認してから通知。聞き取れない返事はエスカレーション'});
