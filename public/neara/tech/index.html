@@ -20,17 +20,16 @@
 <header class="nav scrolled">
   <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="/neara/#why" data-i18n="nav.why">Why Neara</a>
     <a href="/neara/#how" data-i18n="nav.how">How it works</a>
-    <a href="/neara/#product" data-i18n="nav.product">Product</a>
+    <a href="/neara/product/" data-i18n="nav.product">Product</a>
     <a href="/neara/tech/" class="active" aria-current="page" data-i18n="nav.tech">Technology</a>
-    <a href="/neara/#team" data-i18n="nav.team">Team</a>
+    <a href="/neara/about/" data-i18n="nav.about">About</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button><button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="/neara/#pilot" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -71,44 +70,44 @@
         <title id="archTitle">Neara system architecture</title>
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs>
         <!-- columns -->
-        <rect x="10" y="10" width="360" height="540" rx="18" class="d-zone"/>
-        <rect x="410" y="10" width="300" height="540" rx="18" class="d-zone"/>
-        <rect x="750" y="10" width="340" height="540" rx="18" class="d-zone"/>
+        <rect x="10" y="10" width="360" height="540" rx="4" class="d-zone"/>
+        <rect x="410" y="10" width="300" height="540" rx="4" class="d-zone"/>
+        <rect x="750" y="10" width="340" height="540" rx="4" class="d-zone"/>
         <text x="30" y="46" class="d-zt" data-i18n="a.z1">In the home</text>
         <text x="430" y="46" class="d-zt" data-i18n="a.z2">Neara Cloud</text>
         <text x="770" y="46" class="d-zt" data-i18n="a.z3">People</text>
         <!-- home -->
-        <rect x="30" y="70" width="320" height="300" rx="12" class="d-box d-key"/>
+        <rect x="30" y="70" width="320" height="300" rx="4" class="d-box d-key"/>
         <text x="50" y="102" class="d-bt" data-i18n="a.robot">Neara robot</text>
         <text x="50" y="126" class="d-st" data-i18n="a.robotSub">Linux · ROS 2 · NPU</text>
-        <g class="d-chip"><rect x="50" y="146" width="135" height="40" rx="8"/><text x="117" y="171" text-anchor="middle" data-i18n="a.m1">Perception</text></g>
-        <g class="d-chip"><rect x="195" y="146" width="135" height="40" rx="8"/><text x="262" y="171" text-anchor="middle" data-i18n="a.m2">Voice</text></g>
-        <g class="d-chip"><rect x="50" y="196" width="135" height="40" rx="8"/><text x="117" y="221" text-anchor="middle" data-i18n="a.m3">Navigation</text></g>
-        <g class="d-chip"><rect x="195" y="196" width="135" height="40" rx="8"/><text x="262" y="221" text-anchor="middle" data-i18n="a.m4">Local alarm</text></g>
-        <g class="d-chip d-hot"><rect x="50" y="246" width="280" height="46" rx="8"/><text x="190" y="274" text-anchor="middle" data-i18n="a.m5">Event engine (state machine)</text></g>
-        <g class="d-chip"><rect x="50" y="302" width="280" height="46" rx="8"/><text x="190" y="330" text-anchor="middle" data-i18n="a.m6">Offline queue · heartbeat</text></g>
-        <rect x="30" y="410" width="150" height="70" rx="12" class="d-box"/>
+        <g class="d-chip"><rect x="50" y="146" width="135" height="40" rx="4"/><text x="117" y="171" text-anchor="middle" data-i18n="a.m1">Perception</text></g>
+        <g class="d-chip"><rect x="195" y="146" width="135" height="40" rx="4"/><text x="262" y="171" text-anchor="middle" data-i18n="a.m2">Voice</text></g>
+        <g class="d-chip"><rect x="50" y="196" width="135" height="40" rx="4"/><text x="117" y="221" text-anchor="middle" data-i18n="a.m3">Navigation</text></g>
+        <g class="d-chip"><rect x="195" y="196" width="135" height="40" rx="4"/><text x="262" y="221" text-anchor="middle" data-i18n="a.m4">Local alarm</text></g>
+        <g class="d-chip d-hot"><rect x="50" y="246" width="280" height="46" rx="4"/><text x="190" y="274" text-anchor="middle" data-i18n="a.m5">Event engine (state machine)</text></g>
+        <g class="d-chip"><rect x="50" y="302" width="280" height="46" rx="4"/><text x="190" y="330" text-anchor="middle" data-i18n="a.m6">Offline queue · heartbeat</text></g>
+        <rect x="30" y="410" width="150" height="70" rx="4" class="d-box"/>
         <text x="105" y="440" text-anchor="middle" class="d-bt2" data-i18n="a.r1">Radar</text><text x="105" y="462" text-anchor="middle" class="d-st" data-i18n="a.r1s">bedroom</text>
-        <rect x="200" y="410" width="150" height="70" rx="12" class="d-box"/>
+        <rect x="200" y="410" width="150" height="70" rx="4" class="d-box"/>
         <text x="275" y="440" text-anchor="middle" class="d-bt2" data-i18n="a.r2">Radar</text><text x="275" y="462" text-anchor="middle" class="d-st" data-i18n="a.r2s">bathroom</text>
         <path d="M105 410 V384" class="d-line" marker-end="url(#ar)"/><path d="M275 410 V384" class="d-line" marker-end="url(#ar)"/>
         <text x="190" y="512" text-anchor="middle" class="d-st" data-i18n="a.local">local network · no images formed</text>
         <!-- cloud -->
-        <g class="d-svc"><rect x="430" y="80" width="260" height="56" rx="10"/><text x="450" y="104" class="d-bt2" data-i18n="a.c1">Device gateway</text><text x="450" y="124" class="d-st">MQTT 5 · mTLS</text></g>
-        <g class="d-svc"><rect x="430" y="166" width="260" height="56" rx="10"/><text x="450" y="190" class="d-bt2" data-i18n="a.c2">Event service</text><text x="450" y="210" class="d-st" data-i18n="a.c2s">timeline · dedupe</text></g>
-        <g class="d-svc d-hot"><rect x="430" y="252" width="260" height="56" rx="10"/><text x="450" y="276" class="d-bt2" data-i18n="a.c3">Escalation engine</text><text x="450" y="296" class="d-st" data-i18n="a.c3s">family relay timers</text></g>
-        <g class="d-svc"><rect x="430" y="338" width="260" height="56" rx="10"/><text x="450" y="362" class="d-bt2" data-i18n="a.c4">Notification service</text><text x="450" y="382" class="d-st" data-i18n="a.c4s">retries · receipts</text></g>
-        <g class="d-svc"><rect x="430" y="424" width="260" height="56" rx="10"/><text x="450" y="448" class="d-bt2" data-i18n="a.c5">Database</text><text x="450" y="468" class="d-st" data-i18n="a.c5s">PostgreSQL · encrypted</text></g>
+        <g class="d-svc"><rect x="430" y="80" width="260" height="56" rx="4"/><text x="450" y="104" class="d-bt2" data-i18n="a.c1">Device gateway</text><text x="450" y="124" class="d-st">MQTT 5 · mTLS</text></g>
+        <g class="d-svc"><rect x="430" y="166" width="260" height="56" rx="4"/><text x="450" y="190" class="d-bt2" data-i18n="a.c2">Event service</text><text x="450" y="210" class="d-st" data-i18n="a.c2s">timeline · dedupe</text></g>
+        <g class="d-svc d-hot"><rect x="430" y="252" width="260" height="56" rx="4"/><text x="450" y="276" class="d-bt2" data-i18n="a.c3">Escalation engine</text><text x="450" y="296" class="d-st" data-i18n="a.c3s">family relay timers</text></g>
+        <g class="d-svc"><rect x="430" y="338" width="260" height="56" rx="4"/><text x="450" y="362" class="d-bt2" data-i18n="a.c4">Notification service</text><text x="450" y="382" class="d-st" data-i18n="a.c4s">retries · receipts</text></g>
+        <g class="d-svc"><rect x="430" y="424" width="260" height="56" rx="4"/><text x="450" y="448" class="d-bt2" data-i18n="a.c5">Database</text><text x="450" y="468" class="d-st" data-i18n="a.c5s">PostgreSQL · encrypted</text></g>
         <path d="M560 136 V162" class="d-line" marker-end="url(#ar)"/><path d="M560 222 V248" class="d-line" marker-end="url(#ar)"/><path d="M560 308 V334" class="d-line" marker-end="url(#ar)"/>
         <path d="M690 194 H710 V452 H694" class="d-line d-dash" marker-end="url(#ar)"/>
         <!-- robot to gateway -->
         <path d="M350 270 H392 V108 H426" class="d-line d-strong" marker-end="url(#ar)"/>
-        <g class="d-tag"><rect x="356" y="168" width="56" height="44" rx="6"/><text x="384" y="186" text-anchor="middle" data-i18n="a.ev1">events</text><text x="384" y="202" text-anchor="middle" data-i18n="a.ev2">no video</text></g>
+        <g class="d-tag"><rect x="356" y="168" width="56" height="44" rx="4"/><text x="384" y="186" text-anchor="middle" data-i18n="a.ev1">events</text><text x="384" y="202" text-anchor="middle" data-i18n="a.ev2">no video</text></g>
         <!-- people -->
-        <g class="d-svc"><rect x="770" y="80" width="300" height="56" rx="10"/><text x="790" y="104" class="d-bt2" data-i18n="a.p1">Family app</text><text x="790" y="124" class="d-st">iOS · Android · push</text></g>
-        <g class="d-svc"><rect x="770" y="166" width="300" height="56" rx="10"/><text x="790" y="190" class="d-bt2">LINE</text><text x="790" y="210" class="d-st" data-i18n="a.p2s">official account message</text></g>
-        <g class="d-svc"><rect x="770" y="252" width="300" height="56" rx="10"/><text x="790" y="276" class="d-bt2" data-i18n="a.p3">Phone call · SMS</text><text x="790" y="296" class="d-st" data-i18n="a.p3s">fallback when unanswered</text></g>
-        <g class="d-svc d-hot"><rect x="770" y="338" width="300" height="56" rx="10"/><text x="790" y="362" class="d-bt2" data-i18n="a.p4">Guardian center console</text><text x="790" y="382" class="d-st" data-i18n="a.p4s">24/7 staff · call scripts</text></g>
+        <g class="d-svc"><rect x="770" y="80" width="300" height="56" rx="4"/><text x="790" y="104" class="d-bt2" data-i18n="a.p1">Family app</text><text x="790" y="124" class="d-st">iOS · Android · push</text></g>
+        <g class="d-svc"><rect x="770" y="166" width="300" height="56" rx="4"/><text x="790" y="190" class="d-bt2">LINE</text><text x="790" y="210" class="d-st" data-i18n="a.p2s">official account message</text></g>
+        <g class="d-svc"><rect x="770" y="252" width="300" height="56" rx="4"/><text x="790" y="276" class="d-bt2" data-i18n="a.p3">Phone call · SMS</text><text x="790" y="296" class="d-st" data-i18n="a.p3s">fallback when unanswered</text></g>
+        <g class="d-svc d-hot"><rect x="770" y="338" width="300" height="56" rx="4"/><text x="790" y="362" class="d-bt2" data-i18n="a.p4">Guardian center console</text><text x="790" y="382" class="d-st" data-i18n="a.p4s">24/7 staff · call scripts</text></g>
         <path d="M690 366 H730 V108 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 194 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 280 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 366 H766" class="d-line" marker-end="url(#ar)"/>
         <!-- call path -->
         <path d="M920 80 V-12 H190 V66" class="d-line d-dash" marker-end="url(#ar)"/>
@@ -126,15 +125,15 @@
       <svg viewBox="0 0 1100 330" role="img" aria-labelledby="smTitle">
         <title id="smTitle">Event state machine</title>
         <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs>
-        <g class="d-state"><rect x="10" y="40" width="150" height="56" rx="28"/><text x="85" y="74" text-anchor="middle" data-i18n="sm.idle">Idle</text></g>
-        <g class="d-state"><rect x="230" y="40" width="160" height="56" rx="28"/><text x="310" y="74" text-anchor="middle" data-i18n="sm.sus">Suspected</text></g>
-        <g class="d-state"><rect x="460" y="40" width="170" height="56" rx="28"/><text x="545" y="74" text-anchor="middle" data-i18n="sm.app">Approaching</text></g>
-        <g class="d-state d-hot"><rect x="700" y="40" width="150" height="56" rx="28"/><text x="775" y="74" text-anchor="middle" data-i18n="sm.ask">Asking</text></g>
-        <g class="d-state d-ok"><rect x="930" y="40" width="160" height="56" rx="28"/><text x="1010" y="74" text-anchor="middle" data-i18n="sm.can">Cancelled</text></g>
-        <g class="d-state d-alert"><rect x="700" y="220" width="150" height="56" rx="28"/><text x="775" y="254" text-anchor="middle" data-i18n="sm.alert">Alerting</text></g>
-        <g class="d-state d-alert"><rect x="460" y="220" width="170" height="56" rx="28"/><text x="545" y="254" text-anchor="middle" data-i18n="sm.esc">Escalating</text></g>
-        <g class="d-state d-ok"><rect x="230" y="220" width="160" height="56" rx="28"/><text x="310" y="254" text-anchor="middle" data-i18n="sm.hand">Handed off</text></g>
-        <g class="d-state"><rect x="10" y="220" width="150" height="56" rx="28"/><text x="85" y="254" text-anchor="middle" data-i18n="sm.close">Closed</text></g>
+        <g class="d-state"><rect x="10" y="40" width="150" height="56" rx="4"/><text x="85" y="74" text-anchor="middle" data-i18n="sm.idle">Idle</text></g>
+        <g class="d-state"><rect x="230" y="40" width="160" height="56" rx="4"/><text x="310" y="74" text-anchor="middle" data-i18n="sm.sus">Suspected</text></g>
+        <g class="d-state"><rect x="460" y="40" width="170" height="56" rx="4"/><text x="545" y="74" text-anchor="middle" data-i18n="sm.app">Approaching</text></g>
+        <g class="d-state d-hot"><rect x="700" y="40" width="150" height="56" rx="4"/><text x="775" y="74" text-anchor="middle" data-i18n="sm.ask">Asking</text></g>
+        <g class="d-state d-ok"><rect x="930" y="40" width="160" height="56" rx="4"/><text x="1010" y="74" text-anchor="middle" data-i18n="sm.can">Cancelled</text></g>
+        <g class="d-state d-alert"><rect x="700" y="220" width="150" height="56" rx="4"/><text x="775" y="254" text-anchor="middle" data-i18n="sm.alert">Alerting</text></g>
+        <g class="d-state d-alert"><rect x="460" y="220" width="170" height="56" rx="4"/><text x="545" y="254" text-anchor="middle" data-i18n="sm.esc">Escalating</text></g>
+        <g class="d-state d-ok"><rect x="230" y="220" width="160" height="56" rx="4"/><text x="310" y="254" text-anchor="middle" data-i18n="sm.hand">Handed off</text></g>
+        <g class="d-state"><rect x="10" y="220" width="150" height="56" rx="4"/><text x="85" y="254" text-anchor="middle" data-i18n="sm.close">Closed</text></g>
         <path d="M160 68 H226" class="d-line" marker-end="url(#ar2)"/><text x="193" y="28" text-anchor="middle" class="d-st" data-i18n="sm.e1">trigger</text>
         <path d="M390 68 H456" class="d-line" marker-end="url(#ar2)"/><text x="423" y="28" text-anchor="middle" class="d-st">≤ 20 s</text>
         <path d="M630 68 H696" class="d-line" marker-end="url(#ar2)"/><text x="663" y="28" text-anchor="middle" class="d-st" data-i18n="sm.e3">at a safe spot</text>
@@ -256,7 +255,7 @@
 <section class="section tight">
   <div class="wrap cta-row">
     <h2 data-i18n="t.cta">Want to help build it?</h2>
-    <a class="btn" href="/neara/#pilot" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
   </div>
 </section>
 </main>

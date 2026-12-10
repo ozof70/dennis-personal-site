@@ -247,3 +247,15 @@ Object.assign(window.NEARA_I18N.ja, {
 });
 Object.assign(window.NEARA_I18N.zh,{'th.f4b':'語音確認後才通報；聽不清楚一律升級通報'});
 Object.assign(window.NEARA_I18N.ja,{'th.f4b':'声で確認してから通知。聞き取れない返事はエスカレーション'});
+
+// Multi-page navigation
+Object.assign(window.NEARA_I18N.zh, {
+  'nav.about':'關於我們','pg.product':'產品','pg.productL':'機器人、雷達感測器與家屬 App 的完整介紹。',
+  'pg.about':'關於 Neara','pg.aboutL':'來自國立政治大學的創新創業團隊，為長輩在家安心老去而打造。',
+  'ex.title':'繼續探索','ex.product':'硬體規格、隱私設計、方案比較與規劃定價','ex.tech':'系統架構、事件引擎與背後的程式碼','ex.about':'目前進度與政大團隊','ex.pilot':'申請參加陪同式居家試用'
+});
+Object.assign(window.NEARA_I18N.ja, {
+  'nav.about':'私たちについて','pg.product':'製品','pg.productL':'ロボット、レーダーセンサー、家族アプリを詳しくご紹介します。',
+  'pg.about':'Neara について','pg.aboutL':'国立政治大学のイノベーション・起業チームが、住み慣れた家で安心して暮らせる仕組みをつくっています。',
+  'ex.title':'さらに見る','ex.product':'ハードウェア、プライバシー設計、比較、予定価格','ex.tech':'システム構成、イベントエンジン、その裏のコード','ex.about':'これまでの進捗と政治大学のチーム','ex.pilot':'付き添い付きの家庭試用に申し込む'
+});

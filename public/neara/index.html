@@ -23,15 +23,14 @@
 
 
 <header class="nav" id="top">
-  <a class="brand" href="#hero" aria-label="Neara home">
+  <a class="brand" href="/neara/" aria-label="Neara home">
     <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
   </a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="#why" data-i18n="nav.why">Why Neara</a>
-    <a href="#how" data-i18n="nav.how">How it works</a>
-    <a href="#product" data-i18n="nav.product">Product</a>
-    <a href="#tech" data-i18n="nav.tech">Technology</a>
-    <a href="#team" data-i18n="nav.team">Team</a>
+    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
+    <a href="/neara/product/" data-i18n="nav.product">Product</a>
+    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
+    <a href="/neara/about/" data-i18n="nav.about">About</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -39,7 +38,7 @@
       <button type="button" data-lang="zh">中</button>
       <button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="#pilot" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -57,7 +56,7 @@
       <h1 class="product-name">Neara</h1>
       <p class="tagline" data-i18n="hero.tagline2">Notices a fall. Checks in. Calls you.</p>
       <div class="hero-ctas">
-        <a class="btn" href="#pilot" data-i18n="hero.cta2">Join the pilot</a>
+        <a class="btn" href="/neara/pilot/" data-i18n="hero.cta2">Join the pilot</a>
         <a class="btn btn-ghost" href="#how" data-i18n="hero.cta1">See how it works</a>
       </div>
     </div>
@@ -124,10 +123,7 @@
     <h2 data-i18n="why.title">When something happens at home, who finds out first?</h2>
     <p class="lead narrow" data-i18n="why.lead">Taiwan became a super-aged society at the end of 2025. More older adults live alone or care for each other while their children work in other cities. When something goes wrong at home, the hardest part often isn't the fall itself. It's how long it takes before anyone knows.</p>
 
-    <figure class="why-photo reveal">
-      <img src="/neara/assets/hero-living.webp" width="1600" height="900" loading="lazy" alt="An older woman relaxing on her sofa while the Neara robot waits nearby" data-i18n-alt="hero.alt">
-      <figcaption data-i18n="why.photo">Concept scene: Neara keeps company in the living room. Private rooms stay camera-free.</figcaption>
-    </figure>
+    
     <div class="stats reveal">
       <div class="stat"><b data-i18n="stat1n">1 in 6</b><p data-i18n="stat1">adults aged 65+ in Taiwan fell at least once in the past year</p><small>MOHW · 2017 survey</small></div>
       <div class="stat"><b data-count="20.06" data-decimals="2" data-suffix="%">20.06%</b><p data-i18n="stat2">of Taiwan's population is 65 or older, officially a super-aged society (Dec 2025)</p><small>Ministry of the Interior</small></div>
@@ -142,15 +138,7 @@
       <article class="card reveal"><span class="num mono">D</span><h3 data-i18n="why.c4t">Today's tools depend on the person in trouble</h3><p data-i18n="why.c4">Panic buttons must be pressed. Wearables must be worn and charged. Cameras need a family member to open the app and look. Neara is designed to notice, ask and alert on its own.</p></article>
     </div>
 
-    <div class="gaps reveal">
-      <h3 class="gaps-title" data-i18n="gaps.title">Three gaps after an accident</h3>
-      <div class="gaps-row">
-        <div class="gap"><img src="/neara/assets/gap-0.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap1t">Can't reach the button</h4><p data-i18n="gap1">Unable to operate an emergency device in time</p></div></div>
-        <div class="gap"><img src="/neara/assets/gap-1.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap2t">No one notices</h4><p data-i18n="gap2">No real-time attention while home alone</p></div></div>
-        <div class="gap"><img src="/neara/assets/gap-2.webp" alt="" width="218" height="220"><div><h4 data-i18n="gap3t">Family can't check</h4><p data-i18n="gap3">No continuous view of what's happening at home</p></div></div>
-      </div>
-      <blockquote class="mission" data-i18n="why.mission">Our mission: shrink the gap between “something happened” and “someone knows.”</blockquote>
-    </div>
+    
   </div>
 </section>
 
@@ -171,16 +159,6 @@
   </div>
   </div>
 </section>
-<section class="section bounds-sec">
-  <div class="wrap">
-    <div class="bounds">
-      <div class="bound reveal"><h4 data-i18n="how.b1t">Family relay</h4><p data-i18n="how.b1">If the primary contact doesn't confirm, a backup contact is reminded automatically.</p></div>
-      <div class="bound reveal"><h4 data-i18n="how.b2t">Privacy boundary</h4><p data-i18n="how.b2">Bathrooms and bedrooms use non-camera radar only. The robot never goes in to film.</p></div>
-      <div class="bound reveal"><h4 data-i18n="how.b3t">Capability boundary</h4><p data-i18n="how.b3">Neara detects and notifies. It doesn't lift people or diagnose illness.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- WHAT FAMILY RECEIVES -->
 <section class="section" id="alert">
   <div class="wrap alert-grid">
@@ -212,192 +190,16 @@
   </div>
 </section>
 
-<!-- PRODUCT -->
-<section class="section" id="product">
+<!-- EXPLORE: links to the other pages -->
+<section class="section explore">
   <div class="wrap">
-    <h2 data-i18n="product.title">Meet Neara</h2>
-    <p class="lead narrow" data-i18n="product.lead">Small enough to fit under a coffee table. Smart enough to come over and check.</p>
-
-    <div class="product-grid">
-      <div class="views reveal">
-        <div class="view-tabs" role="tablist">
-          <button type="button" class="on" data-view="front" data-i18n="product.front">Front</button>
-          <button type="button" data-view="side" data-i18n="product.side">Side</button>
-          <button type="button" data-view="back" data-i18n="product.back">Back</button>
-        </div>
-        <div class="view-stage">
-          <img id="viewImg" src="/neara/assets/robot-front.webp" alt="Neara robot, front view" width="294" height="346">
-          <div class="dims mono"><span>W 20 cm</span><span>L 23 cm</span><span>H 20 cm</span></div>
-        </div>
-      </div>
-      <ul class="specs reveal">
-        <li><b data-i18n="spec1t">Tilting 2K camera</b><span data-i18n="spec1">Wide-angle, IR night vision, tilts −20° to +45°</span></li>
-        <li><b data-i18n="spec2t">LED expression display</b><span data-i18n="spec2">Shows status at a glance and adds a friendly face</span></li>
-        <li><b data-i18n="spec3t">Microphone array + speaker</b><span data-i18n="spec3">Far-field voice pickup with noise reduction; clear voice and alerts</span></li>
-        <li><b data-i18n="spec4t">Obstacle sensing</b><span data-i18n="spec4">Front and rear ToF / infrared sensors</span></li>
-        <li><b data-i18n="spec5t">Privacy shutter</b><span data-i18n="spec5">A physical switch covers the camera</span></li>
-        <li><b data-i18n="spec6t">Emergency stop</b><span data-i18n="spec6">Hold the top button for 3 seconds</span></li>
-        <li><b data-i18n="spec7t">All-terrain at home</b><span data-i18n="spec7">4-wheel drive, 8 cm rubber tires, passive suspension, 2.5 cm clearance. Handles rugs, mats and 10–15 mm thresholds</span></li>
-        <li><b data-i18n="spec8t">Self-charging</b><span data-i18n="spec8">Returns to a low-profile dock when the battery runs low</span></li>
-      </ul>
+    <h2 data-i18n="ex.title">Keep exploring</h2>
+    <div class="explore-grid">
+      <a class="explore-card" href="/neara/product/"><b data-i18n="nav.product">Product</b><span data-i18n="ex.product">Hardware, privacy, how it compares and planned pricing</span><i aria-hidden="true">→</i></a>
+      <a class="explore-card" href="/neara/tech/"><b data-i18n="nav.tech">Technology</b><span data-i18n="ex.tech">Architecture, the event engine and the code behind it</span><i aria-hidden="true">→</i></a>
+      <a class="explore-card" href="/neara/about/"><b data-i18n="nav.about">About</b><span data-i18n="ex.about">Our progress so far and the NCCU team</span><i aria-hidden="true">→</i></a>
+      <a class="explore-card key" href="/neara/pilot/"><b data-i18n="nav.cta">Join the pilot</b><span data-i18n="ex.pilot">Apply for an accompanied home trial</span><i aria-hidden="true">→</i></a>
     </div>
-
-    <div class="leds reveal">
-      <h3 data-i18n="product.ledTitle">It tells you how it's doing</h3>
-      <div class="led-row">
-        <figure><img src="/neara/assets/led-0.webp" alt="" width="114" height="100"><figcaption data-i18n="led0">Idle · companion</figcaption></figure>
-        <figure><img src="/neara/assets/led-1.webp" alt="" width="114" height="100"><figcaption data-i18n="led1">Patrolling</figcaption></figure>
-        <figure><img src="/neara/assets/led-2.webp" alt="" width="114" height="100"><figcaption data-i18n="led2">Chatting</figcaption></figure>
-        <figure><img src="/neara/assets/led-3.webp" alt="" width="114" height="100"><figcaption data-i18n="led3">Checking</figcaption></figure>
-        <figure class="alert"><img src="/neara/assets/led-4.webp" alt="" width="114" height="100"><figcaption data-i18n="led4">Emergency</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="life reveal">
-      <figure><img src="/neara/assets/life-1.webp" alt="" width="390" height="191" loading="lazy"><figcaption data-i18n="life1">Companion · patrol · guard</figcaption></figure>
-      <figure><img src="/neara/assets/life-2.webp" alt="" width="327" height="191" loading="lazy"><figcaption data-i18n="life2">Rugs, mats and thresholds</figcaption></figure>
-      <figure><img src="/neara/assets/life-3.webp" alt="" width="306" height="191" loading="lazy"><figcaption data-i18n="life3">Docks itself when low</figcaption></figure>
-    </div>
-
-    <div class="family reveal">
-      <img src="/neara/assets/family-call.webp" alt="A grandmother waves at her daughter and granddaughter on a TV video call, with Neara on the rug" width="923" height="971" loading="lazy" data-i18n-alt="family.alt">
-      <div>
-        <h3 data-i18n="family.title">Family, one tap away</h3>
-        <ul class="ticks">
-          <li data-i18n="family.f1">Remote check-ins: see that everything's okay without a phone call</li>
-          <li data-i18n="family.f2">Video calls through Neara, no setup needed by your parent</li>
-          <li data-i18n="family.f3">Instant alerts with an event summary and response status</li>
-          <li data-i18n="family.f4">Backup contacts when the primary contact is unavailable</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note" data-i18n="product.note">Images are concept renderings of the long-term product. The current MVP is a single-unit flow prototype.</p>
-  </div>
-</section>
-
-<!-- PRIVACY -->
-<section class="section" id="privacy">
-  <div class="wrap">
-    <h2 data-i18n="privacy.title">Private by design</h2>
-    <p class="lead narrow" data-i18n="privacy.lead">Our principle: record, don't diagnose. And never put a camera where it doesn't belong.</p>
-    <div class="cards4">
-      <article class="card reveal"><h3 data-i18n="pv1t">Radar-only zones</h3><p data-i18n="pv1">Bathrooms and bedrooms use non-camera radar. The robot is barred from filming there.</p></article>
-      <article class="card reveal"><h3 data-i18n="pv2t">On-device first</h3><p data-i18n="pv2">In shared spaces, processing stays on the device. Event clips are shared only with lawful authorization.</p></article>
-      <article class="card reveal"><h3 data-i18n="pv3t">Physical shutter</h3><p data-i18n="pv3">A hardware switch covers the camera whenever you want.</p></article>
-      <article class="card reveal"><h3 data-i18n="pv4t">Records, not diagnoses</h3><p data-i18n="pv4">Neara logs what happened and who was told. It doesn't make medical judgments.</p></article>
-    </div>
-    <div class="chips reveal"><span class="mono" data-i18n="privacy.chips">Planned data controls:</span><i data-i18n="chip1">Retention period</i><i data-i18n="chip2">Access control</i><i data-i18n="chip3">Encryption</i><i data-i18n="chip4">Audit log</i><i data-i18n="chip5">Deletion flow</i></div>
-  </div>
-</section>
-
-<!-- COMPARE -->
-<section class="section" id="compare">
-  <div class="wrap">
-    <h2 data-i18n="compare.title">After a fall, what happens next?</h2>
-    <div class="table-wrap reveal">
-      <table class="compare">
-        <thead><tr><th></th><th><small data-i18n="cmp.h1s">Wearable</small>Apple Watch</th><th><small data-i18n="cmp.h2s">Fixed camera</small>TP-Link Tapo C220</th><th class="us"><small data-i18n="cmp.h3s">Mobile robot</small>Neara</th></tr></thead>
-        <tbody>
-          <tr><th data-i18n="cmp.r1">Detects</th><td data-i18n="cmp.r1a">Hard falls, only while worn</td><td data-i18n="cmp.r1b">People and unusual sounds; no fall recognition</td><td class="us" data-i18n="cmp.r1c">Falls in view, plus radar in private rooms</td></tr>
-          <tr><th data-i18n="cmp.r2">Confirms by</th><td data-i18n="cmp.r2a">~1 minute without movement</td><td data-i18n="cmp.r2b">Family opens the feed and uses two-way audio</td><td class="us" data-i18n="cmp.r2c">Goes over and asks by voice</td></tr>
-          <tr><th data-i18n="cmp.r3">Then</th><td data-i18n="cmp.r3a">Can contact emergency services</td><td data-i18n="cmp.r3b">Push notification to the app</td><td class="us" data-i18n="cmp.r3c">Cancels or alerts family, with a summary</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note" data-i18n="compare.note">Our claim is the integrated flow, not that other products lack these features. Neara can't guarantee crossing every threshold, opening doors or seeing every room.</p>
-  </div>
-</section>
-
-<!-- PLANS -->
-<section class="section" id="plans">
-  <div class="wrap">
-    <h2 data-i18n="plans.title">Buy the device, add a plan</h2>
-    <p class="lead narrow" data-i18n="plans.lead">Planned pricing in NT$. We're validating it with families now.</p>
-    <div class="plans">
-      <article class="plan reveal"><p class="mono tag" data-i18n="plan.hw">Device</p><h3 data-i18n="plan1t">Basic</h3><p class="price">NT$9,990</p><p data-i18n="plan1">Neara robot</p></article>
-      <article class="plan featured reveal"><p class="mono tag" data-i18n="plan.rec">Recommended</p><h3 data-i18n="plan2t">Peace-of-Mind Kit</h3><p class="price">NT$12,990</p><p data-i18n="plan2">Robot + 2 radar sensors + shared-space camera</p></article>
-      <article class="plan reveal"><p class="mono tag" data-i18n="plan.sub">Subscription</p><h3 data-i18n="plan3t">Light</h3><p class="price">NT$99<small data-i18n="permo">/mo</small></p><p data-i18n="plan3">App, alerts, event history, limited conversation</p></article>
-      <article class="plan reveal"><p class="mono tag" data-i18n="plan.sub">Subscription</p><h3 data-i18n="plan4t">Guardian</h3><p class="price">NT$299<small data-i18n="permo">/mo</small></p><p data-i18n="plan4">Everything in Light + 24/7 guardian center (partner TBD)</p></article>
-    </div>
-    <div class="rental reveal"><b data-i18n="rent.t">Long-term care rental</b><span>NT$600<small data-i18n="permo">/mo</small> × 36</span><p data-i18n="rent">Eligibility to be confirmed. About NT$180/mo out of pocket under a 30% co-pay assumption.</p></div>
-  </div>
-</section>
-
-<!-- ROADMAP -->
-<section class="section" id="roadmap">
-  <div class="wrap">
-    <h2 data-i18n="road.title">Validate first, then build</h2>
-    <div class="road-grid">
-      <ol class="timeline">
-        <li class="done reveal"><span class="mono" data-i18n="st.done">Done</span><h4 data-i18n="r1t">Family interviews</h4><p data-i18n="r1">3 of 3 adult children want an alert when something goes wrong. After seeing pricing: one would compare, one rated it 8/10, one found it inexpensive.</p></li>
-        <li class="done reveal"><span class="mono" data-i18n="st.done">Done</span><h4 data-i18n="r2t">MVP at Dah Hsian Library</h4><p data-i18n="r2">A phone camera recognizes falls, including tested occlusion cases. The robot asks out loud, then cancels or alerts family, turns toward the person and shows a warning.</p></li>
-        <li class="now reveal"><span class="mono" data-i18n="st.now">Now</span><h4 data-i18n="r3t">20 end-to-end runs</h4><p data-i18n="r3">Target: at least 18 complete runs, ≤4 false triggers in 40 everyday scenarios. Every miss and alert delay is logged.</p></li>
-        <li class="reveal"><span class="mono" data-i18n="st.next">Next</span><h4 data-i18n="r4t">3–5 family trials</h4><p data-i18n="r4">Accompanied trials in shared spaces, comparing fixed vs. mobile setups.</p></li>
-        <li class="reveal"><span class="mono" data-i18n="st.later">Later</span><h4 data-i18n="r5t">Product hardware</h4><p data-i18n="r5">Four-wheel chassis, tilting night-vision camera, LED expressions, voice and auto-docking.</p></li>
-      </ol>
-      <div class="kpis reveal">
-        <div><b>3/3</b><span data-i18n="k1">interviewees want alerts</span></div>
-        <div><b>≥18/20</b><span data-i18n="k2">end-to-end target</span></div>
-        <div><b>≤4/40</b><span data-i18n="k3">false-trigger target</span></div>
-        <div><b>30s</b><span data-i18n="k4">voice check window</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section class="section" id="team">
-  <div class="wrap">
-    <h2 data-i18n="team.title">The people behind Neara</h2>
-    <p class="lead narrow" data-i18n="team.lead">An innovation and entrepreneurship team from National Chengchi University (NCCU), Taipei.</p>
-    <div class="team">
-      <article class="member reveal"><div class="avatar">沂萱</div><h3>陳沂萱</h3><p data-i18n="m1">Project &amp; business validation</p></article>
-      <article class="member reveal"><div class="avatar">志紘</div><h3>蕭志紘</h3><p data-i18n="m2">Validation &amp; data</p></article>
-      <article class="member reveal"><div class="avatar">哲綺</div><h3>王哲綺</h3><p data-i18n="m3">Product &amp; software prototype</p></article>
-      <article class="member reveal"><div class="avatar">奕曦</div><h3>黃奕曦</h3><p data-i18n="m4">Recruiting &amp; user experience</p></article>
-      <article class="member reveal"><div class="avatar">羿丞</div><h3>蘇羿丞</h3><p data-i18n="m5">Testing &amp; documentation</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="wrap narrow-wrap">
-    <h2 data-i18n="faq.title">Questions families ask</h2>
-    <details class="reveal"><summary data-i18n="q1">Does Neara call 119 directly?</summary><p data-i18n="a1">No. We don't have a dispatch partnership, and we don't claim the device can send an ambulance. The planned path is: Neara detects → a guardian center confirms → the center calls 119 → the fire department decides. Trials use test accounts and simulated receivers.</p></details>
-    <details class="reveal"><summary data-i18n="q2">Are there cameras in the bathroom or bedroom?</summary><p data-i18n="a2">No. Those rooms use non-camera radar only, and the robot is not allowed to go in and film.</p></details>
-    <details class="reveal"><summary data-i18n="q3">Why a moving robot instead of a fixed camera?</summary><p data-i18n="a3">It can go to a specific spot to look, and it offers two-way voice and family video calls. Fixed sensors cover set areas continuously, so the Kit uses both. We're testing whether moving adds information a fixed setup misses.</p></details>
-    <details class="reveal"><summary data-i18n="q4">Is it a medical device?</summary><p data-i18n="a4">Our strategy is “record, don't diagnose.” Regulatory status will be confirmed with the authorities before launch.</p></details>
-    <details class="reveal"><summary data-i18n="q5">What if the power or internet goes out?</summary><p data-i18n="a5">Local sound and light alarms, mobile-network backup, battery life, offline alerts and a device heartbeat are all being designed and evaluated.</p></details>
-    <details class="reveal"><summary data-i18n="q6">Can I buy Neara today?</summary><p data-i18n="a6">Not yet. Neara is at the prototype stage. Join the pilot to help shape it.</p></details>
-  </div>
-</section>
-
-<!-- PILOT -->
-<section class="section" id="pilot">
-  <div class="wrap pilot-grid">
-    <div class="pilot-copy">
-      <h2 data-i18n="cta.title">Help us shape Neara</h2>
-      <p class="lead" data-i18n="cta.lead">We're looking for 3 to 5 families whose parents often spend time at home alone to join accompanied trials.</p>
-      <ul class="ticks">
-        <li data-i18n="cta.t1">We reply by email within a week</li>
-        <li data-i18n="cta.t2">Trials run in shared spaces only, with a team member present</li>
-        <li data-i18n="cta.t3">No one is asked to act out a fall</li>
-        <li data-i18n="cta.t4">Your details are used only to contact you about the pilot</li>
-      </ul>
-    </div>
-    <form class="pilot-form reveal" id="pilotForm" novalidate>
-      <label class="field"><span data-i18n="f.name">Full name in Chinese</span><input name="name" required maxlength="20" autocomplete="name" placeholder="王小明"></label>
-      <div class="row2">
-        <label class="field"><span data-i18n="f.email">Gmail address</span><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="name@gmail.com"></label>
-        <label class="field"><span data-i18n="f.phone">Phone number</span><input name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0912 345 678"></label>
-      </div>
-      <label class="field"><span data-i18n="f.reason">Why are you interested?</span><textarea name="reason" required maxlength="1000" rows="4" data-i18n-ph="f.reasonPh" placeholder="e.g. My mother lives alone in Taichung and I worry about falls at night."></textarea></label>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="f.consent">I agree that the Neara team at NCCU may store these details and contact me about the pilot.</span></label>
-      <button class="btn" type="submit" data-i18n="f.submit">Send my application</button>
-      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-    </form>
   </div>
 </section>
 </main>
@@ -405,7 +207,7 @@
 <footer class="footer">
   <div class="wrap foot-grid">
     <div>
-      <a class="brand" href="#hero"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+      <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>

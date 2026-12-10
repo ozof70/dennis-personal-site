@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the pilot · Neara</title>
+<meta name="description" content="Apply for an accompanied Neara home trial.">
+<meta property="og:title" content="Join the pilot · Neara">
+<meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dennis-tw.com/neara/pilot/">
+<meta property="og:image" content="https://dennis-tw.com/neara/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/neara/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+
+<header class="nav" id="top">
+  <a class="brand" href="/neara/" aria-label="Neara home">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
+  </a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
+    <a href="/neara/product/" data-i18n="nav.product">Product</a>
+    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
+    <a href="/neara/about/" data-i18n="nav.about">About</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中</button>
+      <button type="button" data-lang="ja">日</button>
+    </div>
+    <a class="btn btn-sm" href="/neara/pilot/" aria-current="page" data-i18n="nav.cta">Join the pilot</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- PILOT -->
+<section class="section" id="pilot">
+  <div class="wrap pilot-grid">
+    <div class="pilot-copy">
+      <h1 class="h2" data-i18n="cta.title">Help us shape Neara</h1>
+      <p class="lead" data-i18n="cta.lead">We're looking for 3 to 5 families whose parents often spend time at home alone to join accompanied trials.</p>
+      <ul class="ticks">
+        <li data-i18n="cta.t1">We reply by email within a week</li>
+        <li data-i18n="cta.t2">Trials run in shared spaces only, with a team member present</li>
+        <li data-i18n="cta.t3">No one is asked to act out a fall</li>
+        <li data-i18n="cta.t4">Your details are used only to contact you about the pilot</li>
+      </ul>
+    </div>
+    <form class="pilot-form reveal" id="pilotForm" novalidate>
+      <label class="field"><span data-i18n="f.name">Full name in Chinese</span><input name="name" required maxlength="20" autocomplete="name" placeholder="王小明"></label>
+      <div class="row2">
+        <label class="field"><span data-i18n="f.email">Gmail address</span><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="name@gmail.com"></label>
+        <label class="field"><span data-i18n="f.phone">Phone number</span><input name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0912 345 678"></label>
+      </div>
+      <label class="field"><span data-i18n="f.reason">Why are you interested?</span><textarea name="reason" required maxlength="1000" rows="4" data-i18n-ph="f.reasonPh" placeholder="e.g. My mother lives alone in Taichung and I worry about falls at night."></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="f.consent">I agree that the Neara team at NCCU may store these details and contact me about the pilot.</span></label>
+      <button class="btn" type="submit" data-i18n="f.submit">Send my application</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow-wrap">
+    <h2 data-i18n="faq.title">Questions families ask</h2>
+    <details class="reveal"><summary data-i18n="q1">Does Neara call 119 directly?</summary><p data-i18n="a1">No. We don't have a dispatch partnership, and we don't claim the device can send an ambulance. The planned path is: Neara detects → a guardian center confirms → the center calls 119 → the fire department decides. Trials use test accounts and simulated receivers.</p></details>
+    <details class="reveal"><summary data-i18n="q2">Are there cameras in the bathroom or bedroom?</summary><p data-i18n="a2">No. Those rooms use non-camera radar only, and the robot is not allowed to go in and film.</p></details>
+    <details class="reveal"><summary data-i18n="q3">Why a moving robot instead of a fixed camera?</summary><p data-i18n="a3">It can go to a specific spot to look, and it offers two-way voice and family video calls. Fixed sensors cover set areas continuously, so the Kit uses both. We're testing whether moving adds information a fixed setup misses.</p></details>
+    <details class="reveal"><summary data-i18n="q4">Is it a medical device?</summary><p data-i18n="a4">Our strategy is “record, don't diagnose.” Regulatory status will be confirmed with the authorities before launch.</p></details>
+    <details class="reveal"><summary data-i18n="q5">What if the power or internet goes out?</summary><p data-i18n="a5">Local sound and light alarms, mobile-network backup, battery life, offline alerts and a device heartbeat are all being designed and evaluated.</p></details>
+    <details class="reveal"><summary data-i18n="q6">Can I buy Neara today?</summary><p data-i18n="a6">Not yet. Neara is at the prototype stage. Join the pilot to help shape it.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+      <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
+    </div>
+    <details class="sources">
+      <summary data-i18n="foot.src">Sources</summary>
+      <ul>
+        <li><a href="https://www.mohw.gov.tw/fp-4635-51615-1.html" target="_blank" rel="noopener">MOHW: Fall prevention for older adults (2017 survey)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9254576" target="_blank" rel="noopener">Ministry of the Interior via UDN: Taiwan 65+ reaches 20.06% (Dec 2025)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9127024" target="_blank" rel="noopener">UDN: MOHW nationwide survey of ~700k older adults living alone</a></li>
+        <li><a href="https://www.bmj.com/content/337/bmj.a2227" target="_blank" rel="noopener">Fleming &amp; Brayne, BMJ 2008: Inability to get up after falling</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/falls" target="_blank" rel="noopener">WHO: Falls fact sheet</a></li>
+        <li><a href="https://www.mohw.gov.tw/cp-16-76421-1.html" target="_blank" rel="noopener">NHIA: The golden window for saving lives (2023)</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script src="/neara/i18n.js"></script>
+<script src="/neara/app.js"></script>
+</body>
+</html>

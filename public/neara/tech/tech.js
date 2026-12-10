@@ -13,14 +13,13 @@
     nodes.forEach(el => { el.textContent = d[el.dataset.i18n] ?? el._en; });
     document.documentElement.lang = HTML_LANG[lang];
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-    try { localStorage.setItem('neara-lang', lang); } catch {}
   };
-  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  $$('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('neara-lang-v2', b.dataset.lang); } catch {} }));
   const menu = $('#menu'), burger = $('#burger');
   burger.addEventListener('click', () => { const o = !menu.classList.contains('open'); menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); });
-  let saved; try { saved = localStorage.getItem('neara-lang'); } catch {}
-  const q = new URLSearchParams(location.search).get('lang'), n = (navigator.language || '').toLowerCase();
-  setLang(q || saved || (n.startsWith('zh') ? 'zh' : n.startsWith('ja') ? 'ja' : 'en'));
+  let saved; try { saved = localStorage.getItem('neara-lang-v2'); } catch {}
+  const q = new URLSearchParams(location.search).get('lang');
+  setLang(q || saved || 'en');
 
   /* ---------- click ping ---------- */
   if (!reduce) addEventListener('pointerdown', e => {

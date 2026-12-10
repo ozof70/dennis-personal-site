@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Neara</title>
+<meta name="description" content="Why we are building Neara, our progress so far and the NCCU team behind it.">
+<meta property="og:title" content="About · Neara">
+<meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dennis-tw.com/neara/about/">
+<meta property="og:image" content="https://dennis-tw.com/neara/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/neara/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+
+<header class="nav" id="top">
+  <a class="brand" href="/neara/" aria-label="Neara home">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
+  </a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
+    <a href="/neara/product/" data-i18n="nav.product">Product</a>
+    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
+    <a href="/neara/about/" class="active" aria-current="page" data-i18n="nav.about">About</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中</button>
+      <button type="button" data-lang="ja">日</button>
+    </div>
+    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1 data-i18n="pg.about">About Neara</h1>
+    <p class="lead narrow" data-i18n="pg.aboutL">An innovation and entrepreneurship team at National Chengchi University, building a safer way to age at home.</p>
+  </div>
+</section>
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="wrap">
+    <h2 data-i18n="why.title">When something happens at home, who finds out first?</h2>
+    <p class="lead narrow" data-i18n="why.lead">Taiwan became a super-aged society at the end of 2025. More older adults live alone or care for each other while their children work in other cities. When something goes wrong at home, the hardest part often isn't the fall itself. It's how long it takes before anyone knows.</p>
+
+    <figure class="why-photo reveal">
+      <img src="/neara/assets/hero-living.webp" width="1600" height="900" loading="lazy" alt="An older woman relaxing on her sofa while the Neara robot waits nearby" data-i18n-alt="hero.alt">
+      <figcaption data-i18n="why.photo">Concept scene: Neara keeps company in the living room. Private rooms stay camera-free.</figcaption>
+    </figure>
+    <div class="stats reveal">
+      <div class="stat"><b data-i18n="stat1n">1 in 6</b><p data-i18n="stat1">adults aged 65+ in Taiwan fell at least once in the past year</p><small>MOHW · 2017 survey</small></div>
+      <div class="stat"><b data-count="20.06" data-decimals="2" data-suffix="%">20.06%</b><p data-i18n="stat2">of Taiwan's population is 65 or older, officially a super-aged society (Dec 2025)</p><small>Ministry of the Interior</small></div>
+      <div class="stat"><b data-i18n="stat3n">~700k</b><p data-i18n="stat3">older adults in Taiwan are estimated to live alone</p><small>MOHW estimate</small></div>
+      <div class="stat"><b data-count="30" data-suffix="%">30%</b><p data-i18n="stat4">of fallers in a study of adults over 90 lay on the floor for an hour or more</p><small>BMJ · 2008</small></div>
+    </div>
+
+    <div class="why-grid">
+      <article class="card reveal"><span class="num mono">A</span><h3 data-i18n="why.c1t">Ageing faster than care can scale</h3><p data-i18n="why.c1">One in five people in Taiwan is now 65 or older, and 14 of 22 cities and counties have already crossed the super-aged line. Families, not institutions, carry most day-to-day care.</p></article>
+      <article class="card reveal"><span class="num mono">B</span><h3 data-i18n="why.c2t">Alone, and out of sight</h3><p data-i18n="why.c2">Hundreds of thousands of older adults live alone, and many more are home by themselves for days at a time. Every adult child we interviewed said their parent spends 2–7 days a week alone.</p></article>
+      <article class="card reveal"><span class="num mono">C</span><h3 data-i18n="why.c3t">The “long lie” is the real danger</h3><p data-i18n="why.c3">Many older people who fall can't get up on their own. Lying on the floor for an hour or more is linked to hospital admission, loss of independence and higher mortality. Every minute until someone notices matters.</p></article>
+      <article class="card reveal"><span class="num mono">D</span><h3 data-i18n="why.c4t">Today's tools depend on the person in trouble</h3><p data-i18n="why.c4">Panic buttons must be pressed. Wearables must be worn and charged. Cameras need a family member to open the app and look. Neara is designed to notice, ask and alert on its own.</p></article>
+    </div>
+
+    <div class="gaps reveal">
+      <h3 class="gaps-title" data-i18n="gaps.title">Three gaps after an accident</h3>
+      <div class="gaps-row">
+        <div class="gap"><img src="/neara/assets/gap-0.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap1t">Can't reach the button</h4><p data-i18n="gap1">Unable to operate an emergency device in time</p></div></div>
+        <div class="gap"><img src="/neara/assets/gap-1.webp" alt="" width="217" height="220"><div><h4 data-i18n="gap2t">No one notices</h4><p data-i18n="gap2">No real-time attention while home alone</p></div></div>
+        <div class="gap"><img src="/neara/assets/gap-2.webp" alt="" width="218" height="220"><div><h4 data-i18n="gap3t">Family can't check</h4><p data-i18n="gap3">No continuous view of what's happening at home</p></div></div>
+      </div>
+      <blockquote class="mission" data-i18n="why.mission">Our mission: shrink the gap between “something happened” and “someone knows.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <h2 data-i18n="road.title">Validate first, then build</h2>
+    <div class="road-grid">
+      <ol class="timeline">
+        <li class="done reveal"><span class="mono" data-i18n="st.done">Done</span><h4 data-i18n="r1t">Family interviews</h4><p data-i18n="r1">3 of 3 adult children want an alert when something goes wrong. After seeing pricing: one would compare, one rated it 8/10, one found it inexpensive.</p></li>
+        <li class="done reveal"><span class="mono" data-i18n="st.done">Done</span><h4 data-i18n="r2t">MVP at Dah Hsian Library</h4><p data-i18n="r2">A phone camera recognizes falls, including tested occlusion cases. The robot asks out loud, then cancels or alerts family, turns toward the person and shows a warning.</p></li>
+        <li class="now reveal"><span class="mono" data-i18n="st.now">Now</span><h4 data-i18n="r3t">20 end-to-end runs</h4><p data-i18n="r3">Target: at least 18 complete runs, ≤4 false triggers in 40 everyday scenarios. Every miss and alert delay is logged.</p></li>
+        <li class="reveal"><span class="mono" data-i18n="st.next">Next</span><h4 data-i18n="r4t">3–5 family trials</h4><p data-i18n="r4">Accompanied trials in shared spaces, comparing fixed vs. mobile setups.</p></li>
+        <li class="reveal"><span class="mono" data-i18n="st.later">Later</span><h4 data-i18n="r5t">Product hardware</h4><p data-i18n="r5">Four-wheel chassis, tilting night-vision camera, LED expressions, voice and auto-docking.</p></li>
+      </ol>
+      <div class="kpis reveal">
+        <div><b>3/3</b><span data-i18n="k1">interviewees want alerts</span></div>
+        <div><b>≥18/20</b><span data-i18n="k2">end-to-end target</span></div>
+        <div><b>≤4/40</b><span data-i18n="k3">false-trigger target</span></div>
+        <div><b>30s</b><span data-i18n="k4">voice check window</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="wrap">
+    <h2 data-i18n="team.title">The people behind Neara</h2>
+    <p class="lead narrow" data-i18n="team.lead">An innovation and entrepreneurship team from National Chengchi University (NCCU), Taipei.</p>
+    <div class="team">
+      <article class="member reveal"><div class="avatar">沂萱</div><h3>陳沂萱</h3><p data-i18n="m1">Project &amp; business validation</p></article>
+      <article class="member reveal"><div class="avatar">志紘</div><h3>蕭志紘</h3><p data-i18n="m2">Validation &amp; data</p></article>
+      <article class="member reveal"><div class="avatar">哲綺</div><h3>王哲綺</h3><p data-i18n="m3">Product &amp; software prototype</p></article>
+      <article class="member reveal"><div class="avatar">奕曦</div><h3>黃奕曦</h3><p data-i18n="m4">Recruiting &amp; user experience</p></article>
+      <article class="member reveal"><div class="avatar">羿丞</div><h3>蘇羿丞</h3><p data-i18n="m5">Testing &amp; documentation</p></article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+      <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
+    </div>
+    <details class="sources">
+      <summary data-i18n="foot.src">Sources</summary>
+      <ul>
+        <li><a href="https://www.mohw.gov.tw/fp-4635-51615-1.html" target="_blank" rel="noopener">MOHW: Fall prevention for older adults (2017 survey)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9254576" target="_blank" rel="noopener">Ministry of the Interior via UDN: Taiwan 65+ reaches 20.06% (Dec 2025)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9127024" target="_blank" rel="noopener">UDN: MOHW nationwide survey of ~700k older adults living alone</a></li>
+        <li><a href="https://www.bmj.com/content/337/bmj.a2227" target="_blank" rel="noopener">Fleming &amp; Brayne, BMJ 2008: Inability to get up after falling</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/falls" target="_blank" rel="noopener">WHO: Falls fact sheet</a></li>
+        <li><a href="https://www.mohw.gov.tw/cp-16-76421-1.html" target="_blank" rel="noopener">NHIA: The golden window for saving lives (2023)</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script src="/neara/i18n.js"></script>
+<script src="/neara/app.js"></script>
+</body>
+</html>

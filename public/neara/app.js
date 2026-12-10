@@ -27,17 +27,16 @@
     });
     document.documentElement.lang = HTML_LANG[lang];
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-    try { localStorage.setItem('neara-lang', lang); } catch {}
     hudRender();
   }
   function initialLang() {
     const q = new URLSearchParams(location.search).get('lang');
     if (q && HTML_LANG[q]) return q;
-    try { const s = localStorage.getItem('neara-lang'); if (s) return s; } catch {}
-    const n = (navigator.language || '').toLowerCase();
-    return n.startsWith('zh') ? 'zh' : n.startsWith('ja') ? 'ja' : 'en';
+    try { const s = localStorage.getItem('neara-lang-v2'); if (s) return s; } catch {}
+    return 'en';
   }
-  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  // English is the default; a language is remembered only when the visitor picks it.
+  $$('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('neara-lang-v2', b.dataset.lang); } catch {} }));
 
   /* ---------- nav ---------- */
   const nav = $('.nav'), menu = $('#menu'), burger = $('#burger');
@@ -48,7 +47,7 @@
     menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
   });
   $$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
-  const links = new Map($$('#menu a').map(a => [a.getAttribute('href').slice(1), a]));
+  const links = new Map($$('#menu a').filter(a => a.getAttribute('href').includes('#')).map(a => [a.getAttribute('href').split('#')[1], a]));
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { links.forEach(a => a.classList.remove('active')); links.get(e.target.id)?.classList.add('active'); }
   }), { rootMargin: '-45% 0px -50% 0px' });
@@ -103,7 +102,8 @@
     steps.forEach((s, k) => { s.classList.toggle('on', k <= i); s.classList.toggle('current', k === i); });
     bar.style.width = (p ?? (i + 1) / steps.length) * 100 + '%';
   };
-  if (reduce) { howSec.classList.add('static'); showStep(steps.length - 1, 1); }
+  if (!howSec) { /* not on this page */ }
+  else if (reduce) { howSec.classList.add('static'); showStep(steps.length - 1, 1); }
   else {
     const onHow = () => {
       const r = howSec.getBoundingClientRect(), span = howSec.offsetHeight - innerHeight;
@@ -195,8 +195,8 @@
     reason: v => v.length >= 5 && v.length <= 1000,
   };
   const say = (key, cls) => { const m = (window.NEARA_FORM || {})[lang] || window.NEARA_FORM.en; msg.textContent = m[key] || key; msg.className = 'form-msg ' + (cls || ''); };
-  form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid'));
-  form.addEventListener('submit', async e => {
+  if (form) form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid'));
+  if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     for (const k of Object.keys(RULES)) data[k] = (data[k] || '').trim();
