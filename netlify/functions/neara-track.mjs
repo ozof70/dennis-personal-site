@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {json,sameOrigin,validSession} from '../../server/auth.mjs';
 
 const store=()=>getStore({name:'neara-traffic',consistency:'strong'});
-const EVENTS=new Set(['pageview','view_pricing','select_plan','survey_open','survey_open_external','waitlist_submit','pilot_submit',
+const EVENTS=new Set(['pageview','view_pricing','select_plan','survey_open','survey_open_external','survey_start','survey_complete','waitlist_submit','pilot_submit',
  'cta_join_nav','cta_pricing_hero','cta_waitlist_hero','cta_survey','cta_waitlist','cta_home_trial']);
 const text=(v,max)=>typeof v==='string'?v.replace(/[^\w./:%+\-~ ]/g,'').slice(0,max):'';
 
@@ -23,7 +23,7 @@ export function trackInput(b){
 // Aggregate raw records into what the dashboard shows.
 export function aggregate(records,days,now=Date.now()){
  const since=now-days*864e5,dayKey=t=>new Date(t+8*36e5).toISOString().slice(0,10); // Taiwan days
- const byDay={},pages={},sources={},events={},sessions=new Set(),funnel={visit:new Set(),pricing:new Set(),plan:new Set(),survey:new Set(),signup:new Set()};
+ const byDay={},pages={},sources={},events={},sessions=new Set(),funnel={visit:new Set(),pricing:new Set(),plan:new Set(),survey:new Set(),surveyDone:new Set(),signup:new Set()};
  for(let i=days-1;i>=0;i--)byDay[dayKey(now-i*864e5)]={views:0,visitors:new Set()};
  let views=0;
  for(const r of records){
@@ -39,7 +39,8 @@ export function aggregate(records,days,now=Date.now()){
   }
   if(r.name==='view_pricing'||r.path.startsWith('/neara/pricing'))funnel.pricing.add(sid);
   if(r.name==='select_plan')funnel.plan.add(sid);
-  if(r.name==='survey_open'||r.name==='survey_open_external')funnel.survey.add(sid);
+  if(r.name==='survey_open'||r.name==='survey_open_external'||r.name==='survey_start')funnel.survey.add(sid);
+  if(r.name==='survey_complete')funnel.surveyDone.add(sid);
   if(r.name==='waitlist_submit'||r.name==='pilot_submit')funnel.signup.add(sid);
  }
  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,15);

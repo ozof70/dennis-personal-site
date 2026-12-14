@@ -69,6 +69,16 @@
   .fn i{display:block;height:14px;background:rgba(255,179,71,.75);border-radius:2px}
   .fn em{font-style:normal;text-align:right;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
   @media (max-width:900px){.kpis4{grid-template-columns:repeat(3,1fr)}.dash-grid{grid-template-columns:1fr}}
+  .sv-sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .sv-sum .box h3{font-size:.9rem;line-height:1.5}
+  .sv-sum .box h3 small{color:var(--muted);font-weight:400;margin-left:6px}
+  .bar-row{display:grid;grid-template-columns:minmax(0,1.2fr) 2fr 64px;gap:8px;align-items:center;font-size:.82rem;margin-top:6px}
+  .bar-row span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-row i{display:block;height:10px;background:rgba(255,179,71,.75);border-radius:2px}
+  .bar-row em{font-style:normal;text-align:right;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+  .sv-sum .box.wide{grid-column:1/-1}
+  .sv-sum .comment{color:var(--text);font-size:.86rem;border-top:1px solid var(--line2);padding:8px 0}
+  @media (max-width:900px){.sv-sum{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -100,9 +110,8 @@
         <div class="box"><h3>熱門頁面</h3><table class="mini" id="pages"></table></div>
         <div class="box"><h3>行動事件</h3><table class="mini" id="events"></table></div>
       </div>
-      <div class="box links"><h3>市場調查問卷（Google 表單）</h3>
-        <p>問卷回覆存放在團隊的 Google 試算表，無法在此直接讀取，請由以下連結查看。</p>
-        <p><a href="https://docs.google.com/spreadsheets/d/1UrRh6DvogjZFt6qQ4DvzY64_rME3NWJ4zRy7RQ8Eamg/edit" target="_blank" rel="noopener">開啟回覆試算表 ↗</a> · <a href="https://docs.google.com/forms/d/1klReAX0PUgYU17bHyL7gvFYP12ZJPe1cqJ-6fT1lOAQ/edit" target="_blank" rel="noopener">編輯表單 ↗</a></p>
+      <div class="box links"><h3>市場調查</h3>
+        <p>問卷已改為網站內建，回覆在下方「市場調查」分頁，含每題統計圖與 CSV 匯出。先前 Google 表單的回覆：<a href="https://docs.google.com/spreadsheets/d/1UrRh6DvogjZFt6qQ4DvzY64_rME3NWJ4zRy7RQ8Eamg/edit" target="_blank" rel="noopener">舊回覆試算表 ↗</a></p>
         <p class="muted">UTM 連結範例：/neara/?utm_source=facebook&amp;utm_medium=community&amp;utm_campaign=validation</p>
       </div>
     </section>
@@ -114,7 +123,8 @@
       <button class="btn btn-sm" id="csv" type="button">匯出 CSV</button>
     </div>
     <p class="err" id="panelErr" role="alert"></p>
-    <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="waitlist">試用意願登記 <span id="nWait">0</span></button><button type="button" class="tab" data-tab="pilot">居家測試申請 <span id="nPilot">0</span></button></div>
+    <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="survey">市場調查 <span id="nSurvey">0</span></button><button type="button" class="tab" data-tab="waitlist">試用意願登記 <span id="nWait">0</span></button><button type="button" class="tab" data-tab="pilot">居家測試申請 <span id="nPilot">0</span></button></div>
+    <div class="sv-sum" id="svSum" hidden></div>
     <div class="tbl">
       <table>
         <thead id="head"></thead>
@@ -124,6 +134,7 @@
     </div>
   </section>
 </main>
+<script src="/neara/survey-schema.js"></script>
 <script src="/neara/admin/admin.js"></script>
 </body>
 </html>

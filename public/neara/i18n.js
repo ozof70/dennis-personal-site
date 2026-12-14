@@ -379,3 +379,8 @@ Object.assign(window.NEARA_FORM.zh, { name: '請填寫稱呼或姓名。', email
 Object.assign(window.NEARA_FORM.ja, { name: 'お名前を入力してください。', email: '正しいメールアドレスを入力してください。', okWait: 'ありがとうございます。登録が完了しました。試用や発売の予定が決まったらメールでお知らせします。', hardware: '本体プランを選んでください。', subscription: '月額プランを選んでください。', elder: '65 歳以上のご家族の有無を選んでください。', homeTest: '家庭試用について選んでください。', note: '500 文字以内でご記入ください。', phone: '正しい電話番号を入力してください（例：0912 345 678）。' });
 Object.assign(window.NEARA_I18N.zh,{'pp.analytics2':'我們用自建的匿名計數器統計瀏覽量：瀏覽的頁面、來源網站、活動標籤，以及查看價格、開啟問卷等行動。不使用 cookie，也不保存姓名、email 或電話。之後也可能為相同目的啟用 Google Analytics 4。'});
 Object.assign(window.NEARA_I18N.ja,{'pp.analytics2':'独自の匿名カウンターで訪問を数えています：閲覧したページ、参照元サイト、キャンペーンタグ、料金の閲覧やアンケートを開くなどの行動です。Cookie は使わず、お名前・メールアドレス・電話番号も保存しません。同じ目的で Google Analytics 4 を有効にする場合があります。'});
+// Native survey (replaces the Google Form)
+Object.assign(window.NEARA_I18N.zh,{'pg.surveyL2':'匿名、約 3 分鐘、無須付款。點選答案即可，幾乎所有題目都能略過。','jp.aLevel2':'低門檻｜約 3 分鐘','sv.doneT':'謝謝你！','sv.done':'你的回答會幫助我們決定要做什麼、以及合理的價格。','sv.wants':'你表示想收到試用資訊，留下 email，我們會通知你。','sv.doneCta':'登記試用意願','sv.home':'回到 Neara',
+ 'pp.w1b':'市場調查：在本網站匿名填寫，用來了解照護需求、功能偏好與可接受的價格，不會詢問姓名或聯絡方式。','pp.keep2':'保存至專題結束，最長不超過 12 個月，之後刪除。','pp.share2':'只有 Neara 團隊。我們不會出售或分享你的資料。資料存放於本網站的主機服務 Netlify。'});
+Object.assign(window.NEARA_I18N.ja,{'pg.surveyL2':'匿名・約 3 分・支払い不要。タップで答えるだけで、ほとんどの質問は飛ばせます。','jp.aLevel2':'気軽に｜約 3 分','sv.doneT':'ありがとうございました！','sv.done':'いただいた回答は、何をいくらで作るべきかを決める参考になります。','sv.wants':'試用情報を希望されたので、メールアドレスを残していただければお知らせします。','sv.doneCta':'試用に関心を登録','sv.home':'Neara に戻る',
+ 'pp.w1b':'市場調査：本サイトで匿名回答。介護ニーズ、機能の好み、妥当な価格を把握するためで、お名前や連絡先は尋ねません。','pp.keep2':'プロジェクト終了まで、最長 12 か月保存し、その後削除します。','pp.share2':'Neara チームのみです。情報を販売・共有することはありません。データは本サイトのホスティング先 Netlify に保存されます。'});

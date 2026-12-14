@@ -3,10 +3,11 @@
 import {getStore} from '@netlify/blobs';
 import {randomUUID} from 'node:crypto';
 import {json,sameOrigin,validSession} from '../../server/auth.mjs';
+import {surveyInput} from '../../server/survey-schema.mjs';
 
 const store=()=>getStore({name:'neara-pilot',consistency:'strong'});
-const PREFIX={pilot:'signups/',waitlist:'waitlist/'};
-const keyPattern=/^(signups|waitlist)\/[0-9TZ:.-]+_[a-f0-9-]{36}$/;
+const PREFIX={pilot:'signups/',waitlist:'waitlist/',survey:'survey/'};
+const keyPattern=/^(signups|waitlist|survey)\/[0-9TZ:.-]+_[a-f0-9-]{36}$/;
 const clean=v=>typeof v==='string'?v.normalize('NFC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim():'';
 const bad=field=>Object.assign(Error(field),{field});
 const EMAIL=/^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,24}$/i;
@@ -60,22 +61,22 @@ async function listAll(prefix,type){
 export default async function(req){
  const path=new URL(req.url).pathname;
  try{
-  const form=path==='/api/neara/signup'?'pilot':path==='/api/neara/waitlist'?'waitlist':null;
+  const form=path==='/api/neara/signup'?'pilot':path==='/api/neara/waitlist'?'waitlist':path==='/api/neara/survey'?'survey':null;
   if(form){
    if(req.method!=='POST')return json({error:'Method not allowed'},405);
    if(!sameOrigin(req))return json({error:'Forbidden'},403);
    const raw=await req.text();if(Buffer.byteLength(raw)>6000)return json({error:'Request too large'},413);
    const body=JSON.parse(raw);
    if(clean(body.website))return json({ok:true},201);            // honeypot: quietly drop bots
-   let data;try{data=form==='pilot'?pilotInput(body):waitlistInput(body);}catch(e){if(e.field)return json({error:'invalid',field:e.field},400);throw e;}
+   let data;try{data=form==='pilot'?pilotInput(body):form==='waitlist'?waitlistInput(body):{answers:surveyInput(body),lang:['en','zh','ja'].includes(body.lang)?body.lang:'en',utm:utmInput(body.utm),name:'—'};}catch(e){if(e.field)return json({error:'invalid',field:e.field},400);throw e;}
    const createdAt=new Date().toISOString(),id=randomUUID();
    await store().setJSON(`${PREFIX[form]}${createdAt}_${id}`,{id,...data,createdAt});
    return json({ok:true},201);
   }
   if(!validSession(req))return json({error:'請先登入 / Please sign in'},401);
   if(path==='/api/neara/signups'&&req.method==='GET'){
-   const [signups,waitlist]=await Promise.all([listAll(PREFIX.pilot,'pilot'),listAll(PREFIX.waitlist,'waitlist')]);
-   return json({signups,waitlist});
+   const [signups,waitlist,survey]=await Promise.all([listAll(PREFIX.pilot,'pilot'),listAll(PREFIX.waitlist,'waitlist'),listAll(PREFIX.survey,'survey')]);
+   return json({signups,waitlist,survey});
   }
   if(path==='/api/neara/delete'&&req.method==='POST'){
    if(!sameOrigin(req))return json({error:'Forbidden'},403);
@@ -85,4 +86,4 @@ export default async function(req){
   return json({error:'Not found'},404);
  }catch(error){console.error('Neara request failed:',error.name);return json({error:'暫時無法完成，請稍後再試 / Please try again later'},500);}
 }
-export const config={path:['/api/neara/signup','/api/neara/waitlist','/api/neara/signups','/api/neara/delete'],rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip','domain'],action:'rate_limit'}};
+export const config={path:['/api/neara/signup','/api/neara/waitlist','/api/neara/survey','/api/neara/signups','/api/neara/delete'],rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip','domain'],action:'rate_limit'}};

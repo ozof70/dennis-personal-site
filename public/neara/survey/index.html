@@ -48,20 +48,32 @@
 <section class="page-hero">
   <div class="wrap">
     <h1 data-i18n="pg.survey">Market survey</h1>
-    <p class="lead narrow" data-i18n="pg.surveyL">Anonymous, about 5 to 7 minutes, no payment. Your answers help us decide what to build and what it should cost.</p>
+    <p class="lead narrow" data-i18n="pg.surveyL2">Anonymous, about 3 minutes, no payment. Just tap your answers; almost everything can be skipped.</p>
   </div>
 </section>
 <section class="section survey-sec">
-  <div class="wrap">
-    <div class="survey-frame">
-      <iframe id="surveyFrame" title="Neara market survey" referrerpolicy="no-referrer-when-downgrade"
-        src="https://docs.google.com/forms/d/e/1FAIpQLSeT454LUL-VwXbNBxqXaHO2FCdudPbfR0uo2Tg4Ug4Ybs9inA/viewform?embedded=true"></iframe>
+  <div class="wrap sv-wrap">
+    <form class="sv" id="survey" novalidate>
+      <div class="sv-progress" aria-hidden="true"><span id="svBar"></span></div>
+      <p class="sv-meta"><span id="svStepNo"></span><b id="svStepName"></b></p>
+      <div id="svBody"></div>
+      <div class="sv-nav">
+        <button type="button" class="btn btn-ghost" id="svBack">Back</button>
+        <button type="button" class="btn" id="svNext">Next</button>
+        <button type="submit" class="btn" id="svSubmit">Send my answers</button>
+      </div>
+      <p class="form-msg" id="svMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="sv-done" id="svDone" hidden>
+      <h2 data-i18n="sv.doneT">Thank you!</h2>
+      <p class="lead" data-i18n="sv.done">Your answers help us decide what to build and what it should cost.</p>
+      <p class="sv-wants" data-i18n="sv.wants">You said you'd like to hear about trials. Leave an email and we'll let you know.</p>
+      <a class="btn" id="svDoneCta" href="/neara/reservation/" data-i18n="sv.doneCta">Join the waitlist</a>
+      <a class="btn btn-ghost" href="/neara/" data-i18n="sv.home">Back to Neara</a>
     </div>
-    <p class="note"><span data-i18n="sv.trouble">Form not loading?</span> <a id="surveyOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSeT454LUL-VwXbNBxqXaHO2FCdudPbfR0uo2Tg4Ug4Ybs9inA/viewform" target="_blank" rel="noopener" data-track="survey_open_external" data-i18n="sv.open">Open it in Google Forms</a></p>
-    <p class="note" data-i18n="sv.after">Done? You can also join the waitlist to hear about trials.</p>
-    <a class="btn btn-ghost" href="/neara/reservation/" data-i18n="jp.bT">Join the waitlist</a>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
@@ -90,5 +102,7 @@
 <script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/app.js"></script>
+<script src="/neara/survey-schema.js"></script>
+<script src="/neara/survey.js"></script>
 </body>
 </html>

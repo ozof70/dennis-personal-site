@@ -24,7 +24,7 @@ test('aggregate counts visitors, sources and the conversion funnel',()=>{
  ];
  const s=aggregate(recs,30,now);
  assert.equal(s.views,3);assert.equal(s.visitors,2);
- assert.deepEqual(s.funnel,{visit:2,pricing:1,plan:1,survey:1,signup:1});
+ assert.deepEqual(s.funnel,{visit:2,pricing:1,plan:1,survey:1,surveyDone:0,signup:1});
  assert.deepEqual(Object.fromEntries(s.sources),{'line / referral':1,'(direct)':1,'www.google.com':1});
  assert.equal(s.series.length,30);assert.equal(s.series.at(-1).visitors,2);
 });

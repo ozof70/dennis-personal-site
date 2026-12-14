@@ -39,3 +39,20 @@ test('listing and deleting entries require the admin session',async()=>{
  assert.equal((await neara(new Request('https://example.com/api/neara/signups'))).status,401);
  assert.equal((await neara(post('/api/neara/delete',{key:'waitlist/x'}))).status,401);
 });
+
+import {surveyInput,SURVEY} from '../server/survey-schema.mjs';
+test('survey: only consent and the 65+ question are required; unknown options are rejected',()=>{
+ assert.deepEqual(surveyInput({consent:true,answers:{elder65:'yes'}}),{elder65:'yes'});
+ const full=surveyInput({consent:true,answers:{elder65:'no',features:['fall','alert','fall'],hardware:'kit',comment:'  很好  ',extra:'x'}});
+ assert.deepEqual(full,{elder65:'no',features:['fall','alert'],hardware:'kit',comment:'很好'});
+ assert.throws(()=>surveyInput({consent:false,answers:{elder65:'yes'}}),e=>e.field==='consent');
+ assert.throws(()=>surveyInput({consent:true,answers:{}}),e=>e.field==='elder65');
+ assert.throws(()=>surveyInput({consent:true,answers:{elder65:'yes',hardware:'gold'}}),e=>e.field==='hardware');
+ assert.throws(()=>surveyInput({consent:true,answers:{elder65:'yes',features:'fall'}}),e=>e.field==='features');
+ assert.equal(SURVEY.filter(q=>q.type==='text').length,1);
+});
+test('survey endpoint rejects bad answers before storage and cross-site posts',async()=>{
+ const r=await neara(post('/api/neara/survey',{consent:true,answers:{elder65:'maybe'}}));
+ assert.equal(r.status,400);assert.equal((await r.json()).field,'elder65');
+ assert.equal((await neara(post('/api/neara/survey',{consent:true,answers:{elder65:'yes'}},'https://evil.example'))).status,403);
+});

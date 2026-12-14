@@ -26,6 +26,7 @@
       if (el.dataset.i18nAria) el.setAttribute('aria-label', d[el.dataset.i18nAria] ?? el._enAria);
     });
     document.documentElement.lang = HTML_LANG[lang];
+    dispatchEvent(new CustomEvent('neara:lang', { detail: lang }));
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
     hudRender();
   }
@@ -226,19 +227,6 @@
   const pick = (name, v) => { const r = $(`#waitForm input[name="${name}"][value="${v}"]`); if (r) r.checked = true; };
   if (params.get('hw')) pick('hardware', params.get('hw'));
   if (params.get('sub')) pick('subscription', params.get('sub'));
-
-  /* ---------- market survey: embed the Google Form with the chosen plan pre-filled ---------- */
-  const frame = $('#surveyFrame');
-  if (frame) {
-    const base = 'https://docs.google.com/forms/d/e/1FAIpQLSeT454LUL-VwXbNBxqXaHO2FCdudPbfR0uo2Tg4Ug4Ybs9inA/viewform';
-    const pre = new URLSearchParams({ usp: 'pp_url', 'entry.783484950': 'Neara網站' });
-    const HW = { basic: '基本機12,990元', kit: '安心套組15,990元' }, SUB = { light: '359元', guardian: '759元' };
-    if (HW[params.get('hw')]) pre.set('entry.392915918', HW[params.get('hw')]);
-    if (SUB[params.get('sub')]) pre.set('entry.1161720545', SUB[params.get('sub')]);
-    frame.src = `${base}?embedded=true&${pre}`;
-    const open = $('#surveyOpen'); if (open) open.href = `${base}?${pre}`;
-    window.nearaTrack?.('survey_open', { plan: params.get('hw') || params.get('sub') || undefined });
-  }
 
   window.startNearaTerm?.($('#homeTerm'), $('#homeTermBody'));
   setLang(initialLang());
