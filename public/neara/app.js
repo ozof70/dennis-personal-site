@@ -33,7 +33,8 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (q && HTML_LANG[q]) return q;
     try { const s = localStorage.getItem('neara-lang-v2'); if (s) return s; } catch {}
-    return 'en';
+    // Visitors whose browser prefers Chinese (our Taiwan audience) start in 繁體中文; everyone else in English.
+    return (navigator.languages || [navigator.language || '']).some(l => /^zh/i.test(l)) ? 'zh' : 'en';
   }
   // English is the default; a language is remembered only when the visitor picks it.
   $$('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('neara-lang-v2', b.dataset.lang); } catch {} }));
@@ -186,33 +187,58 @@
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) draw(); });
   if (reduce) addEventListener('scroll', () => draw(), { passive: true });
 
-  /* ---------- pilot sign-up ---------- */
-  const form = $('#pilotForm'), msg = $('#formMsg');
-  const RULES = {
-    name: v => /^[㐀-鿿豈-﫿·・]{2,20}$/.test(v),
-    email: v => /^[a-z0-9._%+-]+@(gmail|googlemail)\.com$/i.test(v),
-    phone: v => /^\+?\d{8,15}$/.test(v.replace(/[\s()-]/g, '')),
-    reason: v => v.length >= 5 && v.length <= 1000,
-  };
-  const say = (key, cls) => { const m = (window.NEARA_FORM || {})[lang] || window.NEARA_FORM.en; msg.textContent = m[key] || key; msg.className = 'form-msg ' + (cls || ''); };
-  if (form) form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('invalid'));
-  if (form) form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    for (const k of Object.keys(RULES)) data[k] = (data[k] || '').trim();
-    for (const [k, ok] of Object.entries(RULES)) {
-      if (!ok(data[k])) { const f = form.elements[k]; f.closest('.field').classList.add('invalid'); f.focus(); return say(k, 'err'); }
-    }
-    if (!form.elements.consent.checked) return say('consent', 'err');
-    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; say('sending');
-    try {
-      const res = await fetch('/api/neara/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: data.name, email: data.email, phone: data.phone, reason: data.reason, website: data.website || '', lang }) });
-      if (!res.ok) { const j = await res.json().catch(() => ({})); throw Error(j.field || 'err'); }
-      form.reset(); form.classList.add('sent'); say('ok', 'ok');
-    } catch (err) { say(RULES[err.message] ? err.message : 'err', 'err'); }
-    finally { btn.disabled = false; }
-  });
+  /* ---------- forms: home-trial application and free waitlist ---------- */
+  const EMAIL = v => /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,24}$/i.test(v) && v.length <= 120;
+  const PHONE = v => /^\+?\d{8,15}$/.test(v.replace(/[\s()-]/g, ''));
+  const FORMS = [
+    { el: $('#pilotForm'), msg: $('#formMsg'), url: '/api/neara/signup', event: 'pilot_submit',
+      rules: { name: v => v.length >= 1 && v.length <= 40, email: EMAIL, phone: PHONE, reason: v => v.length >= 5 && v.length <= 1000 },
+      body: d => ({ name: d.name, email: d.email, phone: d.phone, reason: d.reason }) },
+    { el: $('#waitForm'), msg: $('#waitMsg'), url: '/api/neara/waitlist', event: 'waitlist_submit', okKey: 'okWait',
+      radios: ['hardware', 'subscription', 'elder', 'homeTest'],
+      rules: { name: v => v.length >= 1 && v.length <= 30, email: EMAIL, phone: v => !v || PHONE(v), note: v => v.length <= 500 },
+      body: d => ({ name: d.name, email: d.email, phone: d.phone, note: d.note, hardware: d.hardware, subscription: d.subscription, elder: d.elder, homeTest: d.homeTest }) },
+  ];
+  for (const F of FORMS) {
+    const form = F.el; if (!form) continue;
+    const say = (key, cls) => { const m = (window.NEARA_FORM || {})[lang] || window.NEARA_FORM.en; F.msg.textContent = m[key] || m.err; F.msg.className = 'form-msg ' + (cls || ''); };
+    form.addEventListener('input', e => e.target.closest('.field, .choices')?.classList.remove('invalid'));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      for (const k of Object.keys(F.rules)) d[k] = (d[k] || '').trim();
+      for (const r of F.radios || []) if (!d[r]) { const fs = form.querySelector(`[name="${r}"]`).closest('.choices'); fs.classList.add('invalid'); fs.scrollIntoView({ block: 'center' }); return say(r, 'err'); }
+      for (const [k, ok] of Object.entries(F.rules)) if (!ok(d[k])) { const f = form.elements[k]; f.closest('.field').classList.add('invalid'); f.focus(); return say(k, 'err'); }
+      if (!form.elements.consent.checked) return say('consent', 'err');
+      const btn = form.querySelector('button[type=submit]'); btn.disabled = true; say('sending');
+      try {
+        const res = await fetch(F.url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...F.body(d), website: d.website || '', lang, utm: window.nearaUTM?.() || {} }) });
+        if (!res.ok) { const j = await res.json().catch(() => ({})); throw Error(j.field || 'err'); }
+        window.nearaTrack?.(F.event, F.radios ? { hardware: d.hardware, subscription: d.subscription } : {});
+        form.reset(); form.classList.add('sent'); say(F.okKey || 'ok', 'ok');
+      } catch (err) { say(err.message, 'err'); }
+      finally { btn.disabled = false; }
+    });
+  }
+  // Pre-select plans passed in the link, e.g. /neara/reservation/?hw=kit&sub=light
+  const params = new URLSearchParams(location.search);
+  const pick = (name, v) => { const r = $(`#waitForm input[name="${name}"][value="${v}"]`); if (r) r.checked = true; };
+  if (params.get('hw')) pick('hardware', params.get('hw'));
+  if (params.get('sub')) pick('subscription', params.get('sub'));
+
+  /* ---------- market survey: embed the Google Form with the chosen plan pre-filled ---------- */
+  const frame = $('#surveyFrame');
+  if (frame) {
+    const base = 'https://docs.google.com/forms/d/e/1FAIpQLSeT454LUL-VwXbNBxqXaHO2FCdudPbfR0uo2Tg4Ug4Ybs9inA/viewform';
+    const pre = new URLSearchParams({ usp: 'pp_url', 'entry.783484950': 'Neara網站' });
+    const HW = { basic: '基本機12,990元', kit: '安心套組15,990元' }, SUB = { light: '359元', guardian: '759元' };
+    if (HW[params.get('hw')]) pre.set('entry.392915918', HW[params.get('hw')]);
+    if (SUB[params.get('sub')]) pre.set('entry.1161720545', SUB[params.get('sub')]);
+    frame.src = `${base}?embedded=true&${pre}`;
+    const open = $('#surveyOpen'); if (open) open.href = `${base}?${pre}`;
+    window.nearaTrack?.('survey_open', { plan: params.get('hw') || params.get('sub') || undefined });
+  }
 
   window.startNearaTerm?.($('#homeTerm'), $('#homeTermBody'));
   setLang(initialLang());

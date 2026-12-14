@@ -520,3 +520,97 @@ html[lang="zh-Hant"] .explore-card b,html[lang="ja"] .explore-card b{font-family
 @media (max-width:600px){.explore-grid{grid-template-columns:1fr}.page-hero{padding-top:110px}}
 main > .section:first-child{padding-top:140px}
 .h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;max-width:22ch;letter-spacing:-.015em}
+
+/* ---------- market-validation restructure ---------- */
+/* hero: brand line + emotional headline */
+.brand-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand-line .product-name{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1}
+.brand-line .kind{color:var(--muted);font-size:1rem}
+.hero-h1{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:18px;max-width:16ch;text-wrap:balance}
+html[lang="zh-Hant"] .hero-h1,html[lang="ja"] .hero-h1{font-family:var(--font);letter-spacing:0;line-height:1.3;max-width:13em;font-size:clamp(1.9rem,4vw,3.2rem)}
+.hero .tagline{font-size:clamp(1.1rem,1.8vw,1.4rem);color:var(--muted);font-weight:500}
+.hero-status{margin-top:22px;font-size:.84rem;color:var(--muted)}
+/* status labels */
+.st{display:inline-block;font:500 .7rem var(--font);padding:2px 7px;border-radius:3px;border:1px solid;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.st-test{color:var(--amber);border-color:rgba(255,179,71,.5)}
+.st-plan{color:var(--muted);border-color:var(--line)}
+.st-done{color:#9fd8a8;border-color:rgba(159,216,168,.5)}
+.proto{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.proto-title{font-weight:600;margin-bottom:10px}
+.status-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.status-list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;color:var(--muted);font-size:.9rem}
+.status-list .st{margin:2px 0 0}
+/* family use cases */
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.scene{background:var(--panel);border:1px solid var(--line2);border-top:2px solid var(--amber);border-radius:4px;padding:22px}
+.scene b{display:block;font-size:1.08rem;margin-bottom:8px}
+.scene p{color:var(--muted);font-size:.93rem}
+/* pricing */
+.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;max-width:860px}
+.price-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:6px}
+.price-card.featured{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,179,71,.1),var(--panel) 60%)}
+.price-card .tag{font-size:.8rem;color:var(--muted)}
+.price-card.featured .tag{color:var(--amber)}
+.price-card h3{font-size:1.25rem}
+.price-card .price{margin:6px 0 0}
+.price-note{color:var(--muted);font-size:.8rem}
+.price-card .ticks{margin:14px 0 20px;flex:1}
+.price-card .btn{align-self:flex-start}
+.sub-h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-top:56px}
+.first-year{min-width:560px}
+.first-year td.us{font-weight:700;color:var(--amber)}
+/* three ways to take part */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.path{position:relative;display:grid;gap:8px;align-content:start;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:22px 22px 46px;transition:border-color .2s,transform .2s}
+.path:hover{border-color:var(--amber);transform:translateY(-3px)}
+.path.key{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,179,71,.1),var(--panel))}
+.path .level{font-size:.76rem;color:var(--amber)}
+.path b{font-size:1.2rem}
+.path span:not(.level){color:var(--muted);font-size:.92rem;line-height:1.55}
+.path i{position:absolute;left:22px;bottom:16px;font-style:normal;color:var(--amber);transition:transform .2s}
+.path:hover i{transform:translateX(4px)}
+.tight-top{padding-top:24px}
+/* survey embed */
+.survey-sec{padding-top:24px}
+.survey-frame{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.survey-frame iframe{display:block;width:100%;height:min(1600px,160vh);border:0}
+/* waitlist form */
+.wait-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:40px;align-items:start}
+.choices{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.choices legend{font-size:.9rem;font-weight:600;margin-bottom:8px;padding:0}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:block;border:1px solid var(--line);border-radius:4px;padding:11px 13px;background:var(--bg);transition:border-color .2s,background .2s}
+.choice span b{font-weight:600;font-size:.92rem}
+.choice span i{display:block;font-style:normal;color:var(--muted);font-size:.8rem;margin-top:2px}
+.choice input:checked+span{border-color:var(--amber);background:rgba(255,179,71,.1)}
+.choice input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.choices.invalid .choice span{border-color:var(--red)}
+.wait-side{position:sticky;top:100px;display:grid;gap:18px}
+.deposit{border:1px dashed var(--line);border-radius:4px;padding:16px}
+.deposit b{font:700 1.4rem var(--display)}
+.deposit p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.note-link{color:var(--muted);font-size:.88rem}
+/* about: market validation */
+.mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:14px;margin-top:24px}
+.mv-grid.four{grid-template-columns:repeat(4,1fr)}
+.mv{background:var(--panel);border:1px solid var(--line2);border-radius:4px;padding:20px}
+.mv.done{border-color:rgba(255,179,71,.45)}
+.mv b{display:block;font:700 2rem var(--display);font-stretch:112%;color:var(--amber)}
+.mv span{color:var(--muted);font-size:.88rem}
+#validation .btn{margin-top:26px}
+/* privacy policy */
+.policy .narrow-wrap{display:grid;gap:30px}
+.policy-sec h2{font-size:1.3rem;max-width:none}
+.policy-sec p,.policy-sec li{color:var(--muted)}
+.policy-sec .ticks{margin-top:12px}
+.foot-links{font-size:.86rem}.foot-links a{color:var(--muted)}
+.team-more{margin-top:24px}
+@media (max-width:960px){
+  .scenes,.mv-grid.four{grid-template-columns:1fr 1fr}
+  .paths,.wait-grid{grid-template-columns:1fr}
+  .wait-side{position:static}
+}
+@media (max-width:600px){
+  .scenes,.price-cards,.mv-grid,.mv-grid.four{grid-template-columns:1fr}
+}

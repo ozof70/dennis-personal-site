@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Neara</title>
+<meta name="description" content="Planned Neara hardware and monthly plan prices, with first-year totals.">
+<meta property="og:title" content="Pricing · Neara">
+<meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dennis-tw.com/neara/pricing/">
+<meta property="og:image" content="https://dennis-tw.com/neara/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/neara/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+
+<header class="nav" id="top">
+  <a class="brand" href="/neara/" aria-label="Neara home">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
+  </a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="/neara/product/" data-i18n="nav.product">Product</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" class="active" aria-current="page" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中</button>
+      <button type="button" data-lang="ja">日</button>
+    </div>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1 data-i18n="pg.pricing">Pricing</h1>
+    <p class="lead narrow" data-i18n="pg.pricingL">Buy the robot once, then choose an optional monthly plan. Planned prices for market validation; Neara is not on sale yet.</p>
+  </div>
+</section>
+<section class="section" data-track-view="view_pricing">
+  <div class="wrap">
+    <h2 data-i18n="pr.hwTitle">1. Choose the hardware</h2>
+    <div class="price-cards">
+      <article class="price-card">
+        <p class="tag" data-i18n="pr.hw">Hardware</p>
+        <h3 data-i18n="plan1t">Basic</h3>
+        <p class="price">NT$12,990</p>
+        <p class="price-note" data-i18n="pr.expected">Expected price</p>
+        <ul class="ticks">
+          <li data-i18n="pr.b1">Mobile robot</li>
+          <li data-i18n="pr.b2">Camera-based fall detection</li>
+          <li data-i18n="pr.b3">Voice check-in</li>
+        </ul>
+        <a class="btn btn-ghost" href="/neara/survey/?hw=basic" data-plan="basic" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+      <article class="price-card featured">
+        <p class="tag" data-i18n="plan.rec">Recommended</p>
+        <h3 data-i18n="plan2t">Peace-of-Mind Kit</h3>
+        <p class="price">NT$15,990</p>
+        <p class="price-note" data-i18n="pr.expected">Expected price</p>
+        <ul class="ticks">
+          <li data-i18n="pr.k1">Everything in Basic</li>
+          <li data-i18n="pr.k2">2 mmWave radar sensors for private rooms</li>
+          <li data-i18n="pr.k3">1 camera for a shared space</li>
+        </ul>
+        <a class="btn" href="/neara/survey/?hw=kit" data-plan="kit" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+    </div>
+    <h2 class="sub-h2" data-i18n="pr.subTitle">2. Add a monthly plan (optional)</h2>
+    <div class="price-cards">
+      <article class="price-card">
+        <p class="tag" data-i18n="plan.sub">Subscription</p>
+        <h3 data-i18n="plan3t">Light</h3>
+        <p class="price">NT$359<small data-i18n="permo">/mo</small></p>
+        <ul class="ticks"><li data-i18n="pr.l1">Family app and instant alerts</li><li data-i18n="pr.l2">Event history</li><li data-i18n="pr.l3">Limited AI conversation</li></ul>
+        <a class="btn btn-ghost" href="/neara/survey/?sub=light" data-plan="light" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+      <article class="price-card">
+        <p class="tag" data-i18n="plan.sub">Subscription</p>
+        <h3 data-i18n="plan4t">Guardian</h3>
+        <p class="price">NT$759<small data-i18n="permo">/mo</small></p>
+        <ul class="ticks"><li data-i18n="pr.g1">Everything in Light</li><li data-i18n="pr.g2">24/7 guardian center (future partner service)</li></ul>
+        <a class="btn btn-ghost" href="/neara/survey/?sub=guardian" data-plan="guardian" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+    </div>
+    <h2 class="sub-h2" data-i18n="pr.cmpTitle">First-year cost, worked out for you</h2>
+    <div class="table-wrap">
+      <table class="compare first-year">
+        <thead><tr><th data-i18n="pr.c0">Combination</th><th data-i18n="pr.c1">Hardware</th><th data-i18n="pr.c2">Monthly</th><th data-i18n="pr.c3">First year total</th></tr></thead>
+        <tbody>
+          <tr><th data-i18n="pr.r1">Basic + Light</th><td>NT$12,990</td><td>NT$359</td><td class="us">NT$17,298</td></tr>
+          <tr><th data-i18n="pr.r2">Basic + Guardian</th><td>NT$12,990</td><td>NT$759</td><td class="us">NT$22,098</td></tr>
+          <tr><th data-i18n="pr.r3">Kit + Light</th><td>NT$15,990</td><td>NT$359</td><td class="us">NT$20,298</td></tr>
+          <tr><th data-i18n="pr.r4">Kit + Guardian</th><td>NT$15,990</td><td>NT$759</td><td class="us">NT$25,098</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" data-i18n="pr.noSub">Without a monthly plan: still being decided and confirmed before launch. Our aim is that on-device detection, the voice check and the local alarm keep working.</p>
+    <div class="rental"><b data-i18n="rent.t">Long-term care rental</b><span>NT$1,319<small data-i18n="permo">/mo</small></span><p data-i18n="rent2">Planned. Eligibility for long-term care subsidies is still being confirmed, so we don't show an out-of-pocket estimate yet.</p></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 data-i18n="pr.next">Tell us what you'd choose</h2>
+    <div class="paths">
+      <a class="path" href="/neara/survey/" data-track="cta_survey">
+        <span class="level" data-i18n="jp.aLevel">Low effort · about 5–7 min</span>
+        <b data-i18n="jp.aT">Market survey</b>
+        <span data-i18n="jp.a">Anonymous. Tell us about your family's care needs, which features matter and what price feels fair.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="path key" href="/neara/reservation/" data-track="cta_waitlist">
+        <span class="level" data-i18n="jp.bLevel">Medium · not a purchase</span>
+        <b data-i18n="jp.bT">Join the waitlist</b>
+        <span data-i18n="jp.b">Leave your contact details and hear first about trials and launch plans.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="path" href="/neara/pilot/#apply" data-track="cta_home_trial">
+        <span class="level" data-i18n="jp.cLevel">Higher commitment · we confirm details with you</span>
+        <b data-i18n="jp.cT">Home trial</b>
+        <span data-i18n="jp.c">3 to 5 families test the prototype at home with a team member present.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+      <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
+      <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
+    </div>
+    <details class="sources">
+      <summary data-i18n="foot.src">Sources</summary>
+      <ul>
+        <li><a href="https://www.mohw.gov.tw/fp-4635-51615-1.html" target="_blank" rel="noopener">MOHW: Fall prevention for older adults (2017 survey)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9254576" target="_blank" rel="noopener">Ministry of the Interior via UDN: Taiwan 65+ reaches 20.06% (Dec 2025)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9127024" target="_blank" rel="noopener">UDN: MOHW nationwide survey of ~700k older adults living alone</a></li>
+        <li><a href="https://www.bmj.com/content/337/bmj.a2227" target="_blank" rel="noopener">Fleming &amp; Brayne, BMJ 2008: Inability to get up after falling</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/falls" target="_blank" rel="noopener">WHO: Falls fact sheet</a></li>
+        <li><a href="https://www.mohw.gov.tw/cp-16-76421-1.html" target="_blank" rel="noopener">NHIA: The golden window for saving lives (2023)</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
+<script src="/neara/i18n.js"></script>
+<script src="/neara/app.js"></script>
+</body>
+</html>

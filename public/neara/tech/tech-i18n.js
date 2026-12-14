@@ -97,3 +97,4 @@ Object.assign(window.NEARA_I18N.zh, { 'term.sim': '模擬資料' });
 Object.assign(window.NEARA_I18N.ja, { 'term.sim': 'シミュレーション' });
 Object.assign(window.NEARA_I18N.zh, { 'code.tag': '程式摘錄' });
 Object.assign(window.NEARA_I18N.ja, { 'code.tag': 'コード抜粋' });
+// keys moved to /neara/i18n.js (shared): p3t2, p3b, a.ev2b, a.p4s2, l.totalSub2, s.note2, d1b, q6

@@ -27,10 +27,11 @@
     <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
   </a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
-    <a href="/neara/about/" data-i18n="nav.about">About</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -38,7 +39,7 @@
       <button type="button" data-lang="zh">中</button>
       <button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -53,12 +54,14 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1 class="product-name">Neara</h1>
+      <p class="brand-line"><span class="product-name">Neara</span><span class="kind" data-i18n="hero.kind">Smart home-care robot</span></p>
+      <h1 class="hero-h1" data-i18n="hero.h1">Peace of mind, even when you can't be there.</h1>
       <p class="tagline" data-i18n="hero.tagline2">Notices a fall. Checks in. Calls you.</p>
       <div class="hero-ctas">
-        <a class="btn" href="/neara/pilot/" data-i18n="hero.cta2">Join the pilot</a>
-        <a class="btn btn-ghost" href="#how" data-i18n="hero.cta1">See how it works</a>
+        <a class="btn" href="/neara/pricing/" data-track="cta_pricing_hero" data-i18n="hero.ctaPrice">See product &amp; pricing</a>
+        <a class="btn btn-ghost" href="/neara/reservation/" data-track="cta_waitlist_hero" data-i18n="hero.ctaWait">Register your interest</a>
       </div>
+      <p class="hero-status" data-i18n="hero.status">In development · NCCU student startup project</p>
     </div>
   </div>
   <div class="hero-ui">
@@ -71,49 +74,6 @@
       <button type="button" data-face="4" data-i18n="led4">Emergency</button>
     </div>
     <p class="render-note"><span data-i18n="hero.drag">Drag to rotate</span> · <span data-i18n="hero.render">Real-time 3D concept model, not the prototype.</span></p>
-  </div>
-</section>
-
-<!-- SPEC BAND -->
-<section class="spec-band" aria-label="Key numbers">
-  <div class="wrap spec-grid">
-    <div><b>30<small>s</small></b><span data-i18n="hero.f1">voice check before anyone is alerted</span></div>
-    <div><b>0</b><span data-i18n="hero.f2">cameras in bedrooms or bathrooms</span></div>
-    <div><b>20<small>cm</small></b><span data-i18n="hero.f3">tall, small enough for any living room</span></div>
-    <div><b>≥18<small>/20</small></b><span data-i18n="hero.f4">end-to-end test target before home trials*</span></div>
-  </div>
-  <p class="wrap spec-foot" data-i18n="hero.foot">* Target for our prototype test plan, not a result yet.</p>
-</section>
-
-<!-- TECHNOLOGY (summary; full page at /neara/tech/) -->
-<section class="section tech-home" id="tech">
-  <div class="wrap">
-    <div class="tech-home-head">
-      <h2 data-i18n="th.title">How it works under the hood</h2>
-      <a class="btn btn-ghost" href="/neara/tech/" data-i18n="th.more">Full technical architecture →</a>
-    </div>
-    <p class="lead narrow" data-i18n="th.lead">The robot makes the safety decision on its own. The cloud only delivers the alert. Video never leaves the home.</p>
-    <div class="pipe" aria-label="Data flow from sensors to family">
-      <div class="pipe-node"><b data-i18n="th.n1">Sensors</b><span data-i18n="th.n1s">Radar in private rooms · camera in shared spaces</span></div>
-      <div class="pipe-link"><i></i><em data-i18n="th.l1">local network</em></div>
-      <div class="pipe-node key"><b data-i18n="th.n2">Neara robot</b><span data-i18n="th.n2s">Fall detection · voice check · event engine</span></div>
-      <div class="pipe-link hot"><i></i><em data-i18n="th.l2">events only, no video</em></div>
-      <div class="pipe-node"><b data-i18n="th.n3">Neara Cloud</b><span data-i18n="th.n3s">Escalation · notifications · records</span></div>
-      <div class="pipe-link"><i></i><em data-i18n="th.l3">push · LINE · call</em></div>
-      <div class="pipe-node"><b data-i18n="th.n4">Family</b><span data-i18n="th.n4s">App · LINE · phone · guardian center</span></div>
-    </div>
-    <div class="tech-home-grid">
-      <div class="term" id="homeTerm" aria-label="Simulated event log from the robot">
-        <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
-        <pre class="term-body" id="homeTermBody" aria-live="off"></pre>
-      </div>
-      <dl class="tech-facts">
-        <div><dt data-i18n="th.f1t">On-device</dt><dd data-i18n="th.f1">Detection and the voice check work even without internet</dd></div>
-        <div><dt>&lt; 60 s</dt><dd data-i18n="th.f2">design target from a fall to the first family alert</dd></div>
-        <div><dt>0</dt><dd data-i18n="th.f3">video frames uploaded. Only event records leave the home</dd></div>
-        <div><dt>30 s</dt><dd data-i18n="th.f4b">voice check before anyone is alerted. Unclear answers escalate</dd></div>
-      </dl>
-    </div>
   </div>
 </section>
 
@@ -159,6 +119,20 @@
   </div>
   </div>
 </section>
+<!-- FAMILY USE CASES -->
+<section class="section" id="scenarios">
+  <div class="wrap">
+    <h2 data-i18n="sc.title">Does this sound like your family?</h2>
+    <p class="lead narrow" data-i18n="sc.lead">Neara is built for adult children who can't always be there.</p>
+    <div class="scenes">
+      <article class="scene reveal"><b data-i18n="sc.1t">Parents live alone</b><p data-i18n="sc.1">They live in another city, and you can't check that they're safe whenever you want.</p></article>
+      <article class="scene reveal"><b data-i18n="sc.2t">You work all day</b><p data-i18n="sc.2">Even if you live together, no one is home with them during working hours.</p></article>
+      <article class="scene reveal"><b data-i18n="sc.3t">Older couples caring for each other</b><p data-i18n="sc.3">Both parents are getting older. In an emergency, one may not be able to help the other.</p></article>
+      <article class="scene reveal"><b data-i18n="sc.4t">They've fallen before</b><p data-i18n="sc.4">You worry it will happen again, and that they won't be able to call for help in time.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- WHAT FAMILY RECEIVES -->
 <section class="section" id="alert">
   <div class="wrap alert-grid">
@@ -170,7 +144,16 @@
         <li data-i18n="alert.t2">If nobody acknowledges in 90 seconds, the next family member is called</li>
         <li data-i18n="alert.t3">One tap to call your parent through Neara's speaker</li>
       </ul>
-      <p class="note" data-i18n="alert.note">Illustrative scenario based on our designed flow.</p>
+      <div class="proto">
+        <p class="proto-title" data-i18n="proto.title">Where the prototype is today</p>
+        <ul class="status-list">
+          <li><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="proto.p1">Fall recognition with a phone camera, including tested occlusion cases</span></li>
+          <li><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="proto.p2">Voice check in everyday Taiwanese Mandarin; “I'm fine” cancels</span></li>
+          <li><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="proto.p3">Family alerts sent to test accounts, never to 119</span></li>
+          <li><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="proto.p4">Home trials with 3 to 5 families</span></li>
+        </ul>
+        <p class="note" data-i18n="alert.note">Illustrative scenario based on our designed flow.</p>
+      </div>
     </div>
     <div class="phone" aria-label="Example alert shown in the family app">
       <div class="phone-top"><span>02:16</span><span>Neara</span></div>
@@ -190,18 +173,135 @@
   </div>
 </section>
 
-<!-- EXPLORE: links to the other pages -->
-<section class="section explore">
+<!-- TECHNOLOGY (summary; full page at /neara/tech/) -->
+<section class="section tech-home" id="tech">
   <div class="wrap">
-    <h2 data-i18n="ex.title">Keep exploring</h2>
-    <div class="explore-grid">
-      <a class="explore-card" href="/neara/product/"><b data-i18n="nav.product">Product</b><span data-i18n="ex.product">Hardware, privacy, how it compares and planned pricing</span><i aria-hidden="true">→</i></a>
-      <a class="explore-card" href="/neara/tech/"><b data-i18n="nav.tech">Technology</b><span data-i18n="ex.tech">Architecture, the event engine and the code behind it</span><i aria-hidden="true">→</i></a>
-      <a class="explore-card" href="/neara/about/"><b data-i18n="nav.about">About</b><span data-i18n="ex.about">Our progress so far and the NCCU team</span><i aria-hidden="true">→</i></a>
-      <a class="explore-card key" href="/neara/pilot/"><b data-i18n="nav.cta">Join the pilot</b><span data-i18n="ex.pilot">Apply for an accompanied home trial</span><i aria-hidden="true">→</i></a>
+    <div class="tech-home-head">
+      <h2 data-i18n="th.title">How it works under the hood</h2>
+      <a class="btn btn-ghost" href="/neara/tech/" data-i18n="th.more">Full technical architecture →</a>
+    </div>
+    <p class="lead narrow" data-i18n="th.lead2">The robot makes the safety decision on its own. The cloud only delivers the alert. Video stays at home by default.</p>
+    <div class="pipe" aria-label="Data flow from sensors to family">
+      <div class="pipe-node"><b data-i18n="th.n1">Sensors</b><span data-i18n="th.n1s">Radar in private rooms · camera in shared spaces</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l1">local network</em></div>
+      <div class="pipe-node key"><b data-i18n="th.n2">Neara robot</b><span data-i18n="th.n2s">Fall detection · voice check · event engine</span></div>
+      <div class="pipe-link hot"><i></i><em data-i18n="th.l2b">event records only</em></div>
+      <div class="pipe-node"><b data-i18n="th.n3">Neara Cloud</b><span data-i18n="th.n3s">Escalation · notifications · records</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l3">push · LINE · call</em></div>
+      <div class="pipe-node"><b data-i18n="th.n4">Family</b><span data-i18n="th.n4s">App · LINE · phone · guardian center</span></div>
+    </div>
+    <div class="tech-home-grid">
+      <div class="term" id="homeTerm" aria-label="Simulated event log from the robot">
+        <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
+        <pre class="term-body" id="homeTermBody" aria-live="off"></pre>
+      </div>
+      <dl class="tech-facts">
+        <div><dt data-i18n="th.f1t">On-device</dt><dd data-i18n="th.f1">Detection and the voice check work even without internet</dd></div>
+        <div><dt>&lt; 60 s</dt><dd data-i18n="th.f2b">design target from a fall to the first family alert. Test results pending</dd></div>
+        <div><dt data-i18n="th.f3t">Off by default</dt><dd data-i18n="th.f3b">Video is processed on the robot and not uploaded. Event clips are kept only if the family opts in</dd></div>
+        <div><dt>30 s</dt><dd data-i18n="th.f4b">voice check before anyone is alerted. Unclear answers escalate</dd></div>
+      </dl>
     </div>
   </div>
 </section>
+
+<!-- PRICING SUMMARY -->
+<section class="section" id="pricing" data-track-view="view_pricing">
+  <div class="wrap">
+    <div class="tech-home-head">
+      <h2 data-i18n="pr.title">Pricing</h2>
+      <a class="btn btn-ghost" href="/neara/pricing/" data-i18n="pr.all">Compare all plans →</a>
+    </div>
+    <p class="lead narrow" data-i18n="pr.lead">Buy the robot once, then choose an optional monthly plan from NT$359. Planned prices for market validation; Neara is not on sale yet.</p>
+    <div class="price-cards">
+      <article class="price-card">
+        <p class="tag" data-i18n="pr.hw">Hardware</p>
+        <h3 data-i18n="plan1t">Basic</h3>
+        <p class="price">NT$12,990</p>
+        <p class="price-note" data-i18n="pr.expected">Expected price</p>
+        <ul class="ticks">
+          <li data-i18n="pr.b1">Mobile robot</li>
+          <li data-i18n="pr.b2">Camera-based fall detection</li>
+          <li data-i18n="pr.b3">Voice check-in</li>
+        </ul>
+        <a class="btn btn-ghost" href="/neara/survey/?hw=basic" data-plan="basic" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+      <article class="price-card featured">
+        <p class="tag" data-i18n="plan.rec">Recommended</p>
+        <h3 data-i18n="plan2t">Peace-of-Mind Kit</h3>
+        <p class="price">NT$15,990</p>
+        <p class="price-note" data-i18n="pr.expected">Expected price</p>
+        <ul class="ticks">
+          <li data-i18n="pr.k1">Everything in Basic</li>
+          <li data-i18n="pr.k2">2 mmWave radar sensors for private rooms</li>
+          <li data-i18n="pr.k3">1 camera for a shared space</li>
+        </ul>
+        <a class="btn" href="/neara/survey/?hw=kit" data-plan="kit" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WAYS TO TAKE PART -->
+<section class="section" id="join">
+  <div class="wrap">
+    <h2 data-i18n="jp.title">Three ways to take part</h2>
+    <p class="lead narrow" data-i18n="jp.lead">Pick the one that fits. Wanting to hear more is not the same as inviting us into your home, so they're kept separate.</p>
+    <div class="paths">
+      <a class="path" href="/neara/survey/" data-track="cta_survey">
+        <span class="level" data-i18n="jp.aLevel">Low effort · about 5–7 min</span>
+        <b data-i18n="jp.aT">Market survey</b>
+        <span data-i18n="jp.a">Anonymous. Tell us about your family's care needs, which features matter and what price feels fair.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="path key" href="/neara/reservation/" data-track="cta_waitlist">
+        <span class="level" data-i18n="jp.bLevel">Medium · not a purchase</span>
+        <b data-i18n="jp.bT">Join the waitlist</b>
+        <span data-i18n="jp.b">Leave your contact details and hear first about trials and launch plans.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="path" href="/neara/pilot/#apply" data-track="cta_home_trial">
+        <span class="level" data-i18n="jp.cLevel">Higher commitment · we confirm details with you</span>
+        <b data-i18n="jp.cT">Home trial</b>
+        <span data-i18n="jp.c">3 to 5 families test the prototype at home with a team member present.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow-wrap">
+    <h2 data-i18n="faq.title">Questions families ask</h2>
+    <details class="reveal"><summary data-i18n="q7">How much will Neara cost?</summary><p data-i18n="a7">Planned prices are NT$12,990 for Basic and NT$15,990 for the Peace-of-Mind Kit, plus an optional plan from NT$359 a month. They are not final and Neara is not on sale yet. See the pricing page for first-year totals.</p></details>
+    <details class="reveal"><summary data-i18n="q8">What works without a monthly plan?</summary><p data-i18n="a8">We are still deciding this and will confirm it before launch. Our aim is that the robot's own detection, voice check and local alarm keep working without a plan; app alerts and event history come with a plan.</p></details>
+    <details class="reveal"><summary data-i18n="q9">Is any of my video uploaded?</summary><p data-i18n="a9">Not by default. Video is processed on the robot and discarded. Only event records leave the home. Short event clips are kept only if your family turns that on.</p></details>
+    <details class="reveal"><summary data-i18n="q10">Do I have to pay anything to register?</summary><p data-i18n="a10">No. The survey and the waitlist are free. A refundable reservation may be offered later, only after our school approves the refund process.</p></details>
+    <details class="reveal"><summary data-i18n="q1">Does Neara call 119 directly?</summary><p data-i18n="a1">No. We don't have a dispatch partnership, and we don't claim the device can send an ambulance. The planned path is: Neara detects → a guardian center confirms → the center calls 119 → the fire department decides. Trials use test accounts and simulated receivers.</p></details>
+    <details class="reveal"><summary data-i18n="q2">Are there cameras in the bathroom or bedroom?</summary><p data-i18n="a2">No. Those rooms use non-camera radar only, and the robot is not allowed to go in and film.</p></details>
+    <details class="reveal"><summary data-i18n="q3">Why a moving robot instead of a fixed camera?</summary><p data-i18n="a3">It can go to a specific spot to look, and it offers two-way voice and family video calls. Fixed sensors cover set areas continuously, so the Kit uses both. We're testing whether moving adds information a fixed setup misses.</p></details>
+    <details class="reveal"><summary data-i18n="q4">Is it a medical device?</summary><p data-i18n="a4">Our strategy is “record, don't diagnose.” Regulatory status will be confirmed with the authorities before launch.</p></details>
+    <details class="reveal"><summary data-i18n="q5">What if the power or internet goes out?</summary><p data-i18n="a5">Local sound and light alarms, mobile-network backup, battery life, offline alerts and a device heartbeat are all being designed and evaluated.</p></details>
+    <details class="reveal"><summary data-i18n="q6">Can I buy Neara today?</summary><p data-i18n="a6">Not yet. Neara is at the prototype stage. Join the pilot to help shape it.</p></details>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="wrap">
+    <h2 data-i18n="team.title">The people behind Neara</h2>
+    <p class="lead narrow" data-i18n="team.lead">An innovation and entrepreneurship team from National Chengchi University (NCCU), Taipei.</p>
+    <div class="team">
+      <article class="member reveal"><div class="avatar">沂萱</div><h3>陳沂萱</h3><p data-i18n="m1">Project &amp; business validation</p></article>
+      <article class="member reveal"><div class="avatar">志紘</div><h3>蕭志紘</h3><p data-i18n="m2">Validation &amp; data</p></article>
+      <article class="member reveal"><div class="avatar">哲綺</div><h3>王哲綺</h3><p data-i18n="m3">Product &amp; software prototype</p></article>
+      <article class="member reveal"><div class="avatar">奕曦</div><h3>黃奕曦</h3><p data-i18n="m4">Recruiting &amp; user experience</p></article>
+      <article class="member reveal"><div class="avatar">羿丞</div><h3>蘇羿丞</h3><p data-i18n="m5">Testing &amp; documentation</p></article>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -209,6 +309,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -226,6 +327,8 @@
 </footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/term.js"></script>
 <script src="/neara/app.js"></script>

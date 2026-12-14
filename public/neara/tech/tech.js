@@ -19,7 +19,7 @@
   burger.addEventListener('click', () => { const o = !menu.classList.contains('open'); menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); });
   let saved; try { saved = localStorage.getItem('neara-lang-v2'); } catch {}
   const q = new URLSearchParams(location.search).get('lang');
-  setLang(q || saved || 'en');
+  setLang(q || saved || ((navigator.languages || [navigator.language || '']).some(l => /^zh/i.test(l)) ? 'zh' : 'en'));
 
   /* ---------- click ping ---------- */
   if (!reduce) addEventListener('pointerdown', e => {

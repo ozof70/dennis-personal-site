@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Neara</title>
-<meta name="description" content="Why we are building Neara, our progress so far and the NCCU team behind it.">
+<meta name="description" content="Why we are building Neara, our market validation and the NCCU team.">
 <meta property="og:title" content="About · Neara">
 <meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
 <meta property="og:type" content="website">
@@ -27,10 +27,11 @@
     <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
   </a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
-    <a href="/neara/about/" class="active" aria-current="page" data-i18n="nav.about">About</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -38,7 +39,7 @@
       <button type="button" data-lang="zh">中</button>
       <button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -86,6 +87,26 @@
   </div>
 </section>
 
+<!-- MARKET VALIDATION -->
+<section class="section" id="validation">
+  <div class="wrap">
+    <h2 data-i18n="mv.title">Market validation</h2>
+    <p class="lead narrow" data-i18n="mv.lead">What we have learned so far, and what we are measuring next. Early interviews were run with our earlier pricing.</p>
+    <div class="mv-grid">
+      <div class="mv done"><b>3</b><span data-i18n="mv.d1">adult children interviewed so far</span></div>
+      <div class="mv done"><b>3/3</b><span data-i18n="mv.d2">want an alert when something goes wrong</span></div>
+    </div>
+    <h3 class="sub-h" data-i18n="mv.next">Next targets</h3>
+    <div class="mv-grid four">
+      <div class="mv"><b>30</b><span data-i18n="mv.n1">valid survey responses from our target group</span></div>
+      <div class="mv"><b>5</b><span data-i18n="mv.n2">in-depth interviews with adult children</span></div>
+      <div class="mv"><b>10</b><span data-i18n="mv.n3">waitlist registrations</span></div>
+      <div class="mv"><b>5</b><span data-i18n="mv.n4">refundable reservations, if approved</span></div>
+    </div>
+    <a class="btn" href="/neara/survey/" data-i18n="mv.cta">Take the survey</a>
+  </div>
+</section>
+
 <!-- ROADMAP -->
 <section class="section" id="roadmap">
   <div class="wrap">
@@ -130,6 +151,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -146,6 +168,8 @@
   </div>
 </footer>
 
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/app.js"></script>
 </body>

@@ -17,19 +17,24 @@
 <link rel="stylesheet" href="/neara/style.css">
 </head>
 <body class="tech">
-<header class="nav scrolled">
-  <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+<header class="nav scrolled" id="top">
+  <a class="brand" href="/neara/" aria-label="Neara home">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
+  </a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/tech/" class="active" aria-current="page" data-i18n="nav.tech">Technology</a>
-    <a href="/neara/about/" data-i18n="nav.about">About</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" class="active" aria-current="page" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button><button type="button" data-lang="ja">日</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中</button>
+      <button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -55,7 +60,7 @@
     <div class="principles">
       <article class="reveal"><b>1</b><h3 data-i18n="p1t">The safety path runs on the robot</h3><p data-i18n="p1">Detection, the voice check and the local alarm never wait for the internet. The cloud adds reach, not judgment.</p></article>
       <article class="reveal"><b>2</b><h3 data-i18n="p2t">When unsure, escalate</h3><p data-i18n="p2">Silence, unclear speech or a sensor fault all count as “no answer”. A false alarm costs a phone call; a missed fall can cost much more.</p></article>
-      <article class="reveal"><b>3</b><h3 data-i18n="p3t">Video stays in the home</h3><p data-i18n="p3">Frames are processed in memory and discarded. Only events leave the house: what happened, when, and who was told.</p></article>
+      <article class="reveal"><b>3</b><h3 data-i18n="p3t2">Video stays home by default</h3><p data-i18n="p3b">Frames are processed in memory and discarded. Only event records leave the house. Short event clips are kept only if the family opts in.</p></article>
       <article class="reveal"><b>4</b><h3 data-i18n="p4t">Every alert is accountable</h3><p data-i18n="p4">Each event has one ID, a full timeline and a delivery receipt for every notification, so nothing is silently dropped.</p></article>
     </div>
   </div>
@@ -102,12 +107,12 @@
         <path d="M690 194 H710 V452 H694" class="d-line d-dash" marker-end="url(#ar)"/>
         <!-- robot to gateway -->
         <path d="M350 270 H392 V108 H426" class="d-line d-strong" marker-end="url(#ar)"/>
-        <g class="d-tag"><rect x="356" y="168" width="56" height="44" rx="4"/><text x="384" y="186" text-anchor="middle" data-i18n="a.ev1">events</text><text x="384" y="202" text-anchor="middle" data-i18n="a.ev2">no video</text></g>
+        <g class="d-tag"><rect x="356" y="168" width="56" height="44" rx="4"/><text x="384" y="186" text-anchor="middle" data-i18n="a.ev1">events</text><text x="384" y="202" text-anchor="middle" data-i18n="a.ev2b">clips opt-in</text></g>
         <!-- people -->
         <g class="d-svc"><rect x="770" y="80" width="300" height="56" rx="4"/><text x="790" y="104" class="d-bt2" data-i18n="a.p1">Family app</text><text x="790" y="124" class="d-st">iOS · Android · push</text></g>
         <g class="d-svc"><rect x="770" y="166" width="300" height="56" rx="4"/><text x="790" y="190" class="d-bt2">LINE</text><text x="790" y="210" class="d-st" data-i18n="a.p2s">official account message</text></g>
         <g class="d-svc"><rect x="770" y="252" width="300" height="56" rx="4"/><text x="790" y="276" class="d-bt2" data-i18n="a.p3">Phone call · SMS</text><text x="790" y="296" class="d-st" data-i18n="a.p3s">fallback when unanswered</text></g>
-        <g class="d-svc d-hot"><rect x="770" y="338" width="300" height="56" rx="4"/><text x="790" y="362" class="d-bt2" data-i18n="a.p4">Guardian center console</text><text x="790" y="382" class="d-st" data-i18n="a.p4s">24/7 staff · call scripts</text></g>
+        <g class="d-svc d-hot"><rect x="770" y="338" width="300" height="56" rx="4"/><text x="790" y="362" class="d-bt2" data-i18n="a.p4">Guardian center console</text><text x="790" y="382" class="d-st" data-i18n="a.p4s2">future partner service</text></g>
         <path d="M690 366 H730 V108 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 194 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 280 H766" class="d-line" marker-end="url(#ar)"/><path d="M730 366 H766" class="d-line" marker-end="url(#ar)"/>
         <!-- call path -->
         <path d="M920 80 V-12 H190 V66" class="d-line d-dash" marker-end="url(#ar)"/>
@@ -149,7 +154,7 @@
       <div class="term-bar"><i></i><i></i><i></i><span>robot/event_engine/engine.py</span><em data-i18n="code.tag">excerpt</em></div>
       <pre class="term-body code-body" id="codeBody"></pre>
     </div>
-    <p class="note" data-i18n="s.note">A help word (“救命”, “help”, “好痛”) at any moment jumps straight to Alerting. Losing power or network mid-event also escalates, from the device or the cloud, whichever notices first.</p>
+    <p class="note" data-i18n="s.note2">A help word (“救命”, “help”, “好痛”) at any moment jumps straight to Alerting. Planned, not yet built: escalating when power or the network is lost mid-event, from the device or the cloud, whichever notices first.</p>
 
     <h3 class="sub-h" data-i18n="l.title">Latency budget: fall to first family alert</h3>
     <div class="budget" role="img" aria-label="Detect up to 2 seconds, approach up to 20 seconds, ask 30 seconds, notify up to 5 seconds. Under 60 seconds in total.">
@@ -158,7 +163,7 @@
       <span style="flex:30" class="b3"><b>30 s</b><i data-i18n="l3">ask</i></span>
       <span style="flex:5" class="b4"><b>≤5 s</b><i data-i18n="l4">notify</i></span>
     </div>
-    <p class="budget-total"><span class="ticker" id="ticker">00.0 s</span><b data-i18n="l.total">Under 60 seconds</b> <span data-i18n="l.totalSub">design target, measured on every test run</span></p>
+    <p class="budget-total"><span class="ticker" id="ticker">00.0 s</span><b data-i18n="l.total">Under 60 seconds</b> <span data-i18n="l.totalSub2">design target · test results pending</span></p>
   </div>
 </section>
 
@@ -166,7 +171,7 @@
   <div class="wrap">
     <h2 data-i18n="d.title">On the robot</h2>
     <dl class="stack">
-      <div><dt data-i18n="d1t">Compute</dt><dd data-i18n="d1">Raspberry Pi 5–class board with an NPU accelerator (e.g. Hailo-8L), Linux and ROS 2. Fits the NT$7,300 unit cost target.</dd></div>
+      <div><dt data-i18n="d1t">Compute</dt><dd data-i18n="d1b">Raspberry Pi 5–class board with an NPU accelerator (e.g. Hailo-8L), Linux and ROS 2. The unit cost target is being updated with our latest financial model.</dd></div>
       <div><dt data-i18n="d2t">Vision</dt><dd data-i18n="d2">On-device pose estimation at 10–15 fps; a fall classifier on keypoint sequences rather than raw pixels, so frames can be dropped immediately.</dd></div>
       <div><dt data-i18n="d3t">Radar</dt><dd data-i18n="d3">60 GHz mmWave modules (e.g. TI IWR6843) report presence, posture and fall events over the local network. No image is ever formed.</dd></div>
       <div><dt data-i18n="d4t">Voice</dt><dd data-i18n="d4">Keyword-first speech recognition tuned for Taiwanese Mandarin, running offline. A short fixed phrase set keeps the check fast and predictable.</dd></div>
@@ -213,6 +218,7 @@
         <li data-i18n="q2">False alarms per home per month</li>
         <li data-i18n="q3">Time to first alert and time to acknowledgement</li>
         <li data-i18n="q4">Scenario library: bending, sitting on the floor, pets, occlusion, night, TV noise, Taiwanese, quiet voices</li>
+        <li data-i18n="q6">Fall detection results: published here after the 20-run end-to-end test</li>
         <li data-i18n="q5">Recorded sensor logs replayed in simulation before every release</li>
       </ul>
     </div>
@@ -252,10 +258,26 @@
   </div>
 </section>
 
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="wrap">
+    <h2 data-i18n="team.title">The people behind Neara</h2>
+    <p class="lead narrow" data-i18n="team.lead">An innovation and entrepreneurship team from National Chengchi University (NCCU), Taipei.</p>
+    <div class="team">
+      <article class="member reveal"><div class="avatar">沂萱</div><h3>陳沂萱</h3><p data-i18n="m1">Project &amp; business validation</p></article>
+      <article class="member reveal"><div class="avatar">志紘</div><h3>蕭志紘</h3><p data-i18n="m2">Validation &amp; data</p></article>
+      <article class="member reveal"><div class="avatar">哲綺</div><h3>王哲綺</h3><p data-i18n="m3">Product &amp; software prototype</p></article>
+      <article class="member reveal"><div class="avatar">奕曦</div><h3>黃奕曦</h3><p data-i18n="m4">Recruiting &amp; user experience</p></article>
+      <article class="member reveal"><div class="avatar">羿丞</div><h3>蘇羿丞</h3><p data-i18n="m5">Testing &amp; documentation</p></article>
+    </div>
+    <p class="team-more"><a class="btn btn-ghost" href="/neara/about/#validation" data-i18n="tt.more">Market validation and roadmap →</a></p>
+  </div>
+</section>
+
 <section class="section tight">
   <div class="wrap cta-row">
     <h2 data-i18n="t.cta">Want to help build it?</h2>
-    <a class="btn" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn" href="/neara/pilot/" data-i18n="nav.join">Join the pilot</a>
   </div>
 </section>
 </main>
@@ -263,6 +285,8 @@
 <footer class="footer">
   <div class="wrap"><p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p></div>
 </footer>
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/tech/tech-i18n.js"></script>
 <script src="/neara/term.js"></script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product · Neara</title>
-<meta name="description" content="Neara hardware, privacy by design, how it compares and planned pricing.">
+<meta name="description" content="Neara hardware, privacy by design and how it compares.">
 <meta property="og:title" content="Product · Neara">
 <meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
 <meta property="og:type" content="website">
@@ -27,10 +27,11 @@
     <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
   </a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
     <a href="/neara/product/" class="active" aria-current="page" data-i18n="nav.product">Product</a>
-    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
-    <a href="/neara/about/" data-i18n="nav.about">About</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -38,7 +39,7 @@
       <button type="button" data-lang="zh">中</button>
       <button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="/neara/pilot/" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -69,14 +70,14 @@
         </div>
       </div>
       <ul class="specs reveal">
-        <li><b data-i18n="spec1t">Tilting 2K camera</b><span data-i18n="spec1">Wide-angle, IR night vision, tilts −20° to +45°</span></li>
-        <li><b data-i18n="spec2t">LED expression display</b><span data-i18n="spec2">Shows status at a glance and adds a friendly face</span></li>
-        <li><b data-i18n="spec3t">Microphone array + speaker</b><span data-i18n="spec3">Far-field voice pickup with noise reduction; clear voice and alerts</span></li>
-        <li><b data-i18n="spec4t">Obstacle sensing</b><span data-i18n="spec4">Front and rear ToF / infrared sensors</span></li>
-        <li><b data-i18n="spec5t">Privacy shutter</b><span data-i18n="spec5">A physical switch covers the camera</span></li>
-        <li><b data-i18n="spec6t">Emergency stop</b><span data-i18n="spec6">Hold the top button for 3 seconds</span></li>
-        <li><b data-i18n="spec7t">All-terrain at home</b><span data-i18n="spec7">4-wheel drive, 8 cm rubber tires, passive suspension, 2.5 cm clearance. Handles rugs, mats and 10–15 mm thresholds</span></li>
-        <li><b data-i18n="spec8t">Self-charging</b><span data-i18n="spec8">Returns to a low-profile dock when the battery runs low</span></li>
+        <li><b data-i18n="spec1t">Tilting 2K camera</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec1">Wide-angle, IR night vision, tilts −20° to +45°</span></li>
+        <li><b data-i18n="spec2t">LED expression display</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec2">Shows status at a glance and adds a friendly face</span></li>
+        <li><b data-i18n="spec3t">Microphone array + speaker</b><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="spec3">Far-field voice pickup with noise reduction; clear voice and alerts</span></li>
+        <li><b data-i18n="spec4t">Obstacle sensing</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec4">Front and rear ToF / infrared sensors</span></li>
+        <li><b data-i18n="spec5t">Privacy shutter</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec5">A physical switch covers the camera</span></li>
+        <li><b data-i18n="spec6t">Emergency stop</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec6">Hold the top button for 3 seconds</span></li>
+        <li><b data-i18n="spec7t">All-terrain at home</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec7">4-wheel drive, 8 cm rubber tires, passive suspension, 2.5 cm clearance. Handles rugs, mats and 10–15 mm thresholds</span></li>
+        <li><b data-i18n="spec8t">Self-charging</b><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="spec8">Returns to a low-profile dock when the battery runs low</span></li>
       </ul>
     </div>
 
@@ -109,6 +110,7 @@
         </ul>
       </div>
     </div>
+    <p class="note" data-i18n="product.statusNote">Status labels show where each feature stands: prototype testing, or planned for the product version.</p>
     <p class="note" data-i18n="product.note">Images are concept renderings of the long-term product. The current MVP is a single-unit flow prototype.</p>
   </div>
 </section>
@@ -130,7 +132,7 @@
     <p class="lead narrow" data-i18n="privacy.lead">Our principle: record, don't diagnose. And never put a camera where it doesn't belong.</p>
     <div class="cards4">
       <article class="card reveal"><h3 data-i18n="pv1t">Radar-only zones</h3><p data-i18n="pv1">Bathrooms and bedrooms use non-camera radar. The robot is barred from filming there.</p></article>
-      <article class="card reveal"><h3 data-i18n="pv2t">On-device first</h3><p data-i18n="pv2">In shared spaces, processing stays on the device. Event clips are shared only with lawful authorization.</p></article>
+      <article class="card reveal"><h3 data-i18n="pv2t">On-device first</h3><p data-i18n="pv2b">Video is processed on the robot and not uploaded by default. Short event clips are kept only if the family opts in.</p></article>
       <article class="card reveal"><h3 data-i18n="pv3t">Physical shutter</h3><p data-i18n="pv3">A hardware switch covers the camera whenever you want.</p></article>
       <article class="card reveal"><h3 data-i18n="pv4t">Records, not diagnoses</h3><p data-i18n="pv4">Neara logs what happened and who was told. It doesn't make medical judgments.</p></article>
     </div>
@@ -156,21 +158,13 @@
   </div>
 </section>
 
-<!-- PLANS -->
-<section class="section" id="plans">
-  <div class="wrap">
-    <h2 data-i18n="plans.title">Buy the device, add a plan</h2>
-    <p class="lead narrow" data-i18n="plans.lead">Planned pricing in NT$. We're validating it with families now.</p>
-    <div class="plans">
-      <article class="plan reveal"><p class="mono tag" data-i18n="plan.hw">Device</p><h3 data-i18n="plan1t">Basic</h3><p class="price">NT$9,990</p><p data-i18n="plan1">Neara robot</p></article>
-      <article class="plan featured reveal"><p class="mono tag" data-i18n="plan.rec">Recommended</p><h3 data-i18n="plan2t">Peace-of-Mind Kit</h3><p class="price">NT$12,990</p><p data-i18n="plan2">Robot + 2 radar sensors + shared-space camera</p></article>
-      <article class="plan reveal"><p class="mono tag" data-i18n="plan.sub">Subscription</p><h3 data-i18n="plan3t">Light</h3><p class="price">NT$99<small data-i18n="permo">/mo</small></p><p data-i18n="plan3">App, alerts, event history, limited conversation</p></article>
-      <article class="plan reveal"><p class="mono tag" data-i18n="plan.sub">Subscription</p><h3 data-i18n="plan4t">Guardian</h3><p class="price">NT$299<small data-i18n="permo">/mo</small></p><p data-i18n="plan4">Everything in Light + 24/7 guardian center (partner TBD)</p></article>
-    </div>
-    <div class="rental reveal"><b data-i18n="rent.t">Long-term care rental</b><span>NT$600<small data-i18n="permo">/mo</small> × 36</span><p data-i18n="rent">Eligibility to be confirmed. About NT$180/mo out of pocket under a 30% co-pay assumption.</p></div>
+<!-- PRICING LINK -->
+<section class="section">
+  <div class="wrap cta-row">
+    <h2 data-i18n="pr.moved">Plans and first-year costs</h2>
+    <a class="btn" href="/neara/pricing/" data-i18n="pr.all">Compare all plans →</a>
   </div>
 </section>
-
 </main>
 
 <footer class="footer">
@@ -178,6 +172,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -194,6 +189,8 @@
   </div>
 </footer>
 
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/app.js"></script>
 </body>

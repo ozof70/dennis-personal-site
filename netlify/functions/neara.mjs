@@ -1,45 +1,81 @@
-// Neara pilot sign-ups (/neara). Public POST to apply; reading and deleting need the admin session.
+// Neara sign-ups (/neara). Two public forms: the free waitlist and the home-trial application.
+// Reading and deleting entries need the admin session.
 import {getStore} from '@netlify/blobs';
 import {randomUUID} from 'node:crypto';
 import {json,sameOrigin,validSession} from '../../server/auth.mjs';
 
 const store=()=>getStore({name:'neara-pilot',consistency:'strong'});
-const keyPattern=/^signups\/[0-9TZ:.-]+_[a-f0-9-]{36}$/;
+const PREFIX={pilot:'signups/',waitlist:'waitlist/'};
+const keyPattern=/^(signups|waitlist)\/[0-9TZ:.-]+_[a-f0-9-]{36}$/;
 const clean=v=>typeof v==='string'?v.normalize('NFC').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim():'';
+const bad=field=>Object.assign(Error(field),{field});
+const EMAIL=/^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,24}$/i;
+const PHONE=v=>/^\+?\d{8,15}$/.test(v.replace(/[\s()-]/g,''));
+const oneOf=(v,list,field)=>{if(!list.includes(v))throw bad(field);return v;};
 
-export function signupInput(body){
+// UTM parameters captured on the visitor's landing page, kept short and plain.
+export function utmInput(u){
+ const out={};
+ if(u&&typeof u==='object')for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){const v=clean(u[k]).slice(0,80);if(v&&/^[\w.\-~%+ ]+$/.test(v))out[k]=v;}
+ return out;
+}
+
+export function pilotInput(body){
  const name=clean(body.name),email=clean(body.email).toLowerCase(),phone=clean(body.phone),reason=clean(body.reason);
- if(!/^[㐀-鿿豈-﫿·・]{2,20}$/.test(name))throw Object.assign(Error('name'),{field:'name'});
- if(email.length>120||!/^[a-z0-9._%+-]+@(gmail|googlemail)\.com$/.test(email))throw Object.assign(Error('email'),{field:'email'});
- if(phone.length>20||!/^\+?\d{8,15}$/.test(phone.replace(/[\s()-]/g,'')))throw Object.assign(Error('phone'),{field:'phone'});
- if(reason.length<5||reason.length>1000)throw Object.assign(Error('reason'),{field:'reason'});
+ if(name.length<1||name.length>40)throw bad('name');
+ if(email.length>120||!EMAIL.test(email))throw bad('email');
+ if(phone.length>20||!PHONE(phone))throw bad('phone');
+ if(reason.length<5||reason.length>1000)throw bad('reason');
  const lang=['en','zh','ja'].includes(body.lang)?body.lang:'en';
- return {name,email,phone,reason,lang};
+ return {name,email,phone,reason,lang,utm:utmInput(body.utm)};
+}
+export const signupInput=pilotInput; // kept for older callers
+
+export function waitlistInput(body){
+ const name=clean(body.name),email=clean(body.email).toLowerCase(),phone=clean(body.phone),note=clean(body.note);
+ if(name.length<1||name.length>30)throw bad('name');
+ if(email.length>120||!EMAIL.test(email))throw bad('email');
+ if(phone&&(phone.length>20||!PHONE(phone)))throw bad('phone');
+ if(note.length>500)throw bad('note');
+ return {
+  name,email,phone,note,
+  elder:oneOf(body.elder,['yes','no'],'elder'),
+  hardware:oneOf(body.hardware,['basic','kit','undecided','none'],'hardware'),
+  subscription:oneOf(body.subscription,['light','guardian','none','undecided'],'subscription'),
+  homeTest:oneOf(body.homeTest,['yes','maybe','no'],'homeTest'),
+  lang:['en','zh','ja'].includes(body.lang)?body.lang:'en',
+  utm:utmInput(body.utm),
+ };
+}
+
+async function listAll(prefix,type){
+ const out=[];
+ for await(const page of store().list({prefix,paginate:true})){
+  const items=await Promise.all(page.blobs.map(async b=>({key:b.key,type,...(await store().get(b.key,{type:'json'}))})));
+  out.push(...items.filter(i=>i.id));
+ }
+ return out.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
 }
 
 export default async function(req){
  const path=new URL(req.url).pathname;
  try{
-  if(path==='/api/neara/signup'){
+  const form=path==='/api/neara/signup'?'pilot':path==='/api/neara/waitlist'?'waitlist':null;
+  if(form){
    if(req.method!=='POST')return json({error:'Method not allowed'},405);
    if(!sameOrigin(req))return json({error:'Forbidden'},403);
    const raw=await req.text();if(Buffer.byteLength(raw)>6000)return json({error:'Request too large'},413);
    const body=JSON.parse(raw);
    if(clean(body.website))return json({ok:true},201);            // honeypot: quietly drop bots
-   let data;try{data=signupInput(body);}catch(e){if(e.field)return json({error:'invalid',field:e.field},400);throw e;}
+   let data;try{data=form==='pilot'?pilotInput(body):waitlistInput(body);}catch(e){if(e.field)return json({error:'invalid',field:e.field},400);throw e;}
    const createdAt=new Date().toISOString(),id=randomUUID();
-   await store().setJSON(`signups/${createdAt}_${id}`,{id,...data,createdAt});
+   await store().setJSON(`${PREFIX[form]}${createdAt}_${id}`,{id,...data,createdAt});
    return json({ok:true},201);
   }
   if(!validSession(req))return json({error:'請先登入 / Please sign in'},401);
   if(path==='/api/neara/signups'&&req.method==='GET'){
-   const out=[];
-   for await(const page of store().list({prefix:'signups/',paginate:true})){
-    const items=await Promise.all(page.blobs.map(async b=>({key:b.key,...(await store().get(b.key,{type:'json'}))})));
-    out.push(...items.filter(i=>i.id));
-   }
-   out.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
-   return json({signups:out});
+   const [signups,waitlist]=await Promise.all([listAll(PREFIX.pilot,'pilot'),listAll(PREFIX.waitlist,'waitlist')]);
+   return json({signups,waitlist});
   }
   if(path==='/api/neara/delete'&&req.method==='POST'){
    if(!sameOrigin(req))return json({error:'Forbidden'},403);
@@ -49,4 +85,4 @@ export default async function(req){
   return json({error:'Not found'},404);
  }catch(error){console.error('Neara request failed:',error.name);return json({error:'暫時無法完成，請稍後再試 / Please try again later'},500);}
 }
-export const config={path:['/api/neara/signup','/api/neara/signups','/api/neara/delete'],rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip','domain'],action:'rate_limit'}};
+export const config={path:['/api/neara/signup','/api/neara/waitlist','/api/neara/signups','/api/neara/delete'],rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip','domain'],action:'rate_limit'}};

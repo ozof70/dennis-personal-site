@@ -1,29 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {encodePassword} from '../server/auth.mjs';
-import neara,{signupInput} from '../netlify/functions/neara.mjs';
+import neara,{pilotInput,waitlistInput,utmInput} from '../netlify/functions/neara.mjs';
 process.env.ADMIN_PASSWORD_HASH=encodePassword('unit-test-password');
 const post=(path,body,origin='https://example.com')=>new Request('https://example.com'+path,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(body)});
-const good={name:'王小明',email:'Wang.Ming@gmail.com',phone:'0912-345-678',reason:'媽媽一個人住，擔心她跌倒。',lang:'zh'};
+const pilot={name:'王小明',email:'Wang.Ming@Outlook.com',phone:'0912-345-678',reason:'媽媽一個人住，擔心她跌倒。',lang:'zh'};
+const wait={name:'小明',email:'ming@yahoo.com.tw',elder:'yes',hardware:'kit',subscription:'light',homeTest:'maybe',lang:'zh'};
 
-test('valid sign-ups are normalised',()=>{
- const d=signupInput(good);
- assert.equal(d.email,'wang.ming@gmail.com');assert.equal(d.name,'王小明');assert.equal(d.lang,'zh');
- assert.equal(signupInput({...good,name:'尤瑪·達陸',lang:'xx'}).lang,'en');
+test('home-trial applications accept any email provider and are normalised',()=>{
+ const d=pilotInput(pilot);
+ assert.equal(d.email,'wang.ming@outlook.com');assert.equal(d.lang,'zh');
+ assert.equal(pilotInput({...pilot,name:'Ming Wang',lang:'xx'}).lang,'en');
 });
-test('each field is validated',()=>{
- for(const [field,value] of [['name','Ming'],['name','王'],['email','a@yahoo.com'],['email','x@gmail.com.evil.io'],['phone','12'],['phone','0912<script>'],['reason','hi']])
-  assert.throws(()=>signupInput({...good,[field]:value}),e=>e.field===field,`${field}=${value}`);
+test('home-trial fields are validated',()=>{
+ for(const [field,value] of [['name',''],['email','not-an-email'],['email','a@b'],['phone','12'],['phone','0912<script>'],['reason','hi']])
+  assert.throws(()=>pilotInput({...pilot,[field]:value}),e=>e.field===field,`${field}=${value}`);
+});
+test('waitlist needs only a nickname and email; phone is optional but checked',()=>{
+ const d=waitlistInput(wait);
+ assert.equal(d.phone,'');assert.equal(d.hardware,'kit');
+ assert.equal(waitlistInput({...wait,phone:'0912 345 678'}).phone,'0912 345 678');
+ for(const [field,value] of [['phone','abc'],['elder','maybe'],['hardware','gold'],['subscription','free'],['homeTest',''],['email','x']])
+  assert.throws(()=>waitlistInput({...wait,[field]:value}),e=>e.field===field,`${field}=${value}`);
+});
+test('UTM values are kept short and plain',()=>{
+ assert.deepEqual(utmInput({utm_source:'facebook',utm_medium:'community',evil:'x',utm_campaign:'<script>'}),{utm_source:'facebook',utm_medium:'community'});
 });
 test('invalid input is rejected with the failing field, before any storage access',async()=>{
- const res=await neara(post('/api/neara/signup',{...good,email:'someone@hotmail.com'}));
- assert.equal(res.status,400);assert.equal((await res.json()).field,'email');
+ const res=await neara(post('/api/neara/waitlist',{...wait,hardware:'gold'}));
+ assert.equal(res.status,400);assert.equal((await res.json()).field,'hardware');
+ assert.equal((await neara(post('/api/neara/signup',{...pilot,email:'bad'}))).status,400);
 });
 test('cross-site posts are refused and bots in the honeypot are dropped silently',async()=>{
- assert.equal((await neara(post('/api/neara/signup',good,'https://evil.example'))).status,403);
- assert.equal((await neara(post('/api/neara/signup',{...good,website:'http://spam'}))).status,201);
+ assert.equal((await neara(post('/api/neara/waitlist',wait,'https://evil.example'))).status,403);
+ assert.equal((await neara(post('/api/neara/signup',{...pilot,website:'http://spam'}))).status,201);
 });
-test('listing and deleting sign-ups require the admin session',async()=>{
+test('listing and deleting entries require the admin session',async()=>{
  assert.equal((await neara(new Request('https://example.com/api/neara/signups'))).status,401);
- assert.equal((await neara(post('/api/neara/delete',{key:'signups/x'}))).status,401);
+ assert.equal((await neara(post('/api/neara/delete',{key:'waitlist/x'}))).status,401);
 });

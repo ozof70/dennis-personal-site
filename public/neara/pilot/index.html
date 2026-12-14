@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join the pilot · Neara</title>
-<meta name="description" content="Apply for an accompanied Neara home trial.">
-<meta property="og:title" content="Join the pilot · Neara">
+<title>Take part · Neara</title>
+<meta name="description" content="Survey, waitlist or home trial: three ways to take part in Neara.">
+<meta property="og:title" content="Take part · Neara">
 <meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dennis-tw.com/neara/pilot/">
@@ -27,10 +27,11 @@
     <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
   </a>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="/neara/#how" data-i18n="nav.how">How it works</a>
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/tech/" data-i18n="nav.tech">Technology</a>
-    <a href="/neara/about/" data-i18n="nav.about">About</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -38,17 +39,45 @@
       <button type="button" data-lang="zh">中</button>
       <button type="button" data-lang="ja">日</button>
     </div>
-    <a class="btn btn-sm" href="/neara/pilot/" aria-current="page" data-i18n="nav.cta">Join the pilot</a>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1 data-i18n="pg.join">Take part in Neara</h1>
+    <p class="lead narrow" data-i18n="pg.joinL">Three ways to help, from a five-minute survey to a home trial. Pick the one that fits.</p>
+  </div>
+</section>
+<section class="section tight-top">
+  <div class="wrap"><div class="paths">
+      <a class="path" href="/neara/survey/" data-track="cta_survey">
+        <span class="level" data-i18n="jp.aLevel">Low effort · about 5–7 min</span>
+        <b data-i18n="jp.aT">Market survey</b>
+        <span data-i18n="jp.a">Anonymous. Tell us about your family's care needs, which features matter and what price feels fair.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="path key" href="/neara/reservation/" data-track="cta_waitlist">
+        <span class="level" data-i18n="jp.bLevel">Medium · not a purchase</span>
+        <b data-i18n="jp.bT">Join the waitlist</b>
+        <span data-i18n="jp.b">Leave your contact details and hear first about trials and launch plans.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="path" href="/neara/pilot/#apply" data-track="cta_home_trial">
+        <span class="level" data-i18n="jp.cLevel">Higher commitment · we confirm details with you</span>
+        <b data-i18n="jp.cT">Home trial</b>
+        <span data-i18n="jp.c">3 to 5 families test the prototype at home with a team member present.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div></div>
+</section>
 <!-- PILOT -->
-<section class="section" id="pilot">
+<section class="section" id="apply">
   <div class="wrap pilot-grid">
     <div class="pilot-copy">
-      <h1 class="h2" data-i18n="cta.title">Help us shape Neara</h1>
+      <h2 data-i18n="cta.title2">Apply for a home trial</h2>
       <p class="lead" data-i18n="cta.lead">We're looking for 3 to 5 families whose parents often spend time at home alone to join accompanied trials.</p>
       <ul class="ticks">
         <li data-i18n="cta.t1">We reply by email within a week</li>
@@ -58,32 +87,19 @@
       </ul>
     </div>
     <form class="pilot-form reveal" id="pilotForm" novalidate>
-      <label class="field"><span data-i18n="f.name">Full name in Chinese</span><input name="name" required maxlength="20" autocomplete="name" placeholder="王小明"></label>
+      <label class="field"><span data-i18n="f.name2">Full name</span><input name="name" required maxlength="40" autocomplete="name"></label>
       <div class="row2">
-        <label class="field"><span data-i18n="f.email">Gmail address</span><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="name@gmail.com"></label>
+        <label class="field"><span data-i18n="wf.email">Email</span><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
         <label class="field"><span data-i18n="f.phone">Phone number</span><input name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0912 345 678"></label>
       </div>
       <label class="field"><span data-i18n="f.reason">Why are you interested?</span><textarea name="reason" required maxlength="1000" rows="4" data-i18n-ph="f.reasonPh" placeholder="e.g. My mother lives alone in Taichung and I worry about falls at night."></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="f.consent">I agree that the Neara team at NCCU may store these details and contact me about the pilot.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="f.consent2">I agree that the Neara team at NCCU may keep these details to arrange the trial, until the project ends and for no more than 12 months, and delete them sooner if I ask.</span></label>
       <button class="btn" type="submit" data-i18n="f.submit">Send my application</button>
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="wrap narrow-wrap">
-    <h2 data-i18n="faq.title">Questions families ask</h2>
-    <details class="reveal"><summary data-i18n="q1">Does Neara call 119 directly?</summary><p data-i18n="a1">No. We don't have a dispatch partnership, and we don't claim the device can send an ambulance. The planned path is: Neara detects → a guardian center confirms → the center calls 119 → the fire department decides. Trials use test accounts and simulated receivers.</p></details>
-    <details class="reveal"><summary data-i18n="q2">Are there cameras in the bathroom or bedroom?</summary><p data-i18n="a2">No. Those rooms use non-camera radar only, and the robot is not allowed to go in and film.</p></details>
-    <details class="reveal"><summary data-i18n="q3">Why a moving robot instead of a fixed camera?</summary><p data-i18n="a3">It can go to a specific spot to look, and it offers two-way voice and family video calls. Fixed sensors cover set areas continuously, so the Kit uses both. We're testing whether moving adds information a fixed setup misses.</p></details>
-    <details class="reveal"><summary data-i18n="q4">Is it a medical device?</summary><p data-i18n="a4">Our strategy is “record, don't diagnose.” Regulatory status will be confirmed with the authorities before launch.</p></details>
-    <details class="reveal"><summary data-i18n="q5">What if the power or internet goes out?</summary><p data-i18n="a5">Local sound and light alarms, mobile-network backup, battery life, offline alerts and a device heartbeat are all being designed and evaluated.</p></details>
-    <details class="reveal"><summary data-i18n="q6">Can I buy Neara today?</summary><p data-i18n="a6">Not yet. Neara is at the prototype stage. Join the pilot to help shape it.</p></details>
-  </div>
-</section>
-
 </main>
 
 <footer class="footer">
@@ -91,6 +107,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -107,6 +124,8 @@
   </div>
 </footer>
 
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/app.js"></script>
 </body>

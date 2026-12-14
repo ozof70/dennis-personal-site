@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market survey · Neara</title>
+<meta name="description" content="A short anonymous survey about home care needs and pricing.">
+<meta property="og:title" content="Market survey · Neara">
+<meta property="og:description" content="A home-care robot for older adults: detect, confirm by voice, alert family, hand off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dennis-tw.com/neara/survey/">
+<meta property="og:image" content="https://dennis-tw.com/neara/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/neara/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+
+<header class="nav" id="top">
+  <a class="brand" href="/neara/" aria-label="Neara home">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>Neara
+  </a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="/neara/product/" data-i18n="nav.product">Product</a>
+    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
+    <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
+    <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
+    <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中</button>
+      <button type="button" data-lang="ja">日</button>
+    </div>
+    <a class="btn btn-sm" href="/neara/pilot/" data-track="cta_join_nav" data-i18n="nav.join">Join the waitlist</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1 data-i18n="pg.survey">Market survey</h1>
+    <p class="lead narrow" data-i18n="pg.surveyL">Anonymous, about 5 to 7 minutes, no payment. Your answers help us decide what to build and what it should cost.</p>
+  </div>
+</section>
+<section class="section survey-sec">
+  <div class="wrap">
+    <div class="survey-frame">
+      <iframe id="surveyFrame" title="Neara market survey" referrerpolicy="no-referrer-when-downgrade"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeT454LUL-VwXbNBxqXaHO2FCdudPbfR0uo2Tg4Ug4Ybs9inA/viewform?embedded=true"></iframe>
+    </div>
+    <p class="note"><span data-i18n="sv.trouble">Form not loading?</span> <a id="surveyOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSeT454LUL-VwXbNBxqXaHO2FCdudPbfR0uo2Tg4Ug4Ybs9inA/viewform" target="_blank" rel="noopener" data-track="survey_open_external" data-i18n="sv.open">Open it in Google Forms</a></p>
+    <p class="note" data-i18n="sv.after">Done? You can also join the waitlist to hear about trials.</p>
+    <a class="btn btn-ghost" href="/neara/reservation/" data-i18n="jp.bT">Join the waitlist</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
+      <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
+      <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
+    </div>
+    <details class="sources">
+      <summary data-i18n="foot.src">Sources</summary>
+      <ul>
+        <li><a href="https://www.mohw.gov.tw/fp-4635-51615-1.html" target="_blank" rel="noopener">MOHW: Fall prevention for older adults (2017 survey)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9254576" target="_blank" rel="noopener">Ministry of the Interior via UDN: Taiwan 65+ reaches 20.06% (Dec 2025)</a></li>
+        <li><a href="https://udn.com/news/story/7266/9127024" target="_blank" rel="noopener">UDN: MOHW nationwide survey of ~700k older adults living alone</a></li>
+        <li><a href="https://www.bmj.com/content/337/bmj.a2227" target="_blank" rel="noopener">Fleming &amp; Brayne, BMJ 2008: Inability to get up after falling</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/falls" target="_blank" rel="noopener">WHO: Falls fact sheet</a></li>
+        <li><a href="https://www.mohw.gov.tw/cp-16-76421-1.html" target="_blank" rel="noopener">NHIA: The golden window for saving lives (2023)</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script src="/neara/config.js"></script>
+<script src="/neara/analytics.js"></script>
+<script src="/neara/i18n.js"></script>
+<script src="/neara/app.js"></script>
+</body>
+</html>
