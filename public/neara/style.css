@@ -647,3 +647,40 @@ html[lang="zh-Hant"] .hero-h1,html[lang="ja"] .hero-h1{font-family:var(--font);l
 .sv-wants{display:none;color:var(--amber);margin-bottom:16px}
 .sv-done.wants .sv-wants{display:block}
 @media (max-width:600px){.sv{padding:22px 18px}.sv-progress{margin:-22px -18px 18px}.sv-q.scale .sv-opts{grid-template-columns:repeat(5,1fr);gap:4px}.sv-q.scale .sv-opt span{font-size:.72rem;padding:9px 2px}}
+
+/* Hover-to-reveal: details sit in a popover so the page stays short. Tap (focus) opens it on touch screens. */
+.peek{position:relative;outline-offset:2px}
+.peek .pk{position:absolute;left:-1px;right:-1px;top:calc(100% - 1px);z-index:20;margin:0;padding:14px 16px;background:var(--panel2);border:1px solid var(--line);border-top-color:var(--amber);color:var(--text);font-size:.9rem;line-height:1.55;box-shadow:0 22px 40px -18px rgba(0,0,0,.75);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
+.peek:hover .pk,.peek:focus .pk,.peek:focus-within .pk{opacity:1;visibility:visible;transform:none}
+.peek:hover,.peek:focus-within{z-index:21}
+.peek:not(a)::after{content:"+";position:absolute;top:10px;right:12px;color:var(--muted);font-size:1rem;line-height:1;transition:transform .2s,color .2s}
+.peek:hover::after,.peek:focus-within::after{transform:rotate(45deg);color:var(--amber)}
+.why-grid .card.peek{padding-bottom:22px}
+.why-grid .card.peek::after{top:30px;right:0}
+.scene.peek b{margin-bottom:0}
+.pipe-node.peek .pk{font-size:.84rem}
+.tech-facts .peek dd.pk{margin:0}
+.price-card.peek .ticks.pk{margin:0;gap:8px}
+.price-card.peek .btn{margin-top:auto}
+.price-card.peek{gap:4px}
+.path.peek{padding-bottom:42px}
+.path.peek .pk{left:-1px;right:-1px}
+.price-cards.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+.price-card.sw{border-style:dashed}
+.price-card .price small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.price-card .price span{font-size:.9rem;font-weight:500;color:var(--muted);margin-right:4px}
+details.proto>summary{cursor:pointer;list-style:none}
+details.proto>summary::-webkit-details-marker{display:none}
+details.proto>summary::after{content:" +";color:var(--amber)}
+details.proto[open]>summary::after{content:" −"}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{padding:9px 16px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--text)}
+.jump a:hover{border-color:var(--amber)}
+.sw-sec{border-top:1px solid var(--line2)}
+.sw-steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.sw-steps li{background:var(--bg);padding:18px 20px;display:grid;gap:6px;counter-increment:sw}
+.sw-steps li b::before{content:counter(sw) ". ";color:var(--amber)}
+.sw-steps span{color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.price-cards.three,.sw-steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.peek .pk{transition:none}}
+.how-scroll{height:165vh}

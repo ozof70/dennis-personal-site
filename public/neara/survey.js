@@ -21,6 +21,7 @@
   // Pre-fill from the pricing buttons and from campaign links.
   if (['basic', 'kit'].includes(params.get('hw'))) answers.hardware = params.get('hw');
   if (['light', 'guardian'].includes(params.get('sub'))) answers.subscription = params.get('sub');
+  if (['basic', 'standard', 'facility'].includes(params.get('sw'))) { answers.hardware = 'software'; answers.swPlan = params.get('sw'); }
   const src = (window.nearaUTM?.().utm_source || '').toLowerCase();
   const SRC = { facebook: 'facebook', fb: 'facebook', line: 'line', threads: 'threads', instagram: 'instagram', ig: 'instagram' };
   if (SRC[src]) answers.source = SRC[src];
