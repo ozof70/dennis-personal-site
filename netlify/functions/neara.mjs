@@ -41,7 +41,8 @@ export function waitlistInput(body){
  return {
   name,email,phone,note,
   elder:oneOf(body.elder,['yes','no'],'elder'),
-  hardware:oneOf(body.hardware,['basic','kit','undecided','none'],'hardware'),
+  hardware:oneOf(body.hardware,['basic','kit','software','undecided','none'],'hardware'),
+  terms:body.terms==='2026-12-17'?body.terms:'',
   subscription:oneOf(body.subscription,['light','guardian','none','undecided'],'subscription'),
   homeTest:oneOf(body.homeTest,['yes','maybe','no'],'homeTest'),
   lang:['en','zh','ja'].includes(body.lang)?body.lang:'en',

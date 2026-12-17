@@ -6,7 +6,7 @@
   const svLabel = (q, v) => (q.options?.find(o => o.v === v) || {}).zh || v;
   const svAns = (s, id) => { const q = SV.questions.find(x => x.id === id), v = s.answers?.[id]; if (v === undefined) return ''; return Array.isArray(v) ? v.map(x => svLabel(q, x)).join('、') : q?.type === 'text' ? v : svLabel(q, v); };
   const LANG = { en: 'EN', zh: '中', ja: '日' };
-  const HW = { basic: '基本機', kit: '安心套組', undecided: '未決定', none: '不考慮' };
+  const HW = { basic: '基本機', kit: '安心套組', software: '只買軟體', undecided: '未決定', none: '不考慮' };
   const SUB = { light: '輕量 359', guardian: '守護 759', none: '不訂閱', undecided: '未決定' };
   const YN = { yes: '是', no: '否', maybe: '可能' };
   const utmText = u => u ? Object.entries(u).map(([k, v]) => `${k.replace('utm_', '')}=${v}`).join(' ') : '';

@@ -684,3 +684,18 @@ details.proto[open]>summary::after{content:" −"}
 @media (max-width:900px){.price-cards.three,.sw-steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.peek .pk{transition:none}}
 .how-scroll{height:165vh}
+.tech-home-grid:has(> .term:only-child){grid-template-columns:1fr}
+.consent a{color:var(--amber)}
+/* ---------- motion layer (fx.js) ---------- */
+.fx-sec{position:relative}
+.fx-sec::before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--amber) 40%,var(--cream) 50%,var(--amber) 60%,transparent);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+.fx-sec.fx-scan::before{animation:fx-scan 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fx-scan{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.25}}
+.fx-light{position:relative;isolation:isolate}
+.fx-light::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,179,71,.13),transparent 65%)}
+.fx-light:hover::before{opacity:1}
+.fx-light:hover{border-color:rgba(255,179,71,.45)}
+.fx-rise{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.fx-rise.fx-in{opacity:1;transform:none}
+.price{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.fx-rise{opacity:1;transform:none}}

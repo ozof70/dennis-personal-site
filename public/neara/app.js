@@ -198,7 +198,7 @@
     { el: $('#waitForm'), msg: $('#waitMsg'), url: '/api/neara/waitlist', event: 'waitlist_submit', okKey: 'okWait',
       radios: ['hardware', 'subscription', 'elder', 'homeTest'],
       rules: { name: v => v.length >= 1 && v.length <= 30, email: EMAIL, phone: v => !v || PHONE(v), note: v => v.length <= 500 },
-      body: d => ({ name: d.name, email: d.email, phone: d.phone, note: d.note, hardware: d.hardware, subscription: d.subscription, elder: d.elder, homeTest: d.homeTest }) },
+      body: d => ({ terms: '2026-12-17', name: d.name, email: d.email, phone: d.phone, note: d.note, hardware: d.hardware, subscription: d.subscription, elder: d.elder, homeTest: d.homeTest }) },
   ];
   for (const F of FORMS) {
     const form = F.el; if (!form) continue;

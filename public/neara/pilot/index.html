@@ -28,7 +28,6 @@
   </a>
   <nav class="menu" id="menu" aria-label="Main">
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
     <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
     <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
     <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
@@ -94,7 +93,7 @@
       </div>
       <label class="field"><span data-i18n="f.reason">Why are you interested?</span><textarea name="reason" required maxlength="1000" rows="4" data-i18n-ph="f.reasonPh" placeholder="e.g. My mother lives alone in Taichung and I worry about falls at night."></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="f.consent2">I agree that the Neara team at NCCU may keep these details to arrange the trial, until the project ends and for no more than 12 months, and delete them sooner if I ask.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n-html="wf.agree">I have read and agree to the <a href="/neara/terms/" target="_blank" rel="noopener">Terms of service</a> and <a href="/neara/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
       <button class="btn" type="submit" data-i18n="f.submit">Send my application</button>
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
@@ -107,7 +106,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
-      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/terms/" data-i18n="foot.terms">Terms of service</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -128,5 +127,6 @@
 <script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/app.js"></script>
+<script src="/neara/fx.js" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ import neara,{pilotInput,waitlistInput,utmInput} from '../netlify/functions/near
 process.env.ADMIN_PASSWORD_HASH=encodePassword('unit-test-password');
 const post=(path,body,origin='https://example.com')=>new Request('https://example.com'+path,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(body)});
 const pilot={name:'王小明',email:'Wang.Ming@Outlook.com',phone:'0912-345-678',reason:'媽媽一個人住，擔心她跌倒。',lang:'zh'};
-const wait={name:'小明',email:'ming@yahoo.com.tw',elder:'yes',hardware:'kit',subscription:'light',homeTest:'maybe',lang:'zh'};
+const wait={terms:'2026-12-17',name:'小明',email:'ming@yahoo.com.tw',elder:'yes',hardware:'kit',subscription:'light',homeTest:'maybe',lang:'zh'};
 
 test('home-trial applications accept any email provider and are normalised',()=>{
  const d=pilotInput(pilot);

@@ -28,7 +28,6 @@
   </a>
   <nav class="menu" id="menu" aria-label="Main">
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
     <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
     <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
     <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
@@ -58,6 +57,7 @@
         <legend data-i18n="wf.hw">Hardware you're interested in</legend>
         <label class="choice"><input type="radio" name="hardware" value="basic" required><span><b data-i18n="plan1t">Basic</b> <i>NT$12,990</i></span></label>
         <label class="choice"><input type="radio" name="hardware" value="kit" required><span><b data-i18n="plan2t">Peace-of-Mind Kit</b> <i>NT$15,990</i></span></label>
+        <label class="choice"><input type="radio" name="hardware" value="software" required><span><b data-i18n="wf.sw">I have a robot: software only</b> <i>NT$199–799/mo</i></span></label>
         <label class="choice"><input type="radio" name="hardware" value="undecided" required><span><b data-i18n="wf.undecided">Not sure yet</b></span></label>
       </fieldset>
       <fieldset class="choices">
@@ -84,7 +84,7 @@
       </fieldset>
       <label class="field"><span data-i18n="wf.note">Anything you'd like us to know? (optional)</span><textarea name="note" maxlength="500" rows="3"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="wf.consent">I agree that the Neara team at NCCU may keep these details to contact me about Neara, until the project ends and for no more than 12 months, and delete them sooner if I ask.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span data-i18n-html="wf.agree">I have read and agree to the <a href="/neara/terms/" target="_blank" rel="noopener">Terms of service</a> and <a href="/neara/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
       <button class="btn" type="submit" data-i18n="wf.submit">Register my interest</button>
       <p class="form-msg" id="waitMsg" role="status" aria-live="polite"></p>
     </form>
@@ -96,8 +96,8 @@
         <li data-i18n="wf.s3">You can ask us to delete your details at any time</li>
       </ul>
       <div class="deposit">
-        <b>NT$49</b>
-        <p data-i18n="wf.deposit">A fully refundable reservation may open later, only after our school approves the refund process. Nothing is charged here.</p>
+        <b>NT$500 / 300</b>
+        <p data-i18n="wf.deposit2">If reservations open: NT$500 for the robot, NT$300 for the software, fully refundable. Nothing is charged here.</p>
       </div>
       <a class="note-link" href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a>
     </aside>
@@ -110,7 +110,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
-      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/terms/" data-i18n="foot.terms">Terms of service</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -131,5 +131,6 @@
 <script src="/neara/analytics.js"></script>
 <script src="/neara/i18n.js"></script>
 <script src="/neara/app.js"></script>
+<script src="/neara/fx.js" defer></script>
 </body>
 </html>

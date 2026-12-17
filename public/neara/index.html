@@ -28,7 +28,6 @@
   </a>
   <nav class="menu" id="menu" aria-label="Main">
     <a href="/neara/product/" data-i18n="nav.product">Product</a>
-    <a href="/neara/#scenarios" data-i18n="nav.scenarios">Use cases</a>
     <a href="/neara/pricing/" data-i18n="nav.pricing">Pricing</a>
     <a href="/neara/tech/" data-i18n="nav.techTeam">Tech & team</a>
     <a href="/neara/#faq" data-i18n="nav.faq">FAQ</a>
@@ -117,19 +116,6 @@
   </div>
   </div>
 </section>
-<!-- FAMILY USE CASES -->
-<section class="section" id="scenarios">
-  <div class="wrap">
-    <h2 data-i18n="sc.title">Does this sound like your family?</h2>
-    <div class="scenes">
-      <article class="scene reveal peek" tabindex="0"><b data-i18n="sc.1t">Parents live alone</b><p class="pk" data-i18n="sc.1">They live in another city, and you can't check that they're safe whenever you want.</p></article>
-      <article class="scene reveal peek" tabindex="0"><b data-i18n="sc.2t">You work all day</b><p class="pk" data-i18n="sc.2">Even if you live together, no one is home with them during working hours.</p></article>
-      <article class="scene reveal peek" tabindex="0"><b data-i18n="sc.3t">Older couples caring for each other</b><p class="pk" data-i18n="sc.3">Both parents are getting older. In an emergency, one may not be able to help the other.</p></article>
-      <article class="scene reveal peek" tabindex="0"><b data-i18n="sc.4t">They've fallen before</b><p class="pk" data-i18n="sc.4">You worry it will happen again, and that they won't be able to call for help in time.</p></article>
-    </div>
-  </div>
-</section>
-
 <!-- WHAT FAMILY RECEIVES -->
 <section class="section" id="alert">
   <div class="wrap alert-grid">
@@ -141,16 +127,6 @@
         <li data-i18n="alert.t2">If nobody acknowledges in 90 seconds, the next family member is called</li>
         <li data-i18n="alert.t3">One tap to call your parent through Neara's speaker</li>
       </ul>
-      <details class="proto">
-        <summary class="proto-title" data-i18n="proto.title">Where the prototype is today</summary>
-        <ul class="status-list">
-          <li><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="proto.p1">Fall recognition with a phone camera, including tested occlusion cases</span></li>
-          <li><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="proto.p2">Voice check in everyday Taiwanese Mandarin; “I'm fine” cancels</span></li>
-          <li><span class="st st-test" data-i18n="st.testing">Prototype testing</span><span data-i18n="proto.p3">Family alerts sent to test accounts, never to 119</span></li>
-          <li><span class="st st-plan" data-i18n="st.planned">Planned</span><span data-i18n="proto.p4">Home trials with 3 to 5 families</span></li>
-        </ul>
-        <p class="note" data-i18n="alert.note">Illustrative scenario based on our designed flow.</p>
-      </details>
     </div>
     <div class="phone" aria-label="Example alert shown in the family app">
       <div class="phone-top"><span>02:16</span><span>Neara</span></div>
@@ -192,12 +168,6 @@
         <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
         <pre class="term-body" id="homeTermBody" aria-live="off"></pre>
       </div>
-      <dl class="tech-facts">
-        <div class="peek" tabindex="0"><dt data-i18n="th.f1t">On-device</dt><dd class="pk" data-i18n="th.f1">Detection and the voice check work even without internet</dd></div>
-        <div class="peek" tabindex="0"><dt>&lt; 60 s</dt><dd class="pk" data-i18n="th.f2b">design target from a fall to the first family alert. Test results pending</dd></div>
-        <div class="peek" tabindex="0"><dt data-i18n="th.f3t">Off by default</dt><dd class="pk" data-i18n="th.f3b">Video is processed on the robot and not uploaded. Event clips are kept only if the family opts in</dd></div>
-        <div class="peek" tabindex="0"><dt>30 s</dt><dd class="pk" data-i18n="th.f4b">voice check before anyone is alerted. Unclear answers escalate</dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -289,20 +259,6 @@
   </div>
 </section>
 
-<!-- TEAM -->
-<section class="section" id="team">
-  <div class="wrap">
-    <h2 data-i18n="team.title">The people behind Neara</h2>
-    <div class="team">
-      <article class="member reveal"><div class="avatar">沂萱</div><h3>陳沂萱</h3><p data-i18n="m1">Project &amp; business validation</p></article>
-      <article class="member reveal"><div class="avatar">志紘</div><h3>蕭志紘</h3><p data-i18n="m2">Validation &amp; data</p></article>
-      <article class="member reveal"><div class="avatar">哲綺</div><h3>王哲綺</h3><p data-i18n="m3">Product &amp; software prototype</p></article>
-      <article class="member reveal"><div class="avatar">奕曦</div><h3>黃奕曦</h3><p data-i18n="m4">Recruiting &amp; user experience</p></article>
-      <article class="member reveal"><div class="avatar">羿丞</div><h3>蘇羿丞</h3><p data-i18n="m5">Testing &amp; documentation</p></article>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="footer">
@@ -310,7 +266,7 @@
     <div>
       <a class="brand" href="/neara/"><span class="brand-mark" aria-hidden="true"><i></i></span>Neara</a>
       <p data-i18n="foot.course">NCCU Innovation &amp; Entrepreneurship · Team 4 · 2026</p>
-      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
+      <p class="foot-links"><a href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a> · <a href="/neara/terms/" data-i18n="foot.terms">Terms of service</a> · <a href="/neara/about/" data-i18n="nav.about">About</a> · <a href="/neara/survey/" data-i18n="nav.survey">Market survey</a></p>
       <p class="small" data-i18n="foot.disc">Prices, costs and projections are estimates from our proposal, not results. Product images are concept renderings.</p>
     </div>
     <details class="sources">
@@ -333,6 +289,7 @@
 <script src="/neara/i18n.js"></script>
 <script src="/neara/term.js"></script>
 <script src="/neara/app.js"></script>
+<script src="/neara/fx.js" defer></script>
 <script type="module" src="/neara/model.js"></script>
 </body>
 </html>
