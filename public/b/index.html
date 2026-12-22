@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hant"><head><base href="/b/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"><meta name="robots" content="noindex"><title>Neara 小安｜期末 Demo</title><link rel="icon" href="data:,"><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#0F232C;--mut:#546A74;--teal:#0B7F72;--amb:#E9961C}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#E7EDEF;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;touch-action:none;user-select:none}
+#wrap{position:fixed;inset:0;overflow:hidden;contain:strict}#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;color:var(--ink);transition:color .6s .4s}#stage.night{--ink:#F1F6F7;--mut:#A9BDC7;--teal:#43CDBB;--amb:#F5A93A}
+#gl{position:absolute;inset:0;width:1920px;height:1080px;display:block}.lay,#txt{position:absolute;inset:0;pointer-events:none}
+.h{position:absolute;left:120px;margin:0;font-size:84px;font-weight:900;line-height:1.24;letter-spacing:-.01em;white-space:nowrap}.m{display:block;overflow:hidden}.m>span{display:block}
+.t{position:absolute}svg.t{overflow:visible}.dl{fill:none;stroke:var(--ink);stroke-width:2.5}.sw{display:inline-block;width:22px;height:22px;border-radius:6px;margin-right:12px;vertical-align:-2px;box-shadow:inset 0 0 0 1px rgba(15,35,44,.18)}
+.secbox{background:#101E29;border-radius:18px}body.still #stage{transition:none}.note{background:#fff;color:#0F232C;border-radius:16px;padding:16px 20px;font-size:28px;line-height:1.45;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.fr{display:grid;grid-template-columns:360px repeat(3,1fr);font-size:32px;line-height:66px;border-bottom:1px solid #C5D1D6}.fr b{text-align:right;font-weight:400;font-variant-numeric:tabular-nums}.fr span{white-space:nowrap}.fh{font-size:28px;line-height:56px;color:var(--mut)}.sub,.sub b{font-weight:700}.sub{border-bottom-color:#0F232C}.net,.net b{font-weight:900;color:var(--teal)}.net{border-bottom:5px double #0B7F72;font-size:38px;line-height:76px}.gap{margin-top:14px}
+#vid{position:absolute;inset:0;width:1920px;height:1080px;background:#000;opacity:0;pointer-events:none}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--amb);transform-origin:0 0;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#notes{position:fixed;right:0;top:0;bottom:0;width:min(460px,60vw);background:#0F232C;color:#F1F6F7;padding:28px;overflow:auto;visibility:hidden;transform:translateX(102%);transition:transform .4s;font-size:16px;line-height:1.7}#notes.on{transform:none;visibility:visible}#notes h2{font-size:22px;line-height:1.7;font-weight:500}#notes small{color:#A9BDC7;font-size:15px}
+</style></head><body><div id="wrap"><div id="stage"><canvas id="gl"></canvas><video id="vid" src="neara_mvp.mp4" poster="img/poster.jpg" preload="auto" playsinline></video><div id="txt"></div><div id="bar"></div></div></div><aside id="notes"></aside><script src="deck.js"></script></body></html>
