@@ -6,15 +6,15 @@
   const svLabel = (q, v) => (q.options?.find(o => o.v === v) || {}).zh || v;
   const svAns = (s, id) => { const q = SV.questions.find(x => x.id === id), v = s.answers?.[id]; if (v === undefined) return ''; return Array.isArray(v) ? v.map(x => svLabel(q, x)).join('、') : q?.type === 'text' ? v : svLabel(q, v); };
   const LANG = { en: 'EN', zh: '中', ja: '日' };
-  const HW = { basic: '基本機', kit: '安心套組', software: '只買軟體', undecided: '未決定', none: '不考慮' };
-  const SUB = { light: '輕量 359', guardian: '守護 759', none: '不訂閱', undecided: '未決定' };
+  const HW = { basic: '基本機', kit: '安心套組', software: 'Neara 軟體', undecided: '未決定', none: '不考慮' };
+  const SUB = { light: '輕量 359', guardian: '守護 759', sw_basic: '軟體基本版 199', sw_standard: '軟體標準版 399', sw_facility: '軟體機構版 799', none: '不訂閱', undecided: '未決定' };
   const YN = { yes: '是', no: '否', maybe: '可能' };
   const utmText = u => u ? Object.entries(u).map(([k, v]) => `${k.replace('utm_', '')}=${v}`).join(' ') : '';
   const fmt = iso => new Date(iso).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
   const COLS = {
     waitlist: [
       ['報名時間（台灣）', s => fmt(s.createdAt), 'when'], ['稱呼', s => s.name], ['Email', s => s.email, 'mail'], ['電話', s => s.phone || '—', 'tel'],
-      ['硬體', s => HW[s.hardware] || s.hardware], ['月費', s => SUB[s.subscription] || s.subscription], ['有 65+ 家人', s => YN[s.elder] || s.elder],
+      ['方案', s => HW[s.hardware] || s.hardware], ['月費', s => SUB[s.subscription] || s.subscription], ['有 65+ 家人', s => YN[s.elder] || s.elder],
       ['願意居家測試', s => YN[s.homeTest] || s.homeTest], ['備註', s => s.note || '', 'reason'], ['來源', s => utmText(s.utm)], ['語言', s => LANG[s.lang] || s.lang],
     ],
     survey: [

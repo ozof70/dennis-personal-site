@@ -14,22 +14,22 @@ window.startNearaTerm = (termEl, body, onState = () => {}) => {
   });
   const EVENT_ID = () => 'evt_' + Math.random().toString(16).slice(2, 6);
   const SCRIPTS = [
-    // fall in the bathroom, no answer, family relay
+    // fall in the living room, no answer, family relay
     id => [
       ['idle',  `{"ts":"02:14:01.880","type":"heartbeat","battery":0.82,"net":"wifi"}`],
-      ['sus',   `{"ts":"02:14:03.120","type":"radar.fall","room":"bathroom","conf":0.91,"event":"${id}"}`],
-      ['app',   `{"ts":"02:14:03.410","event":"${id}","state":"APPROACHING","goal":"bathroom_door","eta_s":14}`],
-      ['ask',   `{"ts":"02:14:22.050","event":"${id}","state":"ASKING","tts":"您還好嗎？","listen_s":30}`],
-      ['alert', `{"ts":"02:14:52.060","event":"${id}","state":"ALERTING","asr":null,"reason":"no_response"}`],
-      ['esc',   `{"ts":"02:14:52.300","event":"${id}","notify":["push","line","call"],"to":"daughter","ack_timeout_s":90}`],
-      ['esc',   `{"ts":"02:16:22.310","event":"${id}","state":"ESCALATING","to":"son","attempt":2}`],
-      ['hand',  `{"ts":"02:16:41.900","event":"${id}","ack":"son","via":"line","state":"HANDED_OFF"}`],
-      ['close', `{"ts":"02:16:42.200","event":"${id}","summary":"sent","state":"CLOSED","total_s":159}`],
+      ['sus',   `{"ts":"02:14:03.120","type":"pose.fall","room":"living","points":33,"event":"${id}"}`],
+      ['app',   `{"ts":"02:14:06.140","event":"${id}","state":"APPROACHING","lying_s":3}`],
+      ['ask',   `{"ts":"02:14:07.050","event":"${id}","state":"ASKING","tts":"您還好嗎？","listen_s":30}`],
+      ['alert', `{"ts":"02:14:37.060","event":"${id}","state":"ALERTING","asr":null,"reason":"no_response"}`],
+      ['esc',   `{"ts":"02:14:37.300","event":"${id}","notify":["push","line"],"to":"daughter","ack_timeout_s":90}`],
+      ['esc',   `{"ts":"02:16:07.310","event":"${id}","state":"ESCALATING","to":"son","attempt":2}`],
+      ['hand',  `{"ts":"02:16:26.900","event":"${id}","ack":"son","via":"line","state":"HANDED_OFF"}`],
+      ['close', `{"ts":"02:16:27.200","event":"${id}","summary":"sent","state":"CLOSED","total_s":144}`],
     ],
     // false alarm, cancelled by voice
     id => [
       ['idle',  `{"ts":"15:02:10.004","type":"heartbeat","battery":0.64,"net":"wifi"}`],
-      ['sus',   `{"ts":"15:02:11.730","type":"vision.fall","room":"living","conf":0.72,"event":"${id}"}`],
+      ['sus',   `{"ts":"15:02:11.730","type":"pose.fall","room":"living","points":33,"event":"${id}"}`],
       ['app',   `{"ts":"15:02:11.900","event":"${id}","state":"APPROACHING","goal":"sofa","eta_s":6}`],
       ['ask',   `{"ts":"15:02:18.120","event":"${id}","state":"ASKING","tts":"您還好嗎？","listen_s":30}`],
       ['can',   `{"ts":"15:02:21.480","event":"${id}","asr":"我沒事","intent":"ok","conf":0.94,"state":"CANCELLED"}`],

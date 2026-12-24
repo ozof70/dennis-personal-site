@@ -43,13 +43,47 @@
   <div class="wrap tech-hero-grid">
     <div>
     <h1 data-i18n="t.title">How Neara is built</h1>
-    <p class="lead narrow" data-i18n="t.lead">A home robot that has to be right at 2 a.m. That shapes every decision below: what runs on the device, what goes to the cloud, and what never leaves the home.</p>
-    <p class="note" data-i18n="t.status">Design proposal for the pilot unit. Named components are candidates we are validating, not final choices.</p>
+    <p class="lead narrow" data-i18n="t.lead">A phone does the seeing and deciding. A robot vacuum does the moving. The cloud only carries the message.</p>
+    <p class="note" data-i18n="t.status">First the software we are testing now, then the long-term robot design.</p>
     </div>
     <div class="term" id="term" aria-label="Simulated event log from the robot's event engine">
-      <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>neara · event_engine</span><em data-i18n="term.sim">simulated</em></div>
       <pre class="term-body" id="termBody" aria-live="off"></pre>
     </div>
+  </div>
+</section>
+
+<section class="section tight" id="today">
+  <div class="wrap">
+    <h2 data-i18n="nw.title">What runs today</h2>
+    <div class="pipe" aria-label="Data flow from sensors to family">
+      <div class="pipe-node"><b data-i18n="th.n1">Your robot vacuum</b><span data-i18n="th.n1s">Carries the phone and follows along at home</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l1">home Wi-Fi</em></div>
+      <div class="pipe-node key"><b data-i18n="th.n2">Old Android phone + Neara</b><span data-i18n="th.n2s">Sees posture, asks by voice, decides</span></div>
+      <div class="pipe-link hot"><i></i><em data-i18n="th.l2b">only on an event</em></div>
+      <div class="pipe-node"><b data-i18n="th.n3">Neara Cloud</b><span data-i18n="th.n3s">Event record and snapshot · notifications</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l3">push · LINE</em></div>
+      <div class="pipe-node"><b data-i18n="th.n4">Family</b><span data-i18n="th.n4s">App and LINE on your own phone</span></div>
+    </div>
+    <div class="principles">
+      <article class="reveal"><b>1</b><h3 data-i18n="nw.1t">Finds 33 body points</h3><p data-i18n="nw.1">Google MediaPipe models run on the phone: pose, body outline and face.</p></article>
+      <article class="reveal"><b>2</b><h3 data-i18n="nw.2t">Checks three signals</h3><p data-i18n="nw.2">Torso tilt, head height, and whether the outline turns wide. It works for falls in any direction.</p></article>
+      <article class="reveal"><b>3</b><h3 data-i18n="nw.3t">3 seconds, then 30</h3><p data-i18n="nw.3">Lying down for over 3 seconds: it asks. No answer in 30 seconds: it alerts family.</p></article>
+      <article class="reveal"><b>4</b><h3 data-i18n="nw.4t">Offline judgment</h3><p data-i18n="nw.4">Fall detection needs no internet. Alerts, AI conversation and video calls do.</p></article>
+    </div>
+    <h3 class="sub-h" data-i18n="nw.testT">Test results so far</h3>
+    <div class="mv-grid">
+      <div class="mv done"><b>75/79</b><span data-i18n="rm.k1">falls recognized in public test videos (94.9%)</span></div>
+      <div class="mv done"><b>3/67</b><span data-i18n="rm.k2">everyday clips mistaken for a fall (4.5%)</span></div>
+    </div>
+    <p class="note" data-i18n="nw.testN">Public videos played on a computer, not tests in real homes. The two rates use different conditions: a person recognized as lying down, and a wrong “lying over 3 seconds”. Sleeping in bed was not included.</p>
+  </div>
+</section>
+
+<section class="section tight" id="robot-design">
+  <div class="wrap">
+    <h2 data-i18n="nw.long">Long-term design: the Neara robot</h2>
+    <p class="lead narrow" data-i18n="nw.longL">Planned from 2029. Everything below is a design proposal; named components are candidates, not final choices.</p>
   </div>
 </section>
 
@@ -217,16 +251,16 @@
         <li data-i18n="q2">False alarms per home per month</li>
         <li data-i18n="q3">Time to first alert and time to acknowledgement</li>
         <li data-i18n="q4">Scenario library: bending, sitting on the floor, pets, occlusion, night, TV noise, Taiwanese, quiet voices</li>
-        <li data-i18n="q6">Fall detection results: published here after the 20-run end-to-end test</li>
+        <li data-i18n="q6">The planned 20-run end-to-end test has not been reported yet</li>
         <li data-i18n="q5">Recorded sensor logs replayed in simulation before every release</li>
       </ul>
     </div>
     <div>
       <h2 data-i18n="r.title">Build stages</h2>
       <ol class="stages">
-        <li class="now"><b data-i18n="r1t">Classroom MVP</b><span data-i18n="r1">Phone camera and laptop, mock notifications. One flow, end to end.</span></li>
-        <li><b data-i18n="r2t">Pilot unit</b><span data-i18n="r2">Pi 5 + NPU, one radar, LINE and push alerts. 3 to 5 homes.</span></li>
-        <li><b data-i18n="r3t">Product</b><span data-i18n="r3">Custom board, LTE, guardian center integration, OTA and NCC certification.</span></li>
+        <li class="now"><b><em class="yr">2027</em> <span data-i18n="rm.4t">Neara Software</span></b><span data-i18n="rm.4">Launch in Taiwan, starting with 23 homes.</span></li>
+        <li><b><em class="yr">2028</em> <span data-i18n="rm.5t">Rotating charging phone stand</span></b><span data-i18n="rm.5">Keeps the phone powered, and works without a robot vacuum.</span></li>
+        <li><b><em class="yr">2029+</em> <span data-i18n="rm.6t">Neara robot</span></b><span data-i18n="rm.6">Crowdfunding first, then production.</span></li>
       </ol>
     </div>
   </div>

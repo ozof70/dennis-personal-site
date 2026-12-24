@@ -47,13 +47,50 @@
 <section class="page-hero">
   <div class="wrap">
     <h1 data-i18n="pg.pricing">Pricing</h1>
-    <p class="lead narrow" data-i18n="pg.pricingL2">Buy our robot, or put Neara Software on a robot you already own. Planned prices for market validation; Neara is not on sale yet.</p>
-    <p class="jump"><a href="#hardware" data-i18n="sw.j1">Neara robot</a><a href="#software" data-i18n="sw.j2">Software for your robot</a></p>
+    <p class="lead narrow" data-i18n="pg.pricingL2">Start with software on a robot vacuum you already own, or register interest in our own robot, planned from 2029. Planned prices; not on sale yet.</p>
+    <p class="jump"><a href="#software" data-i18n="sw.j2">Neara Software · 2027</a><a href="#hardware" data-i18n="sw.j1">Neara robot · from 2029</a></p>
   </div>
 </section>
-<section class="section" id="hardware" data-track-view="view_pricing">
+<section class="section sw-sec" id="software" data-track-view="view_pricing">
   <div class="wrap">
-    <h2 data-i18n="pr.hwTitle">1. Choose the hardware</h2>
+    <h2 data-i18n="sw.title">Neara Software plans</h2>
+    <p class="lead narrow" data-i18n="sw.lead">You need a robot vacuum, an old Android phone and home Wi-Fi. Neara turns them into one care flow. No new hardware to buy.</p>
+    <div class="price-cards three">
+      <article class="price-card">
+        <p class="tag" data-i18n="sw.p1tag">For families on a budget</p>
+        <h3 data-i18n="sw.p1">Basic</h3>
+        <p class="price">NT$199<small data-i18n="permo">/mo</small></p>
+        <ul class="ticks"><li data-i18n="sw.f1">Fall detection with the phone's camera</li><li data-i18n="sw.f2">App and LINE alerts</li><li data-i18n="sw.f3">Event history kept 7 days</li></ul>
+        <a class="btn btn-ghost" href="/neara/survey/?sw=basic" data-plan="sw_basic" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+      <article class="price-card featured">
+        <p class="tag" data-i18n="sw.p2tag">Recommended for most families</p>
+        <h3 data-i18n="sw.p2">Standard</h3>
+        <p class="price">NT$399<small data-i18n="permo">/mo</small></p>
+        <ul class="ticks"><li data-i18n="sw.f4">Everything in Basic</li><li data-i18n="sw.f5">Voice check: “Are you okay?”</li><li data-i18n="sw.f6">Text message and automatic phone call, passed along the family</li><li data-i18n="sw.f7">Event history kept 90 days</li></ul>
+        <a class="btn" href="/neara/survey/?sw=standard" data-plan="sw_standard" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+      <article class="price-card">
+        <p class="tag" data-i18n="sw.p3tag">For care homes and community centers</p>
+        <h3 data-i18n="sw.p3">Facility</h3>
+        <p class="price">NT$799<small data-i18n="permo">/mo</small></p>
+        <ul class="ticks"><li data-i18n="sw.f8">Everything in Standard</li><li data-i18n="sw.f9">One dashboard for many robots</li><li data-i18n="sw.f10">Priority support, history kept 1 year</li></ul>
+        <a class="btn btn-ghost" href="/neara/survey/?sw=facility" data-plan="sw_facility" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
+      </article>
+    </div>
+    <ol class="sw-steps four">
+      <li><b data-i18n="sw.s1t">Check</b><span data-i18n="sw.s1">Tell us the vacuum and phone models. Not compatible? You pay nothing.</span></li>
+      <li><b data-i18n="sw.s2t">Install</b><span data-i18n="sw.s2">Follow our video guide. Installation is free.</span></li>
+      <li><b data-i18n="sw.s4t">Try</b><span data-i18n="sw.s4">A free 7-day trial is planned, so your parent can try it first.</span></li>
+      <li><b data-i18n="sw.s3t">Subscribe</b><span data-i18n="sw.s3">Pay monthly, stop any time.</span></li>
+    </ol>
+    <p class="note" data-i18n="sw.note">Per robot, per month. Planned prices; the price announced at launch applies.</p>
+  </div>
+</section>
+<section class="section" id="hardware">
+  <div class="wrap">
+    <h2 data-i18n="pr.hwTitle">Neara robot: choose the hardware</h2>
+    <p class="lead narrow" data-i18n="pr.hwLead">Planned from 2029. Production starts only after crowdfunding, so there is no sale date yet.</p>
     <div class="price-cards">
       <article class="price-card">
         <p class="tag" data-i18n="pr.hw">Hardware</p>
@@ -80,7 +117,7 @@
         <a class="btn" href="/neara/survey/?hw=kit" data-plan="kit" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
       </article>
     </div>
-    <h2 class="sub-h2" data-i18n="pr.subTitle">2. Add a monthly plan (optional)</h2>
+    <h2 class="sub-h2" data-i18n="pr.subTitle">Robot monthly plan (optional)</h2>
     <div class="price-cards">
       <article class="price-card">
         <p class="tag" data-i18n="plan.sub">Subscription</p>
@@ -111,41 +148,6 @@
     </div>
     <p class="note" data-i18n="pr.noSub">Without a monthly plan: still being decided and confirmed before launch. Our aim is that on-device detection, the voice check and the local alarm keep working.</p>
     <div class="rental"><b data-i18n="rent.t">Long-term care rental</b><span>NT$1,319<small data-i18n="permo">/mo</small></span><p data-i18n="rent2">Planned. Eligibility for long-term care subsidies is still being confirmed, so we don't show an out-of-pocket estimate yet.</p></div>
-  </div>
-</section>
-<section class="section sw-sec" id="software">
-  <div class="wrap">
-    <h2 data-i18n="sw.title">Already have a robot? Get Neara Software</h2>
-    <p class="lead narrow" data-i18n="sw.lead">We sell the software only, with no hardware. We install it remotely on the robot you own, second-hand included, and it keeps belonging to you.</p>
-    <div class="price-cards three">
-      <article class="price-card">
-        <p class="tag" data-i18n="sw.p1tag">For families on a budget</p>
-        <h3 data-i18n="sw.p1">Basic</h3>
-        <p class="price">NT$199<small data-i18n="permo">/mo</small></p>
-        <ul class="ticks"><li data-i18n="sw.f1">Fall detection with the robot's camera</li><li data-i18n="sw.f2">App and LINE alerts</li><li data-i18n="sw.f3">Event history kept 7 days</li></ul>
-        <a class="btn btn-ghost" href="/neara/survey/?sw=basic" data-plan="sw_basic" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
-      </article>
-      <article class="price-card featured">
-        <p class="tag" data-i18n="sw.p2tag">Recommended for most families</p>
-        <h3 data-i18n="sw.p2">Standard</h3>
-        <p class="price">NT$399<small data-i18n="permo">/mo</small></p>
-        <ul class="ticks"><li data-i18n="sw.f4">Everything in Basic</li><li data-i18n="sw.f5">Voice check: “Are you okay?”</li><li data-i18n="sw.f6">Text message and automatic phone call, passed along the family</li><li data-i18n="sw.f7">Event history kept 90 days</li></ul>
-        <a class="btn" href="/neara/survey/?sw=standard" data-plan="sw_standard" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
-      </article>
-      <article class="price-card">
-        <p class="tag" data-i18n="sw.p3tag">For care homes and community centers</p>
-        <h3 data-i18n="sw.p3">Facility</h3>
-        <p class="price">NT$799<small data-i18n="permo">/mo</small></p>
-        <ul class="ticks"><li data-i18n="sw.f8">Everything in Standard</li><li data-i18n="sw.f9">One dashboard for many robots</li><li data-i18n="sw.f10">Priority support, history kept 1 year</li></ul>
-        <a class="btn btn-ghost" href="/neara/survey/?sw=facility" data-plan="sw_facility" data-track="select_plan" data-i18n="pr.cta">I'm interested in this plan</a>
-      </article>
-    </div>
-    <ol class="sw-steps">
-      <li><b data-i18n="sw.s1t">Check</b><span data-i18n="sw.s1">Tell us the robot's model. We confirm its camera, microphone and network work with Neara.</span></li>
-      <li><b data-i18n="sw.s2t">Install</b><span data-i18n="sw.s2">We install and set it up remotely. One-time fee NT$990, charged only if it's compatible.</span></li>
-      <li><b data-i18n="sw.s3t">Subscribe</b><span data-i18n="sw.s3">Pay monthly and stop any time. Updates and fixes are included.</span></li>
-    </ol>
-    <p class="note" data-i18n="sw.note">Price per robot per month, per the plan you choose. Planned prices; final prices follow the formal contract.</p>
   </div>
 </section>
 <section class="section">

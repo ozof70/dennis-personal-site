@@ -198,7 +198,7 @@
     { el: $('#waitForm'), msg: $('#waitMsg'), url: '/api/neara/waitlist', event: 'waitlist_submit', okKey: 'okWait',
       radios: ['hardware', 'subscription', 'elder', 'homeTest'],
       rules: { name: v => v.length >= 1 && v.length <= 30, email: EMAIL, phone: v => !v || PHONE(v), note: v => v.length <= 500 },
-      body: d => ({ terms: '2026-12-17', name: d.name, email: d.email, phone: d.phone, note: d.note, hardware: d.hardware, subscription: d.subscription, elder: d.elder, homeTest: d.homeTest }) },
+      body: d => ({ terms: '2026-12-24', name: d.name, email: d.email, phone: d.phone, note: d.note, hardware: d.hardware, subscription: d.subscription, elder: d.elder, homeTest: d.homeTest }) },
   ];
   for (const F of FORMS) {
     const form = F.el; if (!form) continue;
@@ -225,8 +225,20 @@
   // Pre-select plans passed in the link, e.g. /neara/reservation/?hw=kit&sub=light
   const params = new URLSearchParams(location.search);
   const pick = (name, v) => { const r = $(`#waitForm input[name="${name}"][value="${v}"]`); if (r) r.checked = true; };
+  // Software and robot have different monthly plans: show only the ones that fit the choice above.
+  const syncPlans = () => {
+    const form = $('#waitForm'); if (!form) return;
+    const hw = form.elements.hardware.value;
+    $$('[data-for]', form).forEach(l => {
+      l.hidden = (hw === 'software' && l.dataset.for === 'robot') || (['basic', 'kit'].includes(hw) && l.dataset.for === 'software');
+      if (l.hidden) l.querySelector('input').checked = false;
+    });
+  };
+  $('#waitForm')?.addEventListener('change', e => { if (e.target.name === 'hardware') syncPlans(); });
+  $('#waitForm')?.addEventListener('reset', () => setTimeout(syncPlans));
   if (params.get('hw')) pick('hardware', params.get('hw'));
   if (params.get('sub')) pick('subscription', params.get('sub'));
+  syncPlans();
 
   window.startNearaTerm?.($('#homeTerm'), $('#homeTermBody'));
   setLang(initialLang());

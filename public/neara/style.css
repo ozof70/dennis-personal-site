@@ -682,6 +682,18 @@ details.proto[open]>summary::after{content:" −"}
 .sw-steps li b::before{content:counter(sw) ". ";color:var(--amber)}
 .sw-steps span{color:var(--muted);font-size:.92rem}
 @media (max-width:900px){.price-cards.three,.sw-steps{grid-template-columns:1fr}}
+
+/* 2026-12-24: software-first update */
+.sw-steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.sw-steps.four{grid-template-columns:1fr}}
+.choice[hidden]{display:none}
+.form-note{margin:0}
+.stages .yr{font-style:normal;color:var(--amber);margin-right:8px}
+.stages b span{color:inherit;font-size:inherit}
+#today .principles{margin-top:48px}
+#robot-design{border-top:1px solid var(--line)}
+main h1,main h2{text-wrap:balance;word-break:auto-phrase}
+#first .btn{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.peek .pk{transition:none}}
 .how-scroll{height:165vh}
 .tech-home-grid:has(> .term:only-child){grid-template-columns:1fr}

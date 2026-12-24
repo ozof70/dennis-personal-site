@@ -54,17 +54,22 @@
   <div class="wrap wait-grid">
     <form class="pilot-form" id="waitForm" novalidate>
       <fieldset class="choices">
-        <legend data-i18n="wf.hw">Hardware you're interested in</legend>
+        <legend data-i18n="wf.hw">What are you interested in?</legend>
+        <label class="choice"><input type="radio" name="hardware" value="software" required><span><b data-i18n="wf.sw">Neara Software for my robot vacuum</b> <i>NT$199–799/mo</i></span></label>
         <label class="choice"><input type="radio" name="hardware" value="basic" required><span><b data-i18n="plan1t">Basic</b> <i>NT$12,990</i></span></label>
         <label class="choice"><input type="radio" name="hardware" value="kit" required><span><b data-i18n="plan2t">Peace-of-Mind Kit</b> <i>NT$15,990</i></span></label>
-        <label class="choice"><input type="radio" name="hardware" value="software" required><span><b data-i18n="wf.sw">I have a robot: software only</b> <i>NT$199–799/mo</i></span></label>
         <label class="choice"><input type="radio" name="hardware" value="undecided" required><span><b data-i18n="wf.undecided">Not sure yet</b></span></label>
       </fieldset>
+      <p class="note form-note" data-i18n="wf.hwNote">Software needs a robot vacuum and an old Android phone; planned for 2027. The Neara robot is planned from 2029.</p>
       <fieldset class="choices">
         <legend data-i18n="wf.sub">Monthly plan you're interested in</legend>
-        <label class="choice"><input type="radio" name="subscription" value="light" required><span><b data-i18n="plan3t">Light</b> <i>NT$359/mo</i></span></label>
-        <label class="choice"><input type="radio" name="subscription" value="guardian" required><span><b data-i18n="plan4t">Guardian</b> <i>NT$759/mo</i></span></label>
-        <label class="choice"><input type="radio" name="subscription" value="none" required><span><b data-i18n="wf.noSub">No monthly plan for now</b></span></label>
+        <label class="choice" data-for="software"><input type="radio" name="subscription" value="sw_basic" required><span><b data-i18n="sw.p1">Basic</b> <i>NT$199/mo</i></span></label>
+        <label class="choice" data-for="software"><input type="radio" name="subscription" value="sw_standard" required><span><b data-i18n="sw.p2">Standard</b> <i>NT$399/mo</i></span></label>
+        <label class="choice" data-for="software"><input type="radio" name="subscription" value="sw_facility" required><span><b data-i18n="sw.p3">Facility</b> <i>NT$799/mo</i></span></label>
+        <label class="choice" data-for="robot"><input type="radio" name="subscription" value="light" required><span><b data-i18n="plan3t">Light</b> <i>NT$359/mo</i></span></label>
+        <label class="choice" data-for="robot"><input type="radio" name="subscription" value="guardian" required><span><b data-i18n="plan4t">Guardian</b> <i>NT$759/mo</i></span></label>
+        <label class="choice" data-for="robot"><input type="radio" name="subscription" value="none" required><span><b data-i18n="wf.noSub">No monthly plan for now</b></span></label>
+        <label class="choice"><input type="radio" name="subscription" value="undecided" required><span><b data-i18n="wf.undecidedPlan">Not sure yet</b></span></label>
       </fieldset>
       <fieldset class="choices">
         <legend data-i18n="wf.elder">Do you have a family member aged 65 or over?</legend>
@@ -96,7 +101,7 @@
         <li data-i18n="wf.s3">You can ask us to delete your details at any time</li>
       </ul>
       <div class="deposit">
-        <b>NT$500 / 300</b>
+        <b>NT$300 / 500</b>
         <p data-i18n="wf.deposit2">If reservations open: NT$500 for the robot, NT$300 for the software, fully refundable. Nothing is charged here.</p>
       </div>
       <a class="note-link" href="/neara/privacy/" data-i18n="foot.privacy">Privacy policy</a>

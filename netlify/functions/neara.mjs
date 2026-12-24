@@ -42,8 +42,8 @@ export function waitlistInput(body){
   name,email,phone,note,
   elder:oneOf(body.elder,['yes','no'],'elder'),
   hardware:oneOf(body.hardware,['basic','kit','software','undecided','none'],'hardware'),
-  terms:body.terms==='2026-12-17'?body.terms:'',
-  subscription:oneOf(body.subscription,['light','guardian','none','undecided'],'subscription'),
+  terms:['2026-12-17','2026-12-24'].includes(body.terms)?body.terms:'', // pages cached before 24 Dec still send the old version
+  subscription:oneOf(body.subscription,['light','guardian','sw_basic','sw_standard','sw_facility','none','undecided'],'subscription'),
   homeTest:oneOf(body.homeTest,['yes','maybe','no'],'homeTest'),
   lang:['en','zh','ja'].includes(body.lang)?body.lang:'en',
   utm:utmInput(body.utm),

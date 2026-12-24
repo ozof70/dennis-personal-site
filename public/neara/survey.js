@@ -66,7 +66,7 @@
       box.addEventListener('change', () => { consent = box.checked; touch(); });
       body.append(el('label', { className: 'consent sv-consent' }, box, el('span', { textContent: t('consent') })), el('p', { className: 'note', textContent: t('skip') }));
     }
-    S.questions.filter(q => q.step === step).forEach(q => body.append(question(q)));
+    S.questions.filter(q => q.step === step && !q.retired).forEach(q => body.append(question(q)));
     $('#svBack').textContent = t('back'); $('#svNext').textContent = t('next'); $('#svSubmit').textContent = t('submit');
     $('#svBack').hidden = step === 0; $('#svNext').hidden = step === steps - 1; $('#svSubmit').hidden = step !== steps - 1;
     $('#svMsg').textContent = ''; $('#svMsg').className = 'form-msg';
@@ -99,7 +99,9 @@
   });
   // Pass the chosen plans on to the waitlist link.
   document.getElementById('svDoneCta')?.addEventListener('click', e => {
-    const p = new URLSearchParams(); if (['basic', 'kit'].includes(answers.hardware)) p.set('hw', answers.hardware); if (['light', 'guardian'].includes(answers.subscription)) p.set('sub', answers.subscription);
+    const p = new URLSearchParams(); if (['basic', 'kit', 'software'].includes(answers.hardware)) p.set('hw', answers.hardware);
+    if (answers.hardware === 'software') { if (['basic', 'standard', 'facility'].includes(answers.swPlan)) p.set('sub', 'sw_' + answers.swPlan); }
+    else if (['light', 'guardian'].includes(answers.subscription)) p.set('sub', answers.subscription);
     if ([...p].length) e.currentTarget.href = '/neara/reservation/?' + p;
   });
   addEventListener('neara:lang', render);

@@ -60,7 +60,7 @@
         <a class="btn" href="/neara/pricing/" data-track="cta_pricing_hero" data-i18n="hero.ctaPrice">See product &amp; pricing</a>
         <a class="btn btn-ghost" href="/neara/reservation/" data-track="cta_waitlist_hero" data-i18n="hero.ctaWait">Register your interest</a>
       </div>
-      <p class="hero-status" data-i18n="hero.status">In development · NCCU student startup project</p>
+      <p class="hero-status" data-i18n="hero.status">In development · software first in 2027 · NCCU student startup</p>
     </div>
   </div>
   <div class="hero-ui">
@@ -107,9 +107,9 @@
     <h2 data-i18n="how.title">From detection to handoff, in four steps</h2>
     <div class="flow" id="flow">
       <div class="flow-bar"><span id="flowProgress"></span></div>
-      <article class="step"><img src="/neara/assets/flow-0.webp" alt="" width="294" height="360"><span class="mono">01</span><h3 data-i18n="how.s1t">Detect</h3><p data-i18n="how.s1">Multiple sensors watch: radar in private rooms, robot vision in shared spaces.</p></article>
-      <article class="step"><img src="/neara/assets/flow-1.webp" alt="" width="347" height="360"><span class="mono">02</span><h3 data-i18n="how.s2t">Confirm</h3><p data-i18n="how.s2">Neara moves in to look and asks by voice in everyday Taiwanese Mandarin, with a 30-second window to reply.</p></article>
-      <article class="step"><img src="/neara/assets/flow-2.webp" alt="" width="164" height="360"><span class="mono">03</span><h3 data-i18n="how.s3t">Alert</h3><p data-i18n="how.s3">“I'm fine” cancels. A call for help, or silence, notifies family and the guardian center.</p></article>
+      <article class="step"><img src="/neara/assets/flow-0.webp" alt="" width="294" height="360"><span class="mono">01</span><h3 data-i18n="how.s1t">Detect</h3><p data-i18n="how.s1">An old phone riding on your robot vacuum reads posture from 33 points on the body.</p></article>
+      <article class="step"><img src="/neara/assets/flow-1.webp" alt="" width="347" height="360"><span class="mono">02</span><h3 data-i18n="how.s2t">Confirm</h3><p data-i18n="how.s2">Something looks wrong? Neara asks “Are you okay?” and waits 30 seconds.</p></article>
+      <article class="step"><img src="/neara/assets/flow-2.webp" alt="" width="164" height="360"><span class="mono">03</span><h3 data-i18n="how.s3t">Alert</h3><p data-i18n="how.s3">“I'm fine” cancels. A call for help, or silence, reaches the family app and LINE together.</p></article>
       <article class="step"><img src="/neara/assets/flow-3.webp" alt="" width="207" height="360"><span class="mono">04</span><h3 data-i18n="how.s4t">Hand off</h3><p data-i18n="how.s4">An event summary logs the time, responses and notification status, so family knows exactly what happened.</p></article>
     </div>
     <p class="scroll-hint" aria-hidden="true" data-i18n="how.hint">Keep scrolling</p>
@@ -123,22 +123,22 @@
       <h2 data-i18n="alert.title">What your family actually receives</h2>
       <p class="lead" data-i18n="alert.lead">Not a raw camera feed. A short, time-stamped account of what Neara noticed, what it asked, and who has already been told.</p>
       <ul class="ticks">
-        <li data-i18n="alert.t1">Sent by app push, LINE message and an automatic phone call</li>
+        <li data-i18n="alert.t1">App and LINE at the same time; text and automatic call on the Standard plan</li>
         <li data-i18n="alert.t2">If nobody acknowledges in 90 seconds, the next family member is called</li>
-        <li data-i18n="alert.t3">One tap to call your parent through Neara's speaker</li>
+        <li data-i18n="alert.t3">Talk to your parent through Neara</li>
       </ul>
     </div>
     <div class="phone" aria-label="Example alert shown in the family app">
       <div class="phone-top"><span>02:16</span><span>Neara</span></div>
       <div class="alert-card">
         <p class="alert-head" data-i18n="alert.head">Possible fall · Mom's home</p>
-        <p class="alert-sub" data-i18n="alert.sub">Bathroom · no response after 30 s</p>
+        <p class="alert-sub" data-i18n="alert.sub">Living room · no response after 30 s</p>
         <ol class="alert-log">
-          <li><time>02:14:03</time><span data-i18n="alert.l1">Bathroom radar detected a fall</span></li>
-          <li><time>02:14:21</time><span data-i18n="alert.l2">Neara reached the bathroom door (it does not go in)</span></li>
-          <li><time>02:14:22</time><span data-i18n="alert.l3">Asked: “Are you okay? Say ‘I'm fine’ if you are.”</span></li>
-          <li class="warn"><time>02:14:52</time><span data-i18n="alert.l4">No answer. Alerting you and the guardian center</span></li>
-          <li><time>02:16:24</time><span data-i18n="alert.l5">No one acknowledged yet. Calling your brother</span></li>
+          <li><time>02:14:03</time><span data-i18n="alert.l1">Posture looks like a fall</span></li>
+          <li><time>02:14:06</time><span data-i18n="alert.l2">Still lying down after 3 seconds</span></li>
+          <li><time>02:14:07</time><span data-i18n="alert.l3">Asked: “Are you okay? Say ‘I'm fine’ if you are.”</span></li>
+          <li class="warn"><time>02:14:37</time><span data-i18n="alert.l4">No answer. Alerting you by app and LINE</span></li>
+          <li><time>02:16:07</time><span data-i18n="alert.l5">No one acknowledged yet. Calling your brother</span></li>
         </ol>
         <div class="alert-actions"><span class="a1" data-i18n="alert.b1">I'm on my way</span><span class="a2" data-i18n="alert.b2">Talk through Neara</span></div>
       </div>
@@ -153,19 +153,19 @@
       <h2 data-i18n="th.title">How it works under the hood</h2>
       <a class="btn btn-ghost" href="/neara/tech/" data-i18n="th.more">Full technical architecture →</a>
     </div>
-    <p class="lead narrow" data-i18n="th.lead2">The robot makes the safety decision on its own. The cloud only delivers the alert. Video stays at home by default.</p>
+    <p class="lead narrow" data-i18n="th.lead2">The phone judges a fall on its own, even offline. A record and a snapshot leave home only when something happens. Alerts need the internet.</p>
     <div class="pipe" aria-label="Data flow from sensors to family">
-      <div class="pipe-node peek" tabindex="0"><b data-i18n="th.n1">Sensors</b><span class="pk" data-i18n="th.n1s">Radar in private rooms · camera in shared spaces</span></div>
-      <div class="pipe-link"><i></i><em data-i18n="th.l1">local network</em></div>
-      <div class="pipe-node key peek" tabindex="0"><b data-i18n="th.n2">Neara robot</b><span class="pk" data-i18n="th.n2s">Fall detection · voice check · event engine</span></div>
-      <div class="pipe-link hot"><i></i><em data-i18n="th.l2b">event records only</em></div>
-      <div class="pipe-node peek" tabindex="0"><b data-i18n="th.n3">Neara Cloud</b><span class="pk" data-i18n="th.n3s">Escalation · notifications · records</span></div>
-      <div class="pipe-link"><i></i><em data-i18n="th.l3">push · LINE · call</em></div>
-      <div class="pipe-node peek" tabindex="0"><b data-i18n="th.n4">Family</b><span class="pk" data-i18n="th.n4s">App · LINE · phone · guardian center</span></div>
+      <div class="pipe-node peek" tabindex="0"><b data-i18n="th.n1">Your robot vacuum</b><span class="pk" data-i18n="th.n1s">Carries the phone and follows along at home</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l1">home Wi-Fi</em></div>
+      <div class="pipe-node key peek" tabindex="0"><b data-i18n="th.n2">Old Android phone + Neara</b><span class="pk" data-i18n="th.n2s">Sees posture, asks by voice, decides</span></div>
+      <div class="pipe-link hot"><i></i><em data-i18n="th.l2b">only on an event</em></div>
+      <div class="pipe-node peek" tabindex="0"><b data-i18n="th.n3">Neara Cloud</b><span class="pk" data-i18n="th.n3s">Event record and snapshot · notifications</span></div>
+      <div class="pipe-link"><i></i><em data-i18n="th.l3">push · LINE</em></div>
+      <div class="pipe-node peek" tabindex="0"><b data-i18n="th.n4">Family</b><span class="pk" data-i18n="th.n4s">App and LINE on your own phone</span></div>
     </div>
     <div class="tech-home-grid">
-      <div class="term" id="homeTerm" aria-label="Simulated event log from the robot">
-        <div class="term-bar"><i></i><i></i><i></i><span>neara-robot · event_engine</span><em data-i18n="term.sim">simulated</em></div>
+      <div class="term" id="homeTerm" aria-label="Simulated event log">
+        <div class="term-bar"><i></i><i></i><i></i><span>neara · event_engine</span><em data-i18n="term.sim">simulated</em></div>
         <pre class="term-body" id="homeTermBody" aria-live="off"></pre>
       </div>
     </div>
@@ -179,10 +179,21 @@
       <h2 data-i18n="pr.title">Pricing</h2>
       <a class="btn btn-ghost" href="/neara/pricing/" data-i18n="pr.all">Compare all plans →</a>
     </div>
-    <p class="lead narrow" data-i18n="pr.lead3">Two ways to get Neara: buy our robot, or install Neara Software on a robot you already own. Planned prices; not on sale yet.</p>
+    <p class="lead narrow" data-i18n="pr.lead3">Software comes first, in 2027. Our own robot is planned from 2029. Planned prices; not on sale yet.</p>
     <div class="price-cards three">
+      <article class="price-card featured sw peek" tabindex="0">
+        <p class="tag" data-i18n="sw.tag">First to launch · 2027</p>
+        <h3 data-i18n="sw.t">Neara Software</h3>
+        <p class="price"><span data-i18n="sw.from">from</span> NT$199<small data-i18n="permo">/mo</small></p>
+        <ul class="ticks pk">
+          <li data-i18n="sw.h1">Uses your own robot vacuum and an old Android phone</li>
+          <li data-i18n="sw.h2">Free to install; we check your model first</li>
+          <li data-i18n="sw.h3">Three plans: NT$199 / 399 / 799 a month</li>
+        </ul>
+        <a class="btn" href="/neara/pricing/#software" data-plan="software" data-track="select_plan" data-i18n="sw.see">See software plans</a>
+      </article>
       <article class="price-card peek" tabindex="0">
-        <p class="tag" data-i18n="pr.hw">Hardware</p>
+        <p class="tag" data-i18n="pr.when">Neara robot · planned from 2029</p>
         <h3 data-i18n="plan1t">Basic</h3>
         <p class="price">NT$12,990</p>
         <ul class="ticks pk">
@@ -192,8 +203,8 @@
         </ul>
         <a class="btn btn-ghost" href="/neara/survey/?hw=basic" data-plan="basic" data-track="select_plan" data-i18n="pr.cta2">I'm interested</a>
       </article>
-      <article class="price-card featured peek" tabindex="0">
-        <p class="tag" data-i18n="plan.rec">Recommended</p>
+      <article class="price-card peek" tabindex="0">
+        <p class="tag" data-i18n="pr.when">Neara robot · planned from 2029</p>
         <h3 data-i18n="plan2t">Peace-of-Mind Kit</h3>
         <p class="price">NT$15,990</p>
         <ul class="ticks pk">
@@ -201,18 +212,7 @@
           <li data-i18n="pr.k2">2 mmWave radar sensors for private rooms</li>
           <li data-i18n="pr.k3">1 camera for a shared space</li>
         </ul>
-        <a class="btn" href="/neara/survey/?hw=kit" data-plan="kit" data-track="select_plan" data-i18n="pr.cta2">I'm interested</a>
-      </article>
-      <article class="price-card sw peek" tabindex="0">
-        <p class="tag" data-i18n="sw.tag">Software only · new</p>
-        <h3 data-i18n="sw.t">Neara Software</h3>
-        <p class="price"><span data-i18n="sw.from">from</span> NT$199<small data-i18n="permo">/mo</small></p>
-        <ul class="ticks pk">
-          <li data-i18n="sw.h1">Installed remotely on a robot you already own, second-hand included</li>
-          <li data-i18n="sw.h2">One-time setup NT$990; we check compatibility first</li>
-          <li data-i18n="sw.h3">Three plans: NT$199 / 399 / 799 a month</li>
-        </ul>
-        <a class="btn btn-ghost" href="/neara/pricing/#software" data-plan="software" data-track="select_plan" data-i18n="sw.see">See software plans</a>
+        <a class="btn btn-ghost" href="/neara/survey/?hw=kit" data-plan="kit" data-track="select_plan" data-i18n="pr.cta2">I'm interested</a>
       </article>
     </div>
   </div>
@@ -249,13 +249,14 @@
 <section class="section" id="faq">
   <div class="wrap narrow-wrap">
     <h2 data-i18n="faq.title">Questions families ask</h2>
-    <details class="reveal"><summary data-i18n="q7">How much will Neara cost?</summary><p data-i18n="a7b">The robot is planned at NT$12,990 (Basic) or NT$15,990 (Peace-of-Mind Kit), with an optional plan from NT$359 a month. If you already own a robot, Neara Software costs NT$990 to set up plus NT$199, 399 or 799 a month. Prices are not final and Neara is not on sale yet.</p></details>
-    <details class="reveal"><summary data-i18n="q11">Can I use Neara on a robot I already have?</summary><p data-i18n="a11">That's what Neara Software is for. We install it remotely on your robot, including second-hand ones, after checking its camera, microphone and network. The robot stays yours. If it isn't compatible, you pay nothing for setup.</p></details>
-    <details class="reveal"><summary data-i18n="q8">What works without a monthly plan?</summary><p data-i18n="a8">We are still deciding this and will confirm it before launch. Our aim is that the robot's own detection, voice check and local alarm keep working without a plan; app alerts and event history come with a plan.</p></details>
-    <details class="reveal"><summary data-i18n="q9">Is any of my video uploaded?</summary><p data-i18n="a9">Not by default. Video is processed on the robot and discarded. Only event records leave the home. Short event clips are kept only if your family turns that on.</p></details>
-    <details class="reveal"><summary data-i18n="q1">Does Neara call 119 directly?</summary><p data-i18n="a1">No. We don't have a dispatch partnership, and we don't claim the device can send an ambulance. The planned path is: Neara detects → a guardian center confirms → the center calls 119 → the fire department decides. Trials use test accounts and simulated receivers.</p></details>
-    <details class="reveal"><summary data-i18n="q2">Are there cameras in the bathroom or bedroom?</summary><p data-i18n="a2">No. Those rooms use non-camera radar only, and the robot is not allowed to go in and film.</p></details>
-    <details class="reveal"><summary data-i18n="q6">Can I buy Neara today?</summary><p data-i18n="a6">Not yet. Neara is at the prototype stage. Join the pilot to help shape it.</p></details>
+    <details class="reveal"><summary data-i18n="q7">How much will Neara cost?</summary><p data-i18n="a7b">Neara Software is planned at NT$199, 399 or 799 a month with free installation. The Neara robot is planned at NT$12,990 (Basic) or NT$15,990 (Peace-of-Mind Kit), with an optional plan from NT$359 a month. Prices are not final and nothing is on sale yet.</p></details>
+    <details class="reveal"><summary data-i18n="q11">What do I need for Neara Software?</summary><p data-i18n="a11">A robot vacuum, an old Android phone and home Wi-Fi. The vacuum's brand must allow local control, so we check your model before you order. If it isn't compatible, you pay nothing.</p></details>
+    <details class="reveal"><summary data-i18n="q8">What works without a monthly plan?</summary><p data-i18n="a8">Neara Software needs a monthly plan. For the Neara robot this is still being decided; our aim is that detection, the voice check and the local alarm keep working without one.</p></details>
+    <details class="reveal"><summary data-i18n="q9">Is any of my video uploaded?</summary><p data-i18n="a9">Fall detection runs on the phone, so everyday video stays at home. When something happens, a record and a snapshot are sent to alert family. Video calls and AI conversation also use the internet.</p></details>
+    <details class="reveal"><summary data-i18n="q1">Does Neara call 119 directly?</summary><p data-i18n="a1">No. We have no partnership with the fire department, and the device cannot send an ambulance. The plan is for a guardian center to confirm and then call 119. That service is not running yet.</p></details>
+    <details class="reveal"><summary data-i18n="q2">Are there cameras in the bathroom or bedroom?</summary><p data-i18n="a2">The Peace-of-Mind Kit is designed to use non-camera radar there. With Neara Software the phone sees wherever the vacuum goes, so keep those rooms off its route if you want them camera-free.</p></details>
+    <details class="reveal"><summary data-i18n="q6">The planned 20-run end-to-end test has not been reported yet</summary><p data-i18n="a6">Not yet. The prototype works and we are testing it. Register your interest and we will email you.</p></details>
+    <details class="reveal"><summary data-i18n="q12">When will it be available?</summary><p data-i18n="a12">The plan is software in 2027, a rotating charging phone stand in 2028, and our own robot from 2029. These are plans, not confirmed sale dates. Until then you can register your interest.</p></details>
   </div>
 </section>
 
